@@ -91,3 +91,7 @@ This project wouldn't have been possible without the amazing work done by
 [TailwindCSS](https://tailwindcss.com/)
 
 [Tanstack React Table](https://tanstack.com/table/latest)
+
+[Button Souds by Josh Comeau](https://buttons.joshwcomeau.com/)
+
+[Animate Icons](https://animate-icons.com/)

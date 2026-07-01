@@ -1,10 +1,11 @@
-import type { Preview } from '@storybook/react-vite'
-
-import { INITIAL_VIEWPORTS, MINIMAL_VIEWPORTS } from 'storybook/viewport'
+import addonA11y from '@storybook/addon-a11y'
+import addonDocs from '@storybook/addon-docs'
 
 import '../src/styles.css'
+import { definePreview } from '@storybook/react-vite'
+import { INITIAL_VIEWPORTS, MINIMAL_VIEWPORTS } from 'storybook/viewport'
 
-const preview: Preview = {
+export default definePreview({
 	parameters: {
 		layout: 'centered',
 		viewport: {
@@ -32,7 +33,6 @@ const preview: Preview = {
 			test: 'error'
 		}
 	},
-	tags: ['autodocs']
-}
-
-export default preview
+	tags: ['autodocs'],
+	addons: [addonDocs(), addonA11y()]
+})

@@ -15,16 +15,25 @@ import {
 } from '@awesome-tools/ui'
 
 import { useDataGrid } from './data-grid'
+import useDataGridSubscription from './use-data-grid-subscription'
 
 export function DataGridPagination() {
-	const { table } = useDataGrid()
+	'use no memo'
+
+	const table = useDataGrid()
+
+	const { pagination } = useDataGridSubscription(
+		'pagination',
+		'columnFilters',
+		'columnAdvancedFilters'
+	)
 
 	const isManualPagination = table.options.manualPagination
 
-	const pageIndex = table.getState().pagination.pageIndex + 1
-	const pageSize = table.getState().pagination.pageSize
+	const pageIndex = pagination.pageIndex + 1
+	const pageSize = pagination.pageSize
 
-	const prePaginationTotalRows = table.getPrePaginationRowModel().rows.length
+	const prePaginationTotalRows = table.getPrePaginatedRowModel().rows.length
 
 	const totalRows = isManualPagination
 		? (table.options.rowCount ?? prePaginationTotalRows)
@@ -45,11 +54,10 @@ export function DataGridPagination() {
 				<ButtonGroup>
 					<Input
 						aria-invalid={
-							table.getState().pagination.pageSize <= 0 ||
-							table.getState().pagination.pageSize >
-								table.getCoreRowModel().rows.length
+							pagination.pageSize <= 0 ||
+							pagination.pageSize > table.getCoreRowModel().rows.length
 						}
-						className="min-w-[6ch]"
+						className="field-sizing-content [&::-webkit-inner-spin-button]:ms-2"
 						id="rows-per-page"
 						onChange={e => {
 							table.setPageSize(Number(e.target.value))
@@ -58,7 +66,7 @@ export function DataGridPagination() {
 						value={pageSize > totalRows ? totalRows : pageSize}
 					/>
 					<ButtonGroupText>of</ButtonGroupText>
-					<Button disabled variant="outline">
+					<Button disabled variant="outline" aria-label="total rows">
 						{totalRows}
 					</Button>
 					<ButtonGroupText render={<Label htmlFor="rows-per-page" />}>
@@ -102,7 +110,7 @@ export function DataGridPagination() {
 							aria-label={`Go to page ${pageNumber}`}
 							isActive={pageNumber === pageIndex}
 							key={pageNumber}
-							onClick={() => table.setPageIndex(+pageNumber - 1)}
+							onClick={() => table.setPageIndex(pageNumber - 1)}
 						>
 							{pageNumber}
 							<span className="sr-only">
@@ -125,7 +133,7 @@ export function DataGridPagination() {
 				</ButtonGroupText>
 				<Input
 					aria-invalid={pageIndex > table.getPageCount()}
-					className="min-w-[5.5ch]"
+					className="field-sizing-content min-inline-[5.5ch] [&::-webkit-inner-spin-button]:ms-2"
 					id="page"
 					max={table.getPageCount()}
 					min={1}

@@ -62,4 +62,4 @@ out
 .claude/settings.local.json
 .nx/self-healing
 
-packages/test-app/*
+.nx/migrate-runs

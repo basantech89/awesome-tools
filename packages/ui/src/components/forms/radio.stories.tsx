@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '#.storybook/preview'
 
 import {
 	Field,
@@ -10,23 +10,19 @@ import {
 } from './field'
 import { RadioGroup, RadioGroupItem } from './radio'
 
-const meta: Meta<typeof RadioGroup> = {
+const meta = preview.meta({
 	title: 'Components/Forms/RadioGroup',
 	component: RadioGroup,
 	decorators: [
 		Story => (
-			<div className="w-95">
+			<div className="inline-95">
 				<Story />
 			</div>
 		)
 	]
-}
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	render: () => (
 		<RadioGroup defaultValue="comfortable">
 			<Field orientation="horizontal">
@@ -49,9 +45,9 @@ export const Default: Story = {
 			</Field>
 		</RadioGroup>
 	)
-}
+})
 
-export const Description: Story = {
+export const Description = meta.story({
 	render: () => (
 		<RadioGroup defaultValue="plus">
 			<FieldLabel htmlFor="plus-plan">
@@ -83,9 +79,9 @@ export const Description: Story = {
 			</FieldLabel>
 		</RadioGroup>
 	)
-}
+})
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
 	render: () => (
 		<RadioGroup defaultValue="option2" disabled>
 			<Field orientation="horizontal">
@@ -108,9 +104,9 @@ export const Disabled: Story = {
 			</Field>
 		</RadioGroup>
 	)
-}
+})
 
-export const Invalid: Story = {
+export const Invalid = meta.story({
 	render: () => (
 		<FieldSet>
 			<FieldLegend>Notification Preferences</FieldLegend>
@@ -139,4 +135,4 @@ export const Invalid: Story = {
 			</RadioGroup>
 		</FieldSet>
 	)
-}
+})

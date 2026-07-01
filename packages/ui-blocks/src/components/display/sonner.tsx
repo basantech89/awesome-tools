@@ -12,11 +12,11 @@ const Toaster = ({ ...props }: ToasterProps) => {
 		<Sonner
 			className="toaster group"
 			icons={{
-				success: <CircleCheckIcon className="size-4" />,
-				info: <InfoIcon className="size-4" />,
-				warning: <TriangleAlertIcon className="size-4" />,
-				error: <OctagonXIcon className="size-4" />,
-				loading: <Loader2Icon className="size-4 animate-spin" />
+				success: <CircleCheckIcon className="block-4 inline-4" />,
+				info: <InfoIcon className="block-4 inline-4" />,
+				warning: <TriangleAlertIcon className="block-4 inline-4" />,
+				error: <OctagonXIcon className="block-4 inline-4" />,
+				loading: <Loader2Icon className="animate-spin block-4 inline-4" />
 			}}
 			style={
 				{

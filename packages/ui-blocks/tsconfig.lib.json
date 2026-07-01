@@ -2,10 +2,7 @@
 	"extends": "../../tsconfig.base.json",
 	"compilerOptions": {
 		"outDir": "dist",
-		"lib": [
-			"DOM",
-			"ESNext"
-		],
+		"lib": ["DOM", "ESNext"],
 		"types": [
 			"node",
 			"@nx/react/typings/cssmodule.d.ts",
@@ -21,9 +18,7 @@
 		"moduleResolution": "bundler",
 		"tsBuildInfoFile": "dist/tsconfig.lib.tsbuildinfo",
 		"paths": {
-			"#blocks/*": [
-				"./src/*"
-			]
+			"#blocks/*": ["./src/*"]
 		}
 	},
 	"exclude": [
@@ -54,13 +49,11 @@
 		"**/*.stories.jsx",
 		"**/*.stories.tsx"
 	],
-	"include": [
-		"src/**/*.js",
-		"src/**/*.jsx",
-		"src/**/*.ts",
-		"src/**/*.tsx"
-	],
+	"include": ["src/**/*.js", "src/**/*.jsx", "src/**/*.ts", "src/**/*.tsx"],
 	"references": [
+		{
+			"path": "../../tools/vite-plugin"
+		},
 		{
 			"path": "../utils/tsconfig.lib.json"
 		},

@@ -1,51 +1,31 @@
-import { ZodString, z } from 'zod/v4'
-
-const regex = {
-	minUpper: (min: number) => new RegExp(`^(?=.*[A-Z]).{${min},}$`),
-	minLower: (min: number) => new RegExp(`^(?=.*[a-z]).{${min},}$`),
-	minNumber: (min: number) => new RegExp(`^(?=.*[0-9]).{${min},}$`),
-	minSymbol: (min: number) => new RegExp(`^(?=.*[^A-Za-z0-9]).{${min},}$`)
-}
-
-ZodString.prototype.minUpper = function (
-	this: ZodString,
-	min: number,
-	message: string = `Must contain at least ${min} uppercase letter(s)`
-) {
-	return this.regex(regex.minUpper(min), message)
-}
-
-ZodString.prototype.minLower = function (
-	this: ZodString,
-	min: number,
-	message: string = `Must contain at least ${min} lowercase letter(s)`
-) {
-	return this.regex(regex.minLower(min), message)
-}
-
-ZodString.prototype.minNumber = function (
-	this: ZodString,
-	min: number,
-	message: string = `Must contain at least ${min} number(s)`
-) {
-	return this.regex(regex.minNumber(min), message)
-}
-
-ZodString.prototype.minSymbol = function (
-	this: ZodString,
-	min: number,
-	message: string = `Must contain at least ${min} special character(s)`
-) {
-	return this.regex(regex.minSymbol(min), message)
-}
-
-declare module 'zod/v4' {
-	interface ZodString {
-		minUpper(min: number, message: string): ZodString
-		minLower(min: number, message: string): ZodString
-		minNumber(min: number, message: string): ZodString
-		minSymbol(min: number, message: string): ZodString
+const check =
+	(pattern: RegExp, message: string) =>
+	(ctx: { value: string; issues: object[] }) => {
+		if (!pattern.test(ctx.value)) {
+			ctx.issues.push({ code: 'custom', message, input: ctx.value })
+		}
 	}
-}
 
-export { z }
+// Matches at least `min` occurrences of a character class, anywhere in the string
+const atLeast = (char: string, min: number) =>
+	new RegExp(`(?:${char}[^]*?){${min}}`)
+
+export const minUpper = (
+	min: number,
+	message = `Must contain at least ${min} uppercase letter(s)`
+) => check(atLeast('[A-Z]', min), message)
+
+export const minLower = (
+	min: number,
+	message = `Must contain at least ${min} lowercase letter(s)`
+) => check(atLeast('[a-z]', min), message)
+
+export const minNumber = (
+	min: number,
+	message = `Must contain at least ${min} number(s)`
+) => check(atLeast('[0-9]', min), message)
+
+export const minSymbol = (
+	min: number,
+	message = `Must contain at least ${min} special character(s)`
+) => check(atLeast('[^A-Za-z0-9]', min), message)

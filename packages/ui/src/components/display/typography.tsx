@@ -1,6 +1,6 @@
 import type React from 'react'
 
-import { cn } from '#ui/lib/utils'
+import { cn } from 'cn'
 
 export function TypographyH1({
 	children,
@@ -25,7 +25,7 @@ export function TypographyH2({
 	return (
 		<h2
 			className={cn(
-				'scroll-m-20 pt-[2ch] pb-[1ch] text-3xl font-semibold tracking-tight first:mt-0',
+				'scroll-m-20 pbs-[2ch] pbe-[1ch] text-3xl font-semibold tracking-tight first:mbs-0',
 				className
 			)}
 		>
@@ -41,7 +41,7 @@ export function TypographyH3({
 	return (
 		<h3
 			className={cn(
-				'mt-[2ch] scroll-m-20 text-2xl font-semibold tracking-tight',
+				'mbs-[2ch] scroll-m-20 text-2xl font-semibold tracking-tight',
 				className
 			)}
 		>
@@ -81,7 +81,9 @@ export function TypographyP({
 	children,
 	className
 }: React.ComponentProps<'p'>) {
-	return <p className={cn('leading-7 not-first:mt-6', className)}>{children}</p>
+	return (
+		<p className={cn('leading-7 not-first:mbs-6', className)}>{children}</p>
+	)
 }
 
 export function TypographyBlockquote({
@@ -89,7 +91,7 @@ export function TypographyBlockquote({
 	className
 }: React.ComponentProps<'blockquote'>) {
 	return (
-		<blockquote className={cn('mt-6 border-l-2 pl-6 italic', className)}>
+		<blockquote className={cn('mbs-6 border-s-2 ps-6 italic', className)}>
 			{children}
 		</blockquote>
 	)
@@ -102,7 +104,7 @@ export function TypographyInlineCode({
 	return (
 		<code
 			className={cn(
-				'bg-muted relative rounded px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold',
+				'relative rounded-sm bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold',
 				className
 			)}
 		>
@@ -116,7 +118,7 @@ export function TypographyLead({
 	className
 }: React.ComponentProps<'p'>) {
 	return (
-		<p className={cn('text-muted-foreground text-xl', className)}>{children}</p>
+		<p className={cn('text-xl text-muted-foreground', className)}>{children}</p>
 	)
 }
 
@@ -145,6 +147,6 @@ export function TypographyMuted({
 	className
 }: React.ComponentProps<'p'>) {
 	return (
-		<p className={cn('text-muted-foreground text-sm', className)}>{children}</p>
+		<p className={cn('text-sm text-muted-foreground', className)}>{children}</p>
 	)
 }

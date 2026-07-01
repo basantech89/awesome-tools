@@ -1,6 +1,7 @@
 'use client'
 
 import { Button, buttonVariants } from '@awesome-tools/ui'
+import { cn } from 'cn'
 import {
 	ChevronDownIcon,
 	ChevronLeftIcon,
@@ -8,16 +9,13 @@ import {
 } from 'lucide-react'
 import * as React from 'react'
 import {
-	ChevronProps,
+	type ChevronProps,
+	type RootProps,
 	type DayButton,
 	DayPicker,
 	getDefaultClassNames,
 	type Locale,
-	RootProps,
-	type WeekNumberProps
-} from 'react-day-picker'
-
-import { cn } from '#blocks/lib/utils'
+	type WeekNumberProps} from 'react-day-picker';
 
 type CalendarComponent<Props> = (props: Props) => React.JSX.Element
 
@@ -46,7 +44,7 @@ const CalendarChevron: CalendarComponent<ChevronProps> = ({
 	if (orientation === 'left') {
 		return (
 			<ChevronLeftIcon
-				className={cn('cn-rtl-flip size-4', className)}
+				className={cn('cn-rtl-flip block-4 inline-4', className)}
 				{...props}
 			/>
 		)
@@ -55,13 +53,15 @@ const CalendarChevron: CalendarComponent<ChevronProps> = ({
 	if (orientation === 'right') {
 		return (
 			<ChevronRightIcon
-				className={cn('cn-rtl-flip size-4', className)}
+				className={cn('cn-rtl-flip block-4 inline-4', className)}
 				{...props}
 			/>
 		)
 	}
 
-	return <ChevronDownIcon className={cn('size-4', className)} {...props} />
+	return (
+		<ChevronDownIcon className={cn('block-4 inline-4', className)} {...props} />
+	)
 }
 
 function CalendarDayButton({
@@ -74,6 +74,7 @@ function CalendarDayButton({
 	const defaultClassNames = getDefaultClassNames()
 
 	const ref = React.useRef<HTMLButtonElement>(null)
+
 	React.useEffect(() => {
 		if (modifiers.focused) {
 			ref.current?.focus()
@@ -83,7 +84,7 @@ function CalendarDayButton({
 	return (
 		<Button
 			className={cn(
-				'data-[range-end=true]:bg-primary data-[range-middle=true]:bg-muted data-[range-start=true]:bg-primary data-[selected-single=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:text-foreground data-[range-start=true]:text-primary-foreground data-[selected-single=true]:text-primary-foreground group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50 dark:hover:text-foreground relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) [&>span]:text-xs [&>span]:opacity-70',
+				'relative isolate z-10 flex aspect-square flex-col gap-1 border-0 leading-none font-normal block-auto inline-full min-inline-(--cell-size) group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-e-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-s-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground [&>span]:text-xs [&>span]:opacity-70',
 				defaultClassNames.day,
 				className
 			)}
@@ -110,7 +111,7 @@ const CalendarWeekNumber: CalendarComponent<WeekNumberProps> = ({
 	...props
 }) => (
 	<td {...props}>
-		<div className="flex size-(--cell-size) items-center justify-center text-center">
+		<div className="flex items-center justify-center text-center block-(--cell-size) inline-(--cell-size)">
 			{children}
 		</div>
 	</td>
@@ -143,32 +144,32 @@ function Calendar({
 					className
 				)}
 				classNames={{
-					root: cn('w-fit', defaultClassNames.root),
+					root: cn('inline-fit', defaultClassNames.root),
 					months: cn(
 						'relative flex flex-col gap-4 md:flex-row',
 						defaultClassNames.months
 					),
-					month: cn('flex w-full flex-col gap-4', defaultClassNames.month),
+					month: cn('flex flex-col gap-4 inline-full', defaultClassNames.month),
 					nav: cn(
-						'absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1',
+						'absolute inset-x-0 inset-bs-0 flex items-center justify-between gap-1 inline-full',
 						defaultClassNames.nav
 					),
 					button_previous: cn(
 						buttonVariants({ variant: buttonVariant }),
-						'size-(--cell-size) p-0 select-none aria-disabled:opacity-50',
+						'p-0 select-none block-(--cell-size) inline-(--cell-size) aria-disabled:opacity-50',
 						defaultClassNames.button_previous
 					),
 					button_next: cn(
 						buttonVariants({ variant: buttonVariant }),
-						'size-(--cell-size) p-0 select-none aria-disabled:opacity-50',
+						'p-0 select-none block-(--cell-size) inline-(--cell-size) aria-disabled:opacity-50',
 						defaultClassNames.button_next
 					),
 					month_caption: cn(
-						'flex h-(--cell-size) w-full items-center justify-center px-(--cell-size)',
+						'flex items-center justify-center px-(--cell-size) block-(--cell-size) inline-full',
 						defaultClassNames.month_caption
 					),
 					dropdowns: cn(
-						'flex h-(--cell-size) w-full items-center justify-center gap-4 text-sm font-medium',
+						'flex items-center justify-center gap-4 text-sm font-medium block-(--cell-size) inline-full',
 						defaultClassNames.dropdowns
 					),
 					dropdown_root: cn(
@@ -176,7 +177,7 @@ function Calendar({
 						defaultClassNames.dropdown_root
 					),
 					dropdown: cn(
-						'bg-popover absolute inset-0 opacity-0',
+						'absolute inset-0 bg-popover opacity-0',
 						defaultClassNames.dropdown
 					),
 					months_dropdown: cn(
@@ -191,42 +192,45 @@ function Calendar({
 						'font-medium select-none',
 						captionLayout === 'label'
 							? 'text-sm'
-							: 'cn-calendar-caption-label [&>svg]:text-muted-foreground flex items-center gap-1 rounded-(--cell-radius) text-sm [&>svg]:size-3.5',
+							: 'cn-calendar-caption-label flex items-center gap-1 rounded-(--cell-radius) text-sm [&>svg]:text-muted-foreground [&>svg]:block-3.5 [&>svg]:inline-3.5',
 						defaultClassNames.caption_label
 					),
-					table: 'w-full border-collapse',
+					month_grid: cn(
+						'border-collapse inline-full',
+						defaultClassNames.month_grid
+					),
 					weekdays: cn('flex', defaultClassNames.weekdays),
 					weekday: cn(
-						'text-muted-foreground flex-1 rounded-(--cell-radius) text-[0.8rem] font-normal select-none',
+						'flex-1 rounded-(--cell-radius) text-[0.8rem] font-normal text-muted-foreground select-none',
 						defaultClassNames.weekday
 					),
-					week: cn('mt-2 flex w-full', defaultClassNames.week),
+					week: cn('mbs-2 flex inline-full', defaultClassNames.week),
 					week_number_header: cn(
-						'w-(--cell-size) select-none',
+						'select-none inline-(--cell-size)',
 						defaultClassNames.week_number_header
 					),
 					week_number: cn(
-						'text-muted-foreground text-[0.8rem] select-none',
+						'text-[0.8rem] text-muted-foreground select-none',
 						defaultClassNames.week_number
 					),
 					day: cn(
-						'group/day relative aspect-square h-full w-full rounded-(--cell-radius) p-0 text-center select-none [&:last-child[data-selected=true]_button]:rounded-r-(--cell-radius)',
+						'group/day relative aspect-square rounded-(--cell-radius) p-0 text-center select-none block-full inline-full [&:last-child[data-selected=true]_button]:rounded-e-(--cell-radius)',
 						props.showWeekNumber
-							? '[&:nth-child(2)[data-selected=true]_button]:rounded-l-(--cell-radius)'
-							: '[&:first-child[data-selected=true]_button]:rounded-l-(--cell-radius)',
+							? '[&:nth-child(2)[data-selected=true]_button]:rounded-s-(--cell-radius)'
+							: '[&:first-child[data-selected=true]_button]:rounded-s-(--cell-radius)',
 						defaultClassNames.day
 					),
 					range_start: cn(
-						'bg-muted after:bg-muted relative isolate z-0 rounded-l-(--cell-radius) after:absolute after:inset-y-0 after:right-0 after:w-4',
+						'relative isolate z-0 rounded-s-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:inset-e-0 after:bg-muted after:inline-4',
 						defaultClassNames.range_start
 					),
 					range_middle: cn('rounded-none', defaultClassNames.range_middle),
 					range_end: cn(
-						'bg-muted after:bg-muted relative isolate z-0 rounded-r-(--cell-radius) after:absolute after:inset-y-0 after:left-0 after:w-4',
+						'relative isolate z-0 rounded-e-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:inset-s-0 after:bg-muted after:inline-4',
 						defaultClassNames.range_end
 					),
 					today: cn(
-						'bg-muted text-foreground rounded-(--cell-radius) data-[selected=true]:rounded-none',
+						'rounded-(--cell-radius) bg-muted text-foreground data-[selected=true]:rounded-none',
 						defaultClassNames.today
 					),
 					outside: cn(

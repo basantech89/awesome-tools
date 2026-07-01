@@ -1,0 +1,13 @@
+{
+  "version": "1.99.0",
+  "timestamp": 1798278605500,
+  "summary": {
+    "number_of_files": 82,
+    "number_of_rules": 319,
+    "threads_count": 8,
+    "start_time": 4.341290167,
+    "files_with_issues": 0,
+    "error_count": 0,
+    "warning_count": 0
+  }
+}

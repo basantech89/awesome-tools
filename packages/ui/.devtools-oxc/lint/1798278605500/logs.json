@@ -1,0 +1,12 @@
+{
+  "files": [],
+  "config": [
+    {
+      "tool": "oxlint",
+      "format": "ts",
+      "path": "oxlint.config.ts",
+      "content": "import { defineConfig } from 'oxlint'\n\nimport rootConfig from '../../oxlint.config.ts'\n\nexport default defineConfig({\n\textends: [rootConfig],\n\tsettings: {\n\t\t'better-tailwindcss': {\n\t\t\tcwd: import.meta.dirname,\n\t\t\tentryPoint: './src/styles.css'\n\t\t},\n\t\ttailwindcss: {\n\t\t\tentryPoint: './src/styles.css'\n\t\t}\n\t}\n})\n",
+      "source": "oxc"
+    }
+  ]
+}

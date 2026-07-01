@@ -1,3 +1,15 @@
+import React from 'react'
+
+import type {
+	ColumnFiltersState,
+	PaginationState,
+	Row,
+	RowData,
+	SortingState
+} from '@tanstack/react-table'
+
+import { format } from 'date-fns'
+
 import {
 	Button,
 	DropdownMenu,
@@ -7,22 +19,16 @@ import {
 	TypographyMuted,
 	TypographyP
 } from '@awesome-tools/ui'
-import { keys, omit, values } from '@awesome-tools/utils'
-import {
-	ColumnFiltersState,
-	PaginationState,
-	Row,
-	SortingState
-} from '@tanstack/react-table'
-import { format } from 'date-fns'
-import { HardDriveDownload } from 'lucide-react'
-import React from 'react'
+import { keys, omit, values, isDate } from '@awesome-tools/utils'
 
-import { useDataGrid } from './data-grid'
+import { HardDriveDownloadIcon } from '@animateicons/react/lucide/hard-drive-download-icon'
+
+import { type DataGridFeatures, useDataGrid } from './data-grid'
 import {
-	AdvancedColumnFilters,
-	initialAdvancedColumnFilters
+	type ColumnAdvancedFilters,
+	initialColumnAdvancedFilters
 } from './data-grid-features'
+import useDataGridSubscription from './use-data-grid-subscription'
 
 function exportData<T extends object>(
 	headersMap: Map<string, string>,
@@ -45,8 +51,9 @@ function exportData<T extends object>(
 	data.map(row => values(row).filter(item => !notFoundColumns.includes(item)))
 
 	let index = 1
+
 	for (const item of data) {
-		const rowData: unknown[] = values(omit(item, notFoundColumns))
+		const rowData: unknown[] = values(omit(item, ...notFoundColumns))
 
 		if (includeIndex) {
 			rowData.unshift(index)
@@ -67,27 +74,42 @@ function exportData<T extends object>(
 	const link = document.createElement('a')
 	link.href = url
 	link.download = `${fileName}.csv`
-	document.body.appendChild(link)
+	document.body.append(link)
 
 	link.click()
 	document.body.removeChild(link)
 	URL.revokeObjectURL(url)
 }
 
-function getDataFromRows<TData extends object>(rows: Row<TData>[]) {
-	return rows.map(row => ({
-		rowNumber: row.index + 1,
-		...keys(row.original).reduce(
-			(acc, key) => {
-				acc[key] = Array.isArray(row.original[key])
-					? (row.original[key] as unknown[]).join(', ')
-					: row.original[key]
+function getDataItem(item: unknown) {
+	if (Array.isArray(item)) {
+		return (item as unknown[]).join(', ')
+	}
 
-				return acc
-			},
-			{} as Record<string, unknown>
-		)
-	}))
+	if (isDate(item)) {
+		return format(item, 'PPPPpp')
+	}
+
+	return item
+}
+
+function getDataFromRows<TData extends RowData>(
+	rows: Row<DataGridFeatures, TData>[]
+) {
+	return rows.map(row => {
+		const original = row.original as Record<string, unknown>
+
+		return {
+			rowNumber: row.index + 1,
+			...keys(original).reduce(
+				(acc, key) => {
+					acc[key] = getDataItem(original[key])
+					return acc
+				},
+				{} as Record<string, unknown>
+			)
+		}
+	})
 }
 
 function getData<TData extends object>(data: TData[]) {
@@ -95,15 +117,15 @@ function getData<TData extends object>(data: TData[]) {
 		rowNumber: index + 1,
 		...keys(item).reduce(
 			(acc, key) => {
-				acc[key] = Array.isArray(item[key])
-					? (item[key] as unknown[]).join(', ')
-					: item[key]
+				acc[key] = getDataItem(item[key])
 				return acc
 			},
 			{} as Record<string, unknown>
 		)
 	}))
 }
+
+const today = new Date()
 
 export function DataGridTableExport<TData extends object>({
 	fileName,
@@ -117,20 +139,30 @@ export function DataGridTableExport<TData extends object>({
 		pagination: PaginationState
 		sorting: SortingState
 		columnFilters: ColumnFiltersState
-		advancedColumnFilters: AdvancedColumnFilters
+		columnAdvancedFilters: ColumnAdvancedFilters
 	}) => Promise<TData[]>
 }) {
-	const { table } = useDataGrid<TData>()
+	'use no memo'
+
+	const table = useDataGrid()
 
 	const isManualPagination = table.options.manualPagination
-	const { pagination, sorting, columnFilters, advancedColumnFilters } =
-		table.getState()
+
+	const { pagination, sorting, columnFilters, columnAdvancedFilters } =
+		useDataGridSubscription(
+			'pagination',
+			'sorting',
+			'columnFilters',
+			'columnAdvancedFilters',
+			'columnVisibility',
+			'columnOrder',
+			'rowSelection'
+		)
 
 	const totalRows = totalRowCount || table.options.rowCount || 0
-
 	const columns = table.getAllLeafColumns()
 
-	const timeNow = format(new Date(), 'yyyy-MM-dd-HH-mm-ss')
+	const timeNow = format(today, 'yyyy-MM-dd-HH-mm-ss')
 
 	const headers = columns.reduce((acc, c) => {
 		acc.set(c.id, c.label)
@@ -138,15 +170,16 @@ export function DataGridTableExport<TData extends object>({
 	}, new Map<string, string>())
 
 	const exportAll = async () => {
-		let data
+		let data: { rowNumber: number }[]
 
 		if (fetchFn) {
 			const pagination = { pageIndex: 0, pageSize: totalRows }
+
 			const rows = await fetchFn({
 				pagination,
 				sorting: [],
 				columnFilters: [],
-				advancedColumnFilters: initialAdvancedColumnFilters
+				columnAdvancedFilters: initialColumnAdvancedFilters
 			})
 
 			data = getData(rows)
@@ -159,18 +192,19 @@ export function DataGridTableExport<TData extends object>({
 	}
 
 	const exportAllRows = async () => {
-		let data
+		let data: { rowNumber: number }[]
+
 		if (fetchFn) {
 			const rows = await fetchFn({
 				pagination: { pageIndex: 0, pageSize: totalRows },
 				sorting,
 				columnFilters,
-				advancedColumnFilters
+				columnAdvancedFilters
 			})
 
 			data = getData(rows)
 		} else {
-			const rows = table.getPrePaginationRowModel().rows
+			const rows = table.getPrePaginatedRowModel().rows
 			data = getDataFromRows(rows)
 		}
 
@@ -184,12 +218,13 @@ export function DataGridTableExport<TData extends object>({
 
 	const exportPageRows = async () => {
 		let data
+
 		if (fetchFn) {
 			const rows = await fetchFn({
 				pagination,
 				sorting,
 				columnFilters,
-				advancedColumnFilters
+				columnAdvancedFilters
 			})
 
 			data = getData(rows)
@@ -209,6 +244,7 @@ export function DataGridTableExport<TData extends object>({
 	const exportSelectedRows = () => {
 		const selectedRows = table.getSelectedRowModel().rows
 		const data = getDataFromRows(selectedRows)
+
 		exportData(
 			headers,
 			data,
@@ -232,12 +268,12 @@ export function DataGridTableExport<TData extends object>({
 						className="justify-between font-normal"
 						variant="outline"
 					>
-						<HardDriveDownload className="text-muted-foreground size-3.5" />
+						<HardDriveDownloadIcon className="text-muted-foreground block-3.5 inline-3.5" />
 						Export
 					</Button>
 				}
 			/>
-			<DropdownMenuContent {...props} className="min-w-96">
+			<DropdownMenuContent {...props} className="p-2 min-inline-96">
 				<DropdownMenuItem onClick={exportAll} className="block cursor-pointer">
 					<TypographyP>Export All Data</TypographyP>
 					<TypographyMuted>

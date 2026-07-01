@@ -1,5 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-
 import {
 	Button,
 	CardDescription,
@@ -9,9 +7,11 @@ import {
 	FieldLabel
 } from '@awesome-tools/ui'
 import { expect, fn } from 'storybook/test'
-import z from 'zod'
+import { z } from 'zod/v4'
 
 import type { Provider } from '#blocks/types'
+
+import preview from '#.storybook/preview'
 
 import { FormBuilder } from '../forms/form-builder'
 import { PasswordField } from '../forms/password-field'
@@ -20,14 +20,10 @@ import { Auth, AuthAction, AuthContent, AuthFooter, AuthHeader } from './auth'
 import { SigninContent, SigninForm } from './sign-in'
 import { SignupContent, SignupForm } from './sign-up'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Auth/Authentication',
 	component: Auth
-} satisfies Meta<typeof Auth>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 const action = fn()
 
@@ -50,7 +46,7 @@ const providers: Provider[] = [
 	}
 ]
 
-export const Default: Story = {
+export const Default = meta.story({
 	args: {},
 	render: () => (
 		<Auth>
@@ -63,7 +59,7 @@ export const Default: Story = {
 					<SigninForm
 						forgotPassword={
 							<a
-								className="ml-auto text-sm underline-offset-2 hover:underline"
+								className="ms-auto text-sm underline-offset-2 hover:underline"
 								href="/"
 							>
 								Forgot your password?
@@ -83,21 +79,21 @@ export const Default: Story = {
 	play: async ({ canvas, userEvent }) => {
 		const emailInput = canvas.getByLabelText('Email')
 		await userEvent.type(emailInput, 'user@example.com')
-		expect(emailInput).toHaveValue('user@example.com')
+		await expect(emailInput).toHaveValue('user@example.com')
 
 		const passwordInput = canvas.getByPlaceholderText('Password')
 		await userEvent.type(passwordInput, 'Test@123')
-		expect(passwordInput).toHaveValue('Test@123')
+		await expect(passwordInput).toHaveValue('Test@123')
 
 		const submitButton = canvas.getByRole('button', { name: 'Login' })
 
 		await userEvent.click(submitButton)
 
-		expect(action).toHaveBeenCalled()
+		await expect(action).toHaveBeenCalled()
 	}
-}
+})
 
-export const ManyProviders: Story = {
+export const ManyProviders = meta.story({
 	render: () => (
 		<Auth>
 			<AuthHeader>
@@ -109,7 +105,7 @@ export const ManyProviders: Story = {
 					<SigninForm
 						forgotPassword={
 							<a
-								className="ml-auto text-sm underline-offset-2 hover:underline"
+								className="ms-auto text-sm underline-offset-2 hover:underline"
 								href="/"
 							>
 								Forgot your password?
@@ -127,9 +123,9 @@ export const ManyProviders: Story = {
 			</AuthFooter>
 		</Auth>
 	)
-}
+})
 
-export const OneProvider: Story = {
+export const OneProvider = meta.story({
 	render: () => (
 		<Auth>
 			<AuthHeader>
@@ -141,7 +137,7 @@ export const OneProvider: Story = {
 					<SigninForm
 						forgotPassword={
 							<a
-								className="ml-auto text-sm underline-offset-2 hover:underline"
+								className="ms-auto text-sm underline-offset-2 hover:underline"
 								href="/"
 							>
 								Forgot your password?
@@ -159,9 +155,9 @@ export const OneProvider: Story = {
 			</AuthFooter>
 		</Auth>
 	)
-}
+})
 
-export const TwoProviders: Story = {
+export const TwoProviders = meta.story({
 	render: () => (
 		<Auth>
 			<AuthHeader>
@@ -173,7 +169,7 @@ export const TwoProviders: Story = {
 					<SigninForm
 						forgotPassword={
 							<a
-								className="ml-auto text-sm underline-offset-2 hover:underline"
+								className="ms-auto text-sm underline-offset-2 hover:underline"
 								href="/"
 							>
 								Forgot your password?
@@ -191,9 +187,9 @@ export const TwoProviders: Story = {
 			</AuthFooter>
 		</Auth>
 	)
-}
+})
 
-export const ThreeProviders: Story = {
+export const ThreeProviders = meta.story({
 	render: () => (
 		<Auth>
 			<AuthHeader>
@@ -205,7 +201,7 @@ export const ThreeProviders: Story = {
 					<SigninForm
 						forgotPassword={
 							<a
-								className="ml-auto text-sm underline-offset-2 hover:underline"
+								className="ms-auto text-sm underline-offset-2 hover:underline"
 								href="/"
 							>
 								Forgot your password?
@@ -223,9 +219,9 @@ export const ThreeProviders: Story = {
 			</AuthFooter>
 		</Auth>
 	)
-}
+})
 
-export const CustomContent: Story = {
+export const CustomContent = meta.story({
 	render: () => (
 		<Auth>
 			<AuthHeader className="justify-items-center-safe">
@@ -257,7 +253,7 @@ export const CustomContent: Story = {
 							>
 								<FieldLabel htmlFor="password">Password</FieldLabel>
 								<a
-									className="ml-auto text-end text-sm underline-offset-2 hover:underline"
+									className="ms-auto text-end text-sm underline-offset-2 hover:underline"
 									href="/"
 								>
 									Forgot your password?
@@ -265,7 +261,7 @@ export const CustomContent: Story = {
 							</PasswordField>
 						</div>
 						<FormBuilder.Submit>
-							<Button className="w-full">Login</Button>
+							<Button className="inline-full">Login</Button>
 						</FormBuilder.Submit>
 					</FieldGroup>
 				</form>
@@ -279,9 +275,9 @@ export const CustomContent: Story = {
 			</AuthFooter>
 		</Auth>
 	)
-}
+})
 
-export const Signup: Story = {
+export const Signup = meta.story({
 	render: () => (
 		<Auth>
 			<AuthHeader className="justify-items-center-safe">
@@ -302,4 +298,4 @@ export const Signup: Story = {
 			</AuthFooter>
 		</Auth>
 	)
-}
+})

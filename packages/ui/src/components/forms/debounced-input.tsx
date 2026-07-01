@@ -1,50 +1,105 @@
 import React from 'react'
 
-import { Input } from '.'
+import { X } from 'lucide-react'
 
+import {
+	Input,
+	InputGroup,
+	InputGroupAddon,
+	InputGroupButton,
+	InputGroupInput
+} from '.'
+
+// The field shows edits immediately and reports them to the parent only after
+// the user pauses typing for `debounce` ms. Clearing the field is reported
+// immediately through `onClear` and never triggers `onChange`.
 export function DebouncedInput<
 	T extends React.ComponentProps<typeof Input>['value']
 >({
-	value: initialValue,
+	value: parentValue,
 	onChange,
+	onClear,
 	debounce = 500,
+	slot = 'input',
 	...props
 }: {
 	value: T
 	onChange: (value: T) => void
+	onClear?: () => void
+	slot?: 'input-group' | 'input'
 	debounce?: number
 } & Omit<React.ComponentProps<typeof Input>, 'onChange'>) {
-	const [value, setValue] = React.useState<T>(initialValue)
-	const prevValueRef = React.useRef<T>(value)
+	const [value, setValue] = React.useState<T>(parentValue)
+	const [prevParentValue, setPrevParentValue] = React.useState<T>(parentValue)
 
-	React.useEffect(() => {
-		if (Object.is(prevValueRef.current, value)) {
+	const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
+
+	// Adopt a new value from the parent (undefined leaves the draft alone).
+	if (!Object.is(prevParentValue, parentValue)) {
+		setPrevParentValue(parentValue)
+
+		if (parentValue !== undefined) {
+			setValue(parentValue)
+		}
+	}
+
+	// Drop any pending edit when the parent resets the value or on unmount.
+	React.useEffect(
+		() => () => {
+			if (parentValue !== undefined) {
+				clearTimeout(timer.current)
+			}
+		},
+		[parentValue]
+	)
+
+	const update = (next: string) => {
+		clearTimeout(timer.current)
+		setValue(next as T)
+
+		if (next === '') {
+			if (value !== '' && value !== undefined) {
+				onClear?.()
+			}
+
 			return
 		}
 
-		let timeout: NodeJS.Timeout | null = null
+		timer.current = setTimeout(() => onChange(next as T), debounce)
+	}
 
-		if (timeout) {
-			clearTimeout(timeout)
-		}
+	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		update(e.target.value)
+	}
 
-		timeout = setTimeout(() => {
-			onChange(value)
-			prevValueRef.current = value
-		}, debounce)
-
-		return () => clearTimeout(timeout)
-	}, [value, debounce, onChange])
-
-	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) =>
-		setValue(e.target.value as T)
+	if (slot === 'input') {
+		return (
+			<Input
+				{...props}
+				data-slot="debounced-input"
+				onChange={handleChange}
+				value={value}
+			/>
+		)
+	}
 
 	return (
-		<Input
-			{...props}
-			data-slot="debounced-input"
-			onChange={handleChange}
-			value={value}
-		/>
+		<InputGroup>
+			<InputGroupInput
+				{...props}
+				data-slot="debounced-input"
+				onChange={handleChange}
+				value={value}
+			/>
+			<InputGroupAddon align="inline-end">
+				<InputGroupButton
+					size="icon-xs"
+					onClick={() => update('')}
+					aria-label="clear the input value"
+				>
+					<X />
+				</InputGroupButton>
+			</InputGroupAddon>
+		</InputGroup>
 	)
 }

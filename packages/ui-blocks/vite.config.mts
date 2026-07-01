@@ -1,6 +1,6 @@
 /// <reference types='vitest' />
 
-import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin'
+import { libraryBuild } from '@awesome-tools/vite-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { globSync } from 'node:fs'
@@ -33,38 +33,14 @@ const getInputEntries = () => {
 	)
 }
 
-const externalPackages = [
-	'react',
-	'react-dom',
-	'react/jsx-runtime',
-	'@tanstack/react-table',
-	'zod',
-	'tailwindcss',
-	'tailwind-merge',
-	'tailwind-variants',
-	'@dnd-kit/abstract',
-	'@dnd-kit/dom',
-	'@dnd-kit/helpers',
-	'@dnd-kit/react',
-	'date-fns',
-	'react-day-picker',
-	'sonner',
-	'lucide-react',
-	'@awesome-tools/ui',
-	'@awesome-tools/utils'
-]
-
-const isExternalPackage = (id: string) =>
-	externalPackages.some(pkg => id === pkg || id.startsWith(`${pkg}/`))
-
 export default defineConfig(({ command }) => {
 	const plugins = [
+		libraryBuild(import.meta.dirname),
 		react(),
 		dts({
 			entryRoot: 'src',
 			tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json')
-		}),
-		nxViteTsPaths()
+		})
 	]
 
 	if (command === 'serve') {
@@ -75,6 +51,9 @@ export default defineConfig(({ command }) => {
 		root: import.meta.dirname,
 		cacheDir: '../../node_modules/.vite/packages/ui-blocks',
 		plugins,
+		resolve: {
+			tsconfigPaths: true
+		},
 		build: {
 			outDir: './dist',
 			emptyOutDir: true,
@@ -96,19 +75,15 @@ export default defineConfig(({ command }) => {
 				formats: ['es'],
 				cssFileName: 'styles'
 			},
-			rollupOptions: {
+			rolldownOptions: {
 				input: {
 					...getInputEntries(),
 					styles: resolve(process.cwd(), 'src/styles.css')
 				},
-				// External packages that should not be bundled into your library.
-				external: isExternalPackage,
 				plugins: [preserveDirectives()],
 				output: {
 					preserveModules: true,
-					preserveModulesRoot: 'src',
-					entryFileNames: `[name].js`
-					// chunkFileNames: `[name].[hash].[ext]`,
+					preserveModulesRoot: 'src'
 				}
 			},
 			minify: false

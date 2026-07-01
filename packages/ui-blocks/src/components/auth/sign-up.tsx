@@ -1,7 +1,14 @@
 import type React from 'react'
 
 import { Button, Field, FieldGroup } from '@awesome-tools/ui'
-import { type Dict, z } from '@awesome-tools/utils'
+import {
+	type Dict,
+	minLower,
+	minNumber,
+	minSymbol,
+	minUpper
+} from '@awesome-tools/utils'
+import * as z from 'zod/v4'
 
 import type { FormValue, UseFormProps } from '#blocks/hooks/use-form'
 
@@ -25,10 +32,12 @@ const signupDataSchema: z.ZodObject<Dict<string, z.ZodType<FormValue>>> = z
 		password: z
 			.string()
 			.min(8, 'Password must be at least 8 characters long')
-			.minLower(1, 'Password must contain at least 1 lowercase letter')
-			.minNumber(1, 'Password must contain at least 1 number')
-			.minSymbol(1, 'Password must contain at least 1 special character')
-			.minUpper(1, 'Password must contain at least 1 uppercase letter')
+			.check(
+				minLower(1, 'Password must contain at least 1 lowercase letter'),
+				minNumber(1, 'Password must contain at least 1 number'),
+				minSymbol(1, 'Password must contain at least 1 special character'),
+				minUpper(1, 'Password must contain at least 1 uppercase letter')
+			)
 			.meta({ dependOn: ['confirmPassword'] }),
 		confirmPassword: z
 			.string()
@@ -119,7 +128,7 @@ function SignupForm({
 					showTooltip
 				/>
 				<FormBuilder.Submit>
-					<Button className="w-full">Sign Up</Button>
+					<Button className="inline-full">Sign Up</Button>
 				</FormBuilder.Submit>
 			</FieldGroup>
 		)

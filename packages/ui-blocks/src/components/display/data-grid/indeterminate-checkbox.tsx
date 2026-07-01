@@ -1,7 +1,6 @@
 import { Button, Checkbox } from '@awesome-tools/ui'
+import { cn } from 'cn'
 import React from 'react'
-
-import { cn } from '#blocks/lib/utils'
 
 export default function IndeterminateCheckbox({
 	indeterminate,
@@ -45,7 +44,7 @@ export default function IndeterminateCheckbox({
 		<div className="group relative flex items-center justify-center">
 			<Button
 				className={cn(
-					'text-muted-foreground text-xs opacity-100 transition-opacity group-hover:opacity-0 group-has-checked:opacity-0'
+					'text-xs text-muted-foreground opacity-100 transition-opacity group-hover:opacity-0 group-has-checked:opacity-0'
 				)}
 				size="xs"
 				variant="ghost"

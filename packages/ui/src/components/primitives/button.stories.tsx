@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-
 import { MapPin } from 'lucide-react'
 import React from 'react'
 import { fn } from 'storybook/test'
+
+import preview from '#.storybook/preview'
 
 import { Button, type ButtonVariants } from './button'
 
@@ -21,6 +21,7 @@ const buttonSizes: NonNullable<ButtonVariants['size']>[] = [
 	'default',
 	'lg'
 ]
+
 const iconButtonSizes: NonNullable<ButtonVariants['size']>[] = [
 	'icon-xs',
 	'icon-sm',
@@ -28,7 +29,7 @@ const iconButtonSizes: NonNullable<ButtonVariants['size']>[] = [
 	'icon-lg'
 ]
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Primitives/Button',
 	component: Button,
 	argTypes: {
@@ -52,21 +53,17 @@ const meta = {
 		}
 	},
 	args: { onClick: fn(), variant: 'default', size: 'default' }
-} satisfies Meta<typeof Button>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 const Icon = () => <MapPin />
 
-export const Default: Story = {
+export const Default = meta.story({
 	args: {
 		children: 'Button'
 	}
-}
+})
 
-export const Variants: Story = {
+export const Variants = meta.story({
 	args: {
 		size: 'default'
 	},
@@ -94,9 +91,9 @@ export const Variants: Story = {
 			</div>
 		</div>
 	)
-}
+})
 
-export const Sizes: Story = {
+export const Sizes = meta.story({
 	args: {
 		variant: 'default'
 	},
@@ -112,9 +109,9 @@ export const Sizes: Story = {
 			</div>
 		</div>
 	)
-}
+})
 
-export const ButtonWithIcons: Story = {
+export const ButtonWithIcons = meta.story({
 	args: {
 		variant: 'default',
 		size: 'default'
@@ -131,9 +128,9 @@ export const ButtonWithIcons: Story = {
 			</div>
 		</div>
 	)
-}
+})
 
-export const IconButtons: Story = {
+export const IconButtons = meta.story({
 	args: {
 		variant: 'default'
 	},
@@ -157,4 +154,4 @@ export const IconButtons: Story = {
 			</div>
 		</div>
 	)
-}
+})

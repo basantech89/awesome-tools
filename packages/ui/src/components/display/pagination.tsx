@@ -1,27 +1,46 @@
-import {
-	ChevronLeftIcon,
-	ChevronRightIcon,
-	MoreHorizontalIcon
-} from 'lucide-react'
 import * as React from 'react'
 
-import { Button, ButtonGroup } from '#ui'
-import { cn } from '#ui/lib/utils'
+import { cn } from 'cn'
+
+import { ChevronLeftIcon } from '@animateicons/react/lucide/chevron-left-icon'
+import { ChevronRightIcon } from '@animateicons/react/lucide/chevron-right-icon'
+import { EllipsisIcon } from '@animateicons/react/lucide/ellipsis-icon'
+
+import { Button } from '../primitives/button'
 
 function Pagination({ className, ...props }: React.ComponentProps<'nav'>) {
 	return (
 		<nav
+			role="navigation"
 			aria-label="pagination"
-			className={cn('mx-auto flex w-full justify-center', className)}
 			data-slot="pagination"
+			className={cn('mx-auto flex justify-center inline-full', className)}
 			{...props}
 		/>
 	)
 }
 
-function PaginationContent(props: React.ComponentProps<typeof ButtonGroup>) {
-	return <ButtonGroup data-slot="pagination-content" {...props} />
+function PaginationContent({
+	className,
+	...props
+}: React.ComponentProps<'div'>) {
+	return (
+		<div
+			data-slot="pagination-content"
+			className={cn('flex items-center gap-1', className)}
+			{...props}
+		/>
+	)
 }
+
+function PaginationItem({ ...props }: React.ComponentProps<'li'>) {
+	return <li data-slot="pagination-item" {...props} />
+}
+
+type PaginationLinkProps = {
+	isActive?: boolean
+} & Pick<React.ComponentProps<typeof Button>, 'size'> &
+	React.ComponentProps<'a'>
 
 type PaginationButtonProps = {
 	isActive?: boolean
@@ -64,36 +83,62 @@ function PaginationButton({
 	return <Button {...btnProps} {...props} {...ariaProps} />
 }
 
+function PaginationLink({
+	className,
+	isActive,
+	size = 'icon',
+	...props
+}: PaginationLinkProps) {
+	return (
+		<Button
+			variant={isActive ? 'outline' : 'ghost'}
+			size={size}
+			className={cn(className)}
+			nativeButton={false}
+			render={
+				<a
+					aria-current={isActive ? 'page' : undefined}
+					data-slot="pagination-link"
+					data-active={isActive}
+					{...props}
+				/>
+			}
+		/>
+	)
+}
+
 function PaginationPrevious({
 	className,
+	text = 'Previous',
 	...props
-}: React.ComponentProps<typeof PaginationButton>) {
+}: React.ComponentProps<typeof PaginationButton> & { text?: string }) {
 	return (
 		<PaginationButton
 			aria-label="Go to previous page"
-			className={cn('pl-2', className)}
 			size="default"
+			className={cn('ps-1.5!', className)}
 			{...props}
 		>
-			<ChevronLeftIcon data-icon="inline-start" />
-			<span className="hidden sm:block">Previous</span>
+			<ChevronLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
+			<span className="hidden sm:block">{text}</span>
 		</PaginationButton>
 	)
 }
 
 function PaginationNext({
 	className,
+	text = 'Next',
 	...props
-}: React.ComponentProps<typeof PaginationButton>) {
+}: React.ComponentProps<typeof PaginationButton> & { text?: string }) {
 	return (
 		<PaginationButton
 			aria-label="Go to next page"
-			className={cn('pr-2', className)}
 			size="default"
+			className={cn('pe-1.5!', className)}
 			{...props}
 		>
-			<span className="hidden sm:block">Next</span>
-			<ChevronRightIcon data-icon="inline-end" />
+			<span className="hidden sm:block">{text}</span>
+			<ChevronRightIcon data-icon="inline-end" className="rtl:rotate-180" />
 		</PaginationButton>
 	)
 }
@@ -103,16 +148,8 @@ function PaginationEllipsis({
 	...props
 }: React.ComponentProps<typeof Button>) {
 	return (
-		<Button
-			className={cn(
-				"flex size-8 items-center justify-center [&_svg:not([class*='size-'])]:size-4",
-				className
-			)}
-			data-slot="pagination-ellipsis"
-			variant="outline"
-			{...props}
-		>
-			<MoreHorizontalIcon />
+		<Button data-slot="pagination-ellipsis" variant="link" {...props}>
+			<EllipsisIcon data-icon="inline-end" className="rtl:rotate-180" />
 			<span className="sr-only">More pages</span>
 		</Button>
 	)
@@ -153,6 +190,7 @@ function usePaginationRange({
 	}
 
 	const leftSiblingIndex = Math.max(activePage - siblings, boundaries)
+
 	const rightSiblingIndex = Math.min(
 		activePage + siblings,
 		totalPages - boundaries
@@ -163,6 +201,7 @@ function usePaginationRange({
 
 	if (!shouldShowLeftDots && shouldShowRightDots) {
 		const leftItemCount = siblings * 2 + boundaries + 2
+
 		return [
 			...range(1, leftItemCount),
 			ELLIPSIS.NEXT,
@@ -172,6 +211,7 @@ function usePaginationRange({
 
 	if (shouldShowLeftDots && !shouldShowRightDots) {
 		const rightItemCount = boundaries + 1 + 2 * siblings
+
 		return [
 			...range(1, boundaries),
 			ELLIPSIS.PREVIOUS,
@@ -192,7 +232,9 @@ export {
 	Pagination,
 	PaginationContent,
 	PaginationEllipsis,
+	PaginationItem,
 	PaginationButton,
+	PaginationLink,
 	PaginationNext,
 	PaginationPrevious,
 	usePaginationRange

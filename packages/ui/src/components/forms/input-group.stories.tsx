@@ -1,5 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-
 import {
 	ArrowUpIcon,
 	CheckIcon,
@@ -12,9 +10,17 @@ import {
 } from 'lucide-react'
 import React from 'react'
 
-import { Separator } from '../display/separator'
-import { Popover, PopoverContent, PopoverTrigger } from '../primitives/popover'
-import { Tooltip, TooltipContent, TooltipTrigger } from '../primitives/tooltip'
+import preview from '#.storybook/preview'
+
+import {
+	Separator,
+	Popover,
+	PopoverContent,
+	PopoverTrigger,
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger
+} from '..'
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -30,7 +36,7 @@ import {
 	InputGroupTextarea
 } from './input-group'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Forms/InputGroup',
 	component: InputGroup,
 	subcomponents: {
@@ -39,15 +45,11 @@ const meta = {
 		InputGroupInput,
 		InputGroupText
 	}
-} satisfies Meta<typeof InputGroup>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	render: () => (
-		<div className="is-full max-is-sm grid gap-6">
+		<div className="grid gap-6 inline-full max-inline-sm">
 			<InputGroup>
 				<InputGroupAddon>
 					<SearchIcon />
@@ -99,7 +101,7 @@ export const Default: Story = {
 						</DropdownMenuContent>
 					</DropdownMenu>
 					<InputGroupText className="ms-auto">52% used</InputGroupText>
-					<Separator className="bs-4!" orientation="vertical" />
+					<Separator className="block-4!" orientation="vertical" />
 					<InputGroupButton
 						className="rounded-full"
 						disabled
@@ -114,18 +116,18 @@ export const Default: Story = {
 			<InputGroup>
 				<InputGroupInput placeholder="@shadcn" />
 				<InputGroupAddon align="inline-end">
-					<div className="size-rem-4 bg-primary text-primary-foreground flex items-center justify-center rounded-full">
+					<div className="size-rem-4 flex items-center justify-center rounded-full bg-primary text-primary-foreground">
 						<CheckIcon className="size-rem-3" />
 					</div>
 				</InputGroupAddon>
 			</InputGroup>
 		</div>
 	)
-}
+})
 
-export const Icon: Story = {
+export const Icon = meta.story({
 	render: () => (
-		<div className="is-full max-is-sm grid gap-6">
+		<div className="grid gap-6 inline-full max-inline-sm">
 			<InputGroup>
 				<InputGroupInput placeholder="Search..." />
 				<InputGroupAddon>
@@ -156,11 +158,11 @@ export const Icon: Story = {
 			</InputGroup>
 		</div>
 	)
-}
+})
 
-export const Text: Story = {
+export const Text = meta.story({
 	render: () => (
-		<div className="is-full max-is-sm grid gap-6">
+		<div className="grid gap-6 inline-full max-inline-sm">
 			<InputGroup>
 				<InputGroupAddon>
 					<InputGroupText>$</InputGroupText>
@@ -188,21 +190,21 @@ export const Text: Story = {
 			<InputGroup>
 				<InputGroupTextarea placeholder="Enter your message" />
 				<InputGroupAddon align="block-end">
-					<InputGroupText className="text-muted-foreground text-xs">
+					<InputGroupText className="text-xs text-muted-foreground">
 						120 characters left
 					</InputGroupText>
 				</InputGroupAddon>
 			</InputGroup>
 		</div>
 	)
-}
+})
 
-export const Button: Story = {
+export const Button = meta.story({
 	render: function ButtonRender() {
 		const [isFavorite, setIsFavorite] = React.useState(false)
 
 		return (
-			<div className="is-full max-is-sm grid gap-6">
+			<div className="grid gap-6 inline-full max-inline-sm">
 				<InputGroup>
 					<InputGroupInput placeholder="https://x.com/shadcn" readOnly />
 					<InputGroupAddon align="inline-end">
@@ -236,7 +238,7 @@ export const Button: Story = {
 							</PopoverContent>
 						</Popover>
 					</InputGroupAddon>{' '}
-					<InputGroupAddon className="text-muted-foreground ps-1.5">
+					<InputGroupAddon className="ps-1.5 text-muted-foreground">
 						https://
 					</InputGroupAddon>
 					<InputGroupInput aria-label="url input" id="input-secure-19" />
@@ -262,4 +264,4 @@ export const Button: Story = {
 			</div>
 		)
 	}
-}
+})

@@ -8,6 +8,7 @@ export interface StandardTypedV1<Input = unknown, Output = Input> {
 	readonly '~standard': StandardTypedV1.Props<Input, Output>
 }
 
+// oxlint-disable-next-line typescript/no-namespace
 export declare namespace StandardTypedV1 {
 	/** The Standard Typed properties interface. */
 	export interface Props<Input = unknown, Output = Input> {
@@ -48,6 +49,7 @@ export interface StandardSchemaV1<Input = unknown, Output = Input> {
 	readonly '~standard': StandardSchemaV1.Props<Input, Output>
 }
 
+// oxlint-disable-next-line typescript/no-namespace
 export declare namespace StandardSchemaV1 {
 	/** The Standard Schema properties interface. */
 	export interface Props<
@@ -57,7 +59,7 @@ export declare namespace StandardSchemaV1 {
 		/** Validates unknown input values. */
 		readonly validate: (
 			value: unknown,
-			options?: StandardSchemaV1.Options | undefined
+			options?: StandardSchemaV1.Options
 		) => Result<Output> | Promise<Result<Output>>
 	}
 
@@ -98,10 +100,10 @@ export declare namespace StandardSchemaV1 {
 	}
 
 	/** The Standard types interface. */
-	export interface Types<
-		Input = unknown,
-		Output = Input
-	> extends StandardTypedV1.Types<Input, Output> {}
+	export type Types<Input = unknown, Output = Input> = StandardTypedV1.Types<
+		Input,
+		Output
+	>
 
 	/** Infers the input type of a Standard. */
 	export type InferInput<Schema extends StandardTypedV1> =
@@ -122,6 +124,7 @@ export interface StandardJSONSchemaV1<Input = unknown, Output = Input> {
 	readonly '~standard': StandardJSONSchemaV1.Props<Input, Output>
 }
 
+// oxlint-disable-next-line typescript/no-namespace
 export declare namespace StandardJSONSchemaV1 {
 	/** The Standard JSON Schema properties interface. */
 	export interface Props<
@@ -168,10 +171,10 @@ export declare namespace StandardJSONSchemaV1 {
 	}
 
 	/** The Standard types interface. */
-	export interface Types<
-		Input = unknown,
-		Output = Input
-	> extends StandardTypedV1.Types<Input, Output> {}
+	export type Types<Input = unknown, Output = Input> = StandardTypedV1.Types<
+		Input,
+		Output
+	>
 
 	/** Infers the input type of a Standard. */
 	export type InferInput<Schema extends StandardTypedV1> =

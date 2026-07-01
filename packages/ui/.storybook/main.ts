@@ -1,9 +1,12 @@
-import type { StorybookConfig } from '@storybook/react-vite'
-
+import { defineMain } from '@storybook/react-vite/node'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const config: StorybookConfig = {
+function getAbsolutePath(value: string) {
+	return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)))
+}
+
+export default defineMain({
 	stories: ['../src/**/*.@(mdx|stories.@(js|jsx|ts|tsx))'],
 	addons: [
 		getAbsolutePath('@storybook/addon-docs'),
@@ -21,17 +24,8 @@ const config: StorybookConfig = {
 				viteConfigPath: 'vite.storybook.ts'
 			}
 		}
-	},
-	typescript: {
-		reactDocgen: 'react-docgen-typescript'
 	}
-}
-
-function getAbsolutePath(value: string) {
-	return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)))
-}
-
-export default config
+})
 
 // To customize your Vite configuration you can use the viteFinal field.
 // Check https://storybook.js.org/docs/react/builders/vite#configuration

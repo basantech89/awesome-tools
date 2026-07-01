@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '#.storybook/preview';
 
 import { fn } from 'storybook/test'
 
 import { Label } from './label'
 import { Textarea } from './textarea'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Primitives/Textarea',
 	component: Textarea,
 	argTypes: {
@@ -24,15 +24,11 @@ const meta = {
 		placeholder: 'Enter message here',
 		onChange: fn()
 	}
-} satisfies Meta<typeof Textarea>
+})
 
-export default meta
+export const Default = meta.story()
 
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {}
-
-export const States: Story = {
+export const States = meta.story({
 	args: {
 		placeholder: 'Enter your message'
 	},
@@ -58,4 +54,4 @@ export const States: Story = {
 			</div>
 		</div>
 	)
-}
+})

@@ -7,10 +7,11 @@
 		"jsx": "preserve",
 		"skipLibCheck": true,
 		"paths": {
-			"#ui/*": [
-				"./src/*"
+			"#*": [
+				"./*"
 			]
-		}
+		},
+		"rootDir": "."
 	},
 	"exclude": [
 		"src/**/*.spec.ts",
@@ -37,6 +38,9 @@
 	"references": [
 		{
 			"path": "./tsconfig.lib.json"
+		},
+		{
+			"path": "../../tools/vite-plugin"
 		}
 	],
 	"files": [

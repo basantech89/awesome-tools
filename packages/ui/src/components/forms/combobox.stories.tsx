@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-
 import React from 'react'
+
+import preview from '#.storybook/preview'
 
 import { Item, ItemContent, ItemDescription, ItemTitle } from '../display/item'
 import { Button } from '../primitives/button'
@@ -23,14 +23,10 @@ import {
 	useComboboxAnchor
 } from './combobox'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Forms/Combobox',
 	component: Combobox
-} satisfies Meta<typeof Combobox>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 const fruits = [
 	'Apple',
@@ -60,16 +56,16 @@ const fruits = [
 	'Passionfruit'
 ]
 
-export const Default: Story = {
+export const Default = meta.story({
 	render: () => {
 		return (
-			<div className="w-full max-w-3xs">
+			<div className="inline-full max-inline-3xs">
 				<Combobox items={fruits}>
 					<ComboboxInput placeholder="Select a fruit" />
 					<ComboboxContent>
 						<ComboboxEmpty>No items found.</ComboboxEmpty>
 						<ComboboxList>
-							{item => (
+							{(item: string) => (
 								<ComboboxItem key={item} value={item}>
 									{item}
 								</ComboboxItem>
@@ -80,7 +76,7 @@ export const Default: Story = {
 			</div>
 		)
 	}
-}
+})
 
 const frameworks = [
 	'Next.js',
@@ -90,7 +86,7 @@ const frameworks = [
 	'Astro'
 ] as const
 
-export const WithClearButton: Story = {
+export const WithClearButton = meta.story({
 	render: () => {
 		return (
 			<Combobox defaultValue={frameworks[0]} items={frameworks}>
@@ -98,7 +94,7 @@ export const WithClearButton: Story = {
 				<ComboboxContent>
 					<ComboboxEmpty>No items found.</ComboboxEmpty>
 					<ComboboxList>
-						{item => (
+						{(item: string) => (
 							<ComboboxItem key={item} value={item}>
 								{item}
 							</ComboboxItem>
@@ -108,7 +104,7 @@ export const WithClearButton: Story = {
 			</Combobox>
 		)
 	}
-}
+})
 
 const timezones = [
 	{
@@ -146,7 +142,7 @@ const timezones = [
 	}
 ] as const
 
-export const WithGroupsAndSeparators: Story = {
+export const WithGroupsAndSeparators = meta.story({
 	render: () => {
 		return (
 			<Combobox items={timezones}>
@@ -154,11 +150,11 @@ export const WithGroupsAndSeparators: Story = {
 				<ComboboxContent>
 					<ComboboxEmpty>No timezones found.</ComboboxEmpty>
 					<ComboboxList>
-						{group => (
+						{(group: (typeof timezones)[number]) => (
 							<ComboboxGroup items={group.items} key={group.value}>
 								<ComboboxLabel>{group.value}</ComboboxLabel>
 								<ComboboxCollection>
-									{item => (
+									{(item: string) => (
 										<ComboboxItem key={item} value={item}>
 											{item}
 										</ComboboxItem>
@@ -172,7 +168,7 @@ export const WithGroupsAndSeparators: Story = {
 			</Combobox>
 		)
 	}
-}
+})
 
 const countries = [
 	{ code: '', value: '', continent: '', label: 'Select country' },
@@ -203,14 +199,14 @@ const countries = [
 	{ code: 'to', value: 'tonga', label: 'Tonga', continent: 'Oceania' }
 ]
 
-export const InPopup: Story = {
+export const InPopup = meta.story({
 	render: () => (
 		<Combobox defaultValue={countries[0]} items={countries}>
 			<ComboboxTrigger
 				aria-label="Select a country"
 				render={
 					<Button
-						className="w-64 justify-between font-normal"
+						className="justify-between font-normal inline-64"
 						variant="outline"
 					>
 						<ComboboxValue />
@@ -221,7 +217,7 @@ export const InPopup: Story = {
 				<ComboboxInput placeholder="Search" showTrigger={false} />
 				<ComboboxEmpty>No items found.</ComboboxEmpty>
 				<ComboboxList>
-					{item => (
+					{(item: (typeof countries)[number]) => (
 						<ComboboxItem key={item.code} value={item}>
 							{item.label}
 						</ComboboxItem>
@@ -230,15 +226,15 @@ export const InPopup: Story = {
 			</ComboboxContent>
 		</Combobox>
 	)
-}
+})
 
-export const MultipleOptions: Story = {
+export const MultipleOptions = meta.story({
 	render: function MultipleOptionsRender() {
 		const anchor = useComboboxAnchor()
 
 		return (
-			<div className="w-65.5">
-				<Combobox
+			<div className="inline-65.5">
+				<Combobox<(typeof frameworks)[number], true>
 					autoHighlight
 					defaultValue={[frameworks[0]]}
 					items={frameworks}
@@ -246,7 +242,7 @@ export const MultipleOptions: Story = {
 				>
 					<ComboboxChips ref={anchor}>
 						<ComboboxValue>
-							{values => (
+							{(values: typeof frameworks) => (
 								<React.Fragment>
 									{values.map((value: string) => (
 										<ComboboxChip key={value}>{value}</ComboboxChip>
@@ -259,7 +255,7 @@ export const MultipleOptions: Story = {
 					<ComboboxContent anchor={anchor}>
 						<ComboboxEmpty>No items found.</ComboboxEmpty>
 						<ComboboxList>
-							{item => (
+							{(item: string) => (
 								<ComboboxItem key={item} value={item}>
 									{item}
 								</ComboboxItem>
@@ -270,9 +266,9 @@ export const MultipleOptions: Story = {
 			</div>
 		)
 	}
-}
+})
 
-export const CustomItemRendering: Story = {
+export const CustomItemRendering = meta.story({
 	render: () => {
 		return (
 			<Combobox
@@ -285,7 +281,7 @@ export const CustomItemRendering: Story = {
 				<ComboboxContent>
 					<ComboboxEmpty>No countries found.</ComboboxEmpty>
 					<ComboboxList>
-						{country => (
+						{(country: (typeof countries)[number]) => (
 							<ComboboxItem key={country.code} value={country}>
 								<Item className="p-0" size="xs">
 									<ItemContent>
@@ -304,4 +300,4 @@ export const CustomItemRendering: Story = {
 			</Combobox>
 		)
 	}
-}
+})

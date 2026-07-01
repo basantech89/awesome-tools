@@ -14,8 +14,12 @@
 		"paths": {
 			"#blocks/*": [
 				"./src/*"
+			],
+			"#*": [
+				"./*"
 			]
-		}
+		},
+		"rootDir": "."
 	},
 	"exclude": [
 		"src/**/*.spec.ts",
@@ -35,13 +39,13 @@
 		"src/**/*.stories.mdx",
 		".storybook/*.js",
 		".storybook/*.ts",
-		"../.storybook/preview.tsx",
-		"./global.d.ts",
+		"./.storybook/preview.tsx",
+		"./global.d.ts"
 	],
 	"references": [
 		{
 			"path": "./tsconfig.lib.json"
-		},
+		}
 	],
 	"files": [
 		"../../node_modules/@nx/react/typings/styled-jsx.d.ts",

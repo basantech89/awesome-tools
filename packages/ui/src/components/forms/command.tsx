@@ -1,17 +1,22 @@
-import type * as React from 'react'
+'use client'
+
+import * as React from 'react'
 
 import { Command as CommandPrimitive } from 'cmdk-base'
+import { cn } from 'cn'
+
+import { SearchIcon } from '@animateicons/react/lucide/search-icon'
 import { CheckIcon } from 'lucide-react'
 
+import { useInputIconFocus } from '../../hooks'
 import {
 	Dialog,
 	DialogContent,
 	DialogDescription,
 	DialogHeader,
-	DialogTitle,
-	InputGroup
-} from '#ui'
-import { cn } from '#ui/lib/utils'
+	DialogTitle
+} from '../primitives/dialog'
+import { InputGroup, InputGroupAddon } from './input-group'
 
 function Command({
 	className,
@@ -19,11 +24,11 @@ function Command({
 }: React.ComponentProps<typeof CommandPrimitive>) {
 	return (
 		<CommandPrimitive
+			data-slot="command"
 			className={cn(
-				'bg-popover text-popover-foreground flex size-full flex-col overflow-hidden rounded-xl! p-1',
+				'flex flex-col overflow-hidden rounded-3xl bg-popover p-1 text-popover-foreground block-full inline-full',
 				className
 			)}
-			data-slot="command"
 			{...props}
 		/>
 	)
@@ -51,7 +56,7 @@ function CommandDialog({
 			</DialogHeader>
 			<DialogContent
 				className={cn(
-					'top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0',
+					'inset-bs-1/3 translate-y-0 overflow-hidden rounded-3xl! p-0',
 					className
 				)}
 				showCloseButton={showCloseButton}
@@ -64,21 +69,35 @@ function CommandDialog({
 
 function CommandInput({
 	className,
-	children,
 	...props
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
+	const { ref, triggerProps } = useInputIconFocus()
+
 	return (
-		<div className="p-1 pb-0" data-slot="command-input-wrapper">
-			<InputGroup className="border-input/30 bg-input/30 h-8! rounded-lg! shadow-none! *:data-[slot=input-group-addon]:pl-2!">
+		<div data-slot="command-input-wrapper" className="p-1 pbe-0">
+			<InputGroup className="bg-input/50 block-8!">
 				<CommandPrimitive.Input
+					data-slot="command-input"
 					className={cn(
-						'w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50',
+						'text-sm outline-hidden inline-full disabled:cursor-not-allowed disabled:opacity-50',
 						className
 					)}
-					data-slot="command-input"
 					{...props}
+					onFocus={event => {
+						props.onFocus?.(event)
+						triggerProps.onFocus()
+					}}
+					onBlur={event => {
+						props.onBlur?.(event)
+						triggerProps.onBlur()
+					}}
 				/>
-				{children}
+				<InputGroupAddon>
+					<SearchIcon
+						className="shrink-0 opacity-50 block-4 inline-4"
+						ref={ref}
+					/>
+				</InputGroupAddon>
 			</InputGroup>
 		</div>
 	)
@@ -90,11 +109,11 @@ function CommandList({
 }: React.ComponentProps<typeof CommandPrimitive.List>) {
 	return (
 		<CommandPrimitive.List
+			data-slot="command-list"
 			className={cn(
-				'no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none',
+				'no-scrollbar scroll-py-1 overflow-x-hidden overflow-y-auto outline-none max-block-72',
 				className
 			)}
-			data-slot="command-list"
 			{...props}
 		/>
 	)
@@ -106,8 +125,8 @@ function CommandEmpty({
 }: React.ComponentProps<typeof CommandPrimitive.Empty>) {
 	return (
 		<CommandPrimitive.Empty
-			className={cn('py-6 text-center text-sm', className)}
 			data-slot="command-empty"
+			className={cn('py-6 text-center text-sm', className)}
 			{...props}
 		/>
 	)
@@ -119,11 +138,11 @@ function CommandGroup({
 }: React.ComponentProps<typeof CommandPrimitive.Group>) {
 	return (
 		<CommandPrimitive.Group
+			data-slot="command-group"
 			className={cn(
-				'text-foreground **:[[cmdk-group-heading]]:text-muted-foreground overflow-hidden p-1 **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium',
+				'overflow-hidden p-1 text-foreground **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground',
 				className
 			)}
-			data-slot="command-group"
 			{...props}
 		/>
 	)
@@ -135,8 +154,8 @@ function CommandSeparator({
 }: React.ComponentProps<typeof CommandPrimitive.Separator>) {
 	return (
 		<CommandPrimitive.Separator
-			className={cn('bg-border -mx-1 h-px w-auto', className)}
 			data-slot="command-separator"
+			className={cn('my-1 bg-border/50 block-px', className)}
 			{...props}
 		/>
 	)
@@ -149,15 +168,15 @@ function CommandItem({
 }: React.ComponentProps<typeof CommandPrimitive.Item>) {
 	return (
 		<CommandPrimitive.Item
+			data-slot="command-item"
 			className={cn(
-				"group/command-item data-selected:bg-muted data-selected:text-foreground data-selected:**:[svg]:text-foreground relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+				"group/command-item relative flex cursor-default items-center gap-2 rounded-xl p-option-gap text-sm outline-hidden select-none min-block-7 in-data-[slot=dialog-content]:rounded-2xl data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-muted data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='block-'])]:block-4 [&_svg:not([class*='inline-'])]:inline-4 data-selected:*:[svg]:text-foreground",
 				className
 			)}
-			data-slot="command-item"
 			{...props}
 		>
 			{children}
-			<CheckIcon className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+			<CheckIcon className="ms-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
 		</CommandPrimitive.Item>
 	)
 }
@@ -168,11 +187,11 @@ function CommandShortcut({
 }: React.ComponentProps<'span'>) {
 	return (
 		<span
+			data-slot="command-shortcut"
 			className={cn(
-				'text-muted-foreground group-data-selected/command-item:text-foreground ml-auto text-xs tracking-widest',
+				'ms-auto text-xs tracking-widest text-muted-foreground group-data-selected/command-item:text-foreground',
 				className
 			)}
-			data-slot="command-shortcut"
 			{...props}
 		/>
 	)

@@ -11,13 +11,13 @@ import {
 	CommandList
 } from './command'
 
-const CommandBoxContext = React.createContext<unknown>(null)
+const CommandBoxContext = React.createContext<{
+	open: boolean
+	setOpen: (open: boolean) => void
+}>({ open: false, setOpen: () => {} })
 
 function useCommandBox() {
-	const ctx = React.use(CommandBoxContext) as {
-		open: boolean
-		setOpen: (open: boolean) => void
-	}
+	const ctx = React.use(CommandBoxContext)
 
 	if (!ctx) {
 		throw new Error('useCommandBox must be used within a CommandBox.')

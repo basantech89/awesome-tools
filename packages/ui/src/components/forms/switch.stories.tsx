@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '#.storybook/preview';
 
 import {
 	Field,
@@ -10,25 +10,21 @@ import {
 import { Label } from './label'
 import { Switch } from './switch'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Forms/Switch',
 	component: Switch
-} satisfies Meta<typeof Switch>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	render: () => (
 		<Field orientation="horizontal">
 			<Switch aria-label="toggle airplane mode" id="switch-basic" />
 			<FieldLabel htmlFor="switch-basic">Airplane Mode</FieldLabel>
 		</Field>
 	)
-}
+})
 
-export const Description: Story = {
+export const Description = meta.story({
 	render: () => (
 		<FieldLabel htmlFor="switch-focus-mode">
 			<Field orientation="horizontal">
@@ -46,9 +42,9 @@ export const Description: Story = {
 			</Field>
 		</FieldLabel>
 	)
-}
+})
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
 	render: () => (
 		<div className="flex flex-col gap-12">
 			<div className="flex items-center gap-2">
@@ -70,9 +66,9 @@ export const Disabled: Story = {
 			</div>
 		</div>
 	)
-}
+})
 
-export const Sizes: Story = {
+export const Sizes = meta.story({
 	render: () => (
 		<div className="flex flex-col gap-12">
 			<div className="flex items-center gap-2">
@@ -89,4 +85,4 @@ export const Sizes: Story = {
 			</div>
 		</div>
 	)
-}
+})

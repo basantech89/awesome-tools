@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '#.storybook/preview';
 
 import {
 	DropdownMenu,
@@ -17,16 +17,12 @@ import {
 	BreadcrumbSeparator
 } from './breadcrumb'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Display/Breadcrumb',
 	component: Breadcrumb
-} satisfies Meta<typeof Breadcrumb>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	render: () => (
 		<Breadcrumb>
 			<BreadcrumbList>
@@ -44,9 +40,9 @@ export const Default: Story = {
 			</BreadcrumbList>
 		</Breadcrumb>
 	)
-}
+})
 
-export const WithDrodown: Story = {
+export const WithDrodown = meta.story({
 	render: () => (
 		<Breadcrumb>
 			<BreadcrumbList>
@@ -82,9 +78,9 @@ export const WithDrodown: Story = {
 			</BreadcrumbList>
 		</Breadcrumb>
 	)
-}
+})
 
-export const WithLinks: Story = {
+export const WithLinks = meta.story({
 	render: () => (
 		<Breadcrumb>
 			<BreadcrumbList>
@@ -106,4 +102,4 @@ export const WithLinks: Story = {
 			</BreadcrumbList>
 		</Breadcrumb>
 	)
-}
+})

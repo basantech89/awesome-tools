@@ -13,7 +13,7 @@ if ! [[ $BRANCH =~ $BRANCH_REGEX ]]; then
   exit 1
 fi
 
-STAGED_PROJECTS=$(nx show projects --files=$(git diff --name-only --staged | paste -sd ',' -) --affected | tr '\n' ',')
+STAGED_PROJECTS=$(nx show projects --files=$(git diff --name-only --staged | paste -sd ',' -) --affected --exclude=<%= rootPackage %>) || exit 1
 STAGED_PROJECTS="${STAGED_PROJECTS%,}"
 
 echo "STAGED PROJECTS: $STAGED_PROJECTS"

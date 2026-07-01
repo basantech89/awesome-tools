@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-
 import { ArrowUpRightIcon } from 'lucide-react'
+
+import preview from '#.storybook/preview'
 
 import {
 	Button,
@@ -9,8 +9,7 @@ import {
 	CardDescription,
 	CardHeader,
 	CardTitle
-} from '#ui'
-
+} from '..'
 import {
 	Accordion,
 	AccordionContent,
@@ -18,14 +17,10 @@ import {
 	AccordionTrigger
 } from './accordion'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Primitives/Accordion',
 	component: Accordion
-} satisfies Meta<typeof Accordion>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 const items = [
 	{
@@ -47,9 +42,9 @@ const items = [
 	}
 ]
 
-export const Default: Story = {
+export const Default = meta.story({
 	render: () => (
-		<Accordion className="mx-auto w-lg">
+		<Accordion className="mx-auto inline-lg">
 			{items.map(item => (
 				<AccordionItem key={item.value} value={item.value}>
 					<AccordionTrigger>{item.trigger}</AccordionTrigger>
@@ -58,9 +53,9 @@ export const Default: Story = {
 			))}
 		</Accordion>
 	)
-}
+})
 
-export const Multiple: Story = {
+export const Multiple = meta.story({
 	render: () => {
 		const items = [
 			{
@@ -80,7 +75,7 @@ export const Multiple: Story = {
 		]
 
 		return (
-			<Accordion className="mx-auto max-w-lg" multiple>
+			<Accordion className="mx-auto max-inline-lg" multiple>
 				{items.map(item => (
 					<AccordionItem key={item.value} value={item.value}>
 						<AccordionTrigger>{item.trigger}</AccordionTrigger>
@@ -90,9 +85,9 @@ export const Multiple: Story = {
 			</Accordion>
 		)
 	}
-}
+})
 
-export const Border: Story = {
+export const Border = meta.story({
 	render: () => {
 		const items = [
 			{
@@ -127,27 +122,26 @@ export const Border: Story = {
 		]
 
 		return (
-			<Accordion className="mx-auto w-lg gap-2">
+			<Accordion
+				className="rounded-lg border max-inline-lg"
+				defaultValue={['billing']}
+			>
 				{items.map(item => (
 					<AccordionItem
-						className="rounded-lg border"
 						key={item.value}
 						value={item.value}
+						className="border-be px-4 last:border-be-0"
 					>
-						<AccordionTrigger className="px-4 text-sm font-medium">
-							{item.trigger}
-						</AccordionTrigger>
-						<AccordionContent className="text-muted-foreground px-4 text-sm">
-							{item.content}
-						</AccordionContent>
+						<AccordionTrigger>{item.trigger}</AccordionTrigger>
+						<AccordionContent>{item.content}</AccordionContent>
 					</AccordionItem>
 				))}
 			</Accordion>
 		)
 	}
-}
+})
 
-export const InCard: Story = {
+export const InCard = meta.story({
 	render: () => {
 		const items = [
 			{
@@ -251,7 +245,7 @@ export const InCard: Story = {
 		]
 
 		return (
-			<Card className="mx-auto w-lg gap-4">
+			<Card className="mx-auto gap-4 inline-lg">
 				<CardHeader>
 					<CardTitle>Subscription & Billing</CardTitle>
 					<CardDescription>
@@ -271,9 +265,9 @@ export const InCard: Story = {
 			</Card>
 		)
 	}
-}
+})
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
 	render: () => {
 		const items = [
 			{
@@ -300,11 +294,12 @@ export const Disabled: Story = {
 		]
 
 		return (
-			<Accordion className="mx-auto w-lg overflow-hidden rounded-lg border">
+			<Accordion className="mx-auto overflow-hidden rounded-lg inline-lg">
 				{items.map(item => (
 					<AccordionItem
-						className="data-open:bg-muted/50 p-1"
+						className="p-1 data-open:bg-muted/50"
 						disabled={item.disabled}
+						data-disabled={item.disabled}
 						key={item.value}
 						value={item.value}
 					>
@@ -315,4 +310,4 @@ export const Disabled: Story = {
 			</Accordion>
 		)
 	}
-}
+})

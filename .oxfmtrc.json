@@ -10,12 +10,37 @@
 	"arrowParens": "avoid",
 	"sortImports": {
 		"newlinesBetween": true,
+		"customGroups": [
+			{
+				"groupName": "awesome-tools",
+				"elementNamePattern": [
+					"@awesome-tools/**"
+				]
+			},
+			{
+				"groupName": "icons",
+				"elementNamePattern": [
+					"@animateicons/**",
+					"lucide-react"
+				]
+			},
+			{
+				"groupName": "react",
+				"elementNamePattern": [
+					"react",
+					"react-dom",
+				]
+			}
+		],
 		"groups": [
+			"react",
 			"type-import",
 			[
 				"value-builtin",
 				"value-external"
 			],
+			"awesome-tools",
+			"icons",
 			"type-internal",
 			"value-internal",
 			[
@@ -31,12 +56,40 @@
 			"unknown"
 		]
 	},
-	"sortTailwindcss": {
-		"functions": [
-			"clsx",
-			"cn",
-			"tv"
-		],
-		"preserveWhitespace": false
-	}
+	"overrides": [
+		{
+			"files": [
+				"packages/ui/**"
+			],
+			"options": {
+				"sortTailwindcss": {
+					"stylesheet": "./packages/ui/src/styles.css",
+					"functions": [
+						"clsx",
+						"cva",
+						"cn",
+						"tv"
+					],
+					"preserveWhitespace": false
+				}
+			}
+		},
+		{
+			"files": [
+				"packages/ui-blocks/**"
+			],
+			"options": {
+				"sortTailwindcss": {
+					"stylesheet": "./packages/ui-blocks/src/styles.css",
+					"functions": [
+						"clsx",
+						"cva",
+						"cn",
+						"tv"
+					],
+					"preserveWhitespace": false
+				}
+			}
+		}
+	]
 }

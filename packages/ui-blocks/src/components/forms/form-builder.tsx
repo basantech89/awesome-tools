@@ -1,8 +1,8 @@
 'use client'
 
-import type { Button } from '@awesome-tools/ui'
-
 import React from 'react'
+
+import type { Button } from '@awesome-tools/ui'
 
 import {
 	FormProvider,
@@ -39,6 +39,7 @@ function FormBuilder<K extends string, V extends FormValue, T>({
 	const child = React.Children.only(children)
 
 	const givenAction = action ?? child.props.action
+
 	if (!givenAction) {
 		throw new Error(
 			'SigninContent/SignupContent/AuthContent or its child requires an action prop.'
@@ -66,7 +67,7 @@ function Submit({
 	...rest
 }: React.ComponentProps<'button'> & {
 	children: React.ReactElement<React.ComponentProps<typeof Button>>
-}) {
+}): React.ReactElement {
 	const { isValid, isPending } = useFormContext()
 
 	return React.cloneElement(children, {

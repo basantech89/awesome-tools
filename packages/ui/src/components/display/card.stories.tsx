@@ -1,7 +1,6 @@
-/** biome-ignore-all lint/performance/noImgElement: all images are used only for demoing */
-import type { Meta, StoryObj } from '@storybook/react-vite'
-
 import { CaptionsIcon, PlusIcon } from 'lucide-react'
+
+import preview from '#.storybook/preview'
 
 import { Field, FieldGroup, FieldLabel } from '../forms/field'
 import { Input } from '../forms/input'
@@ -23,7 +22,7 @@ import {
 	CardTitle
 } from './card'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Display/Card',
 	component: Card,
 	argTypes: {
@@ -34,16 +33,12 @@ const meta = {
 		}
 	},
 	args: { size: 'default' }
-} satisfies Meta<typeof Card>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	render: () => (
-		<div className="w-95">
-			<Card className="mx-auto w-full max-w-sm">
+		<div className="inline-95">
+			<Card className="mx-auto inline-full max-inline-sm">
 				<CardHeader>
 					<CardTitle>Login to your account</CardTitle>
 					<CardDescription>
@@ -66,7 +61,7 @@ export const Default: Story = {
 								<div className="flex items-center">
 									<FieldLabel htmlFor="password">Password</FieldLabel>
 									<a
-										className="ml-auto inline-block underline-offset-4 hover:underline"
+										className="ms-auto inline-block underline-offset-4 hover:underline"
 										href="/"
 									>
 										Forgot your password?
@@ -78,13 +73,13 @@ export const Default: Story = {
 					</form>
 				</CardContent>
 				<CardFooter className="flex-col gap-2">
-					<Button className="w-full" type="submit">
+					<Button className="inline-full" type="submit">
 						Login
 					</Button>
-					<Button className="w-full" variant="outline">
+					<Button className="inline-full" variant="outline">
 						Login with Google
 					</Button>
-					<div className="mt-4 text-center">
+					<div className="mbs-4 text-center">
 						Don&apos;t have an account?{' '}
 						<a className="underline underline-offset-4" href="/">
 							Sign up
@@ -94,12 +89,12 @@ export const Default: Story = {
 			</Card>
 		</div>
 	)
-}
+})
 
-export const Sizes: Story = {
+export const Sizes = meta.story({
 	render: () => (
 		<div className="flex gap-20">
-			<Card className="mx-auto w-full max-w-sm" size="default">
+			<Card className="mx-auto inline-full max-inline-sm" size="default">
 				<CardHeader>
 					<CardTitle>Default Card</CardTitle>
 					<CardDescription>
@@ -113,13 +108,13 @@ export const Sizes: Story = {
 					</p>
 				</CardContent>
 				<CardFooter>
-					<Button className="w-full" variant="outline">
+					<Button className="inline-full" variant="outline">
 						Action
 					</Button>
 				</CardFooter>
 			</Card>
 
-			<Card className="mx-auto w-full max-w-sm">
+			<Card className="mx-auto inline-full max-inline-sm">
 				<CardHeader>
 					<CardTitle>Small Card</CardTitle>
 					<CardDescription>
@@ -133,20 +128,20 @@ export const Sizes: Story = {
 					</p>
 				</CardContent>
 				<CardFooter>
-					<Button className="w-full" variant="outline">
+					<Button className="inline-full" variant="outline">
 						Action
 					</Button>
 				</CardFooter>
 			</Card>
 		</div>
 	)
-}
+})
 
-export const Border: Story = {
+export const Border = meta.story({
 	render: () => (
 		<div className="flex gap-18">
-			<Card className="mx-auto w-full max-w-sm">
-				<CardHeader className="border-b">
+			<Card className="mx-auto inline-full max-inline-sm">
+				<CardHeader className="border-be">
 					<CardTitle>Header with Border</CardTitle>
 					<CardDescription>
 						This is a card with a header that has a bottom border.
@@ -160,30 +155,33 @@ export const Border: Story = {
 				</CardContent>
 			</Card>
 
-			<Card className="mx-auto w-full max-w-sm">
+			<Card className="mx-auto inline-full max-inline-sm">
 				<CardContent>
 					<p>
 						The footer has a border-t class applied, creating a visual
 						separation between the content and footer sections.
 					</p>
 				</CardContent>
-				<CardFooter className="border-t">
-					<Button className="w-full" variant="outline">
+				<CardFooter className="border-bs">
+					<Button className="inline-full" variant="outline">
 						Footer with Border
 					</Button>
 				</CardFooter>
 			</Card>
 		</div>
 	)
-}
+})
 
-export const Image: Story = {
+export const Image = meta.story({
 	render: () => (
-		<Card className="relative mx-auto w-full max-w-sm pt-0" size="default">
-			<div className="bg-primary absolute inset-0 z-30 aspect-video opacity-50 mix-blend-color" />
+		<Card
+			className="relative mx-auto pbs-0 inline-full max-inline-sm"
+			size="default"
+		>
+			<div className="absolute inset-0 z-30 aspect-video bg-primary opacity-50 mix-blend-color" />
 			<img
 				alt="By mymind on Unsplash"
-				className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale"
+				className="relative z-20 aspect-video object-cover brightness-60 grayscale inline-full"
 				src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
 				title="Photo by mymind on Unsplash"
 			/>
@@ -194,18 +192,18 @@ export const Image: Story = {
 				</CardDescription>
 			</CardHeader>
 			<CardFooter>
-				<Button className="w-full">
+				<Button className="inline-full">
 					<PlusIcon data-icon="inline-start" />
 					Button
 				</Button>
 			</CardFooter>
 		</Card>
 	)
-}
+})
 
-export const MeetingNotes: Story = {
+export const MeetingNotes = meta.story({
 	render: () => (
-		<Card className="mx-auto w-full max-w-sm">
+		<Card className="mx-auto inline-full max-inline-sm">
 			<CardHeader>
 				<CardTitle>Meeting Notes</CardTitle>
 				<CardDescription>
@@ -223,7 +221,7 @@ export const MeetingNotes: Story = {
 					Client requested dashboard redesign with focus on mobile
 					responsiveness.
 				</p>
-				<ol className="mt-4 flex list-decimal flex-col gap-2 pl-6">
+				<ol className="mbs-4 flex list-decimal flex-col gap-2 ps-6">
 					<li>New analytics widgets for daily/weekly metrics</li>
 					<li>Simplified navigation menu</li>
 					<li>Dark mode support</li>
@@ -256,4 +254,4 @@ export const MeetingNotes: Story = {
 			</CardFooter>
 		</Card>
 	)
-}
+})

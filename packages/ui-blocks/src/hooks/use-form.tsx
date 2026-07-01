@@ -1,9 +1,10 @@
 'use client'
 
-import type { z } from 'zod'
+import React, { useActionState } from 'react'
+
+import type { z } from 'zod/v4'
 
 import { type Dict, keys, values as objValues } from '@awesome-tools/utils'
-import React, { useActionState } from 'react'
 
 import type { StandardSchemaV1 } from '#blocks/types/standard-schema'
 
@@ -46,6 +47,7 @@ function createFormStore<K extends string, V extends FormValue>(
 
 		return () => {
 			const subscribers = listeners.get(name)
+
 			if (subscribers) {
 				subscribers.delete(listener)
 			}
@@ -66,6 +68,7 @@ function createFormStore<K extends string, V extends FormValue>(
 		const nextError = errors[name]
 
 		const hasValueChanged = prev?.value !== nextValue
+		// oxlint-disable-next-line no-useless-assignment
 		let hasErrorsChanged = false
 
 		if (prev?.errors?.length !== nextError?.length) {
@@ -106,6 +109,7 @@ function createFormStore<K extends string, V extends FormValue>(
 		cachedSnapshot = { values, errors, isValid: isFormValid() }
 
 		const subscribers = listeners.get(name)
+
 		if (subscribers) {
 			// Notify field-level subscribers
 			subscribers.forEach(notify)
@@ -125,6 +129,7 @@ function createFormStore<K extends string, V extends FormValue>(
 	const notifyFields = (names: Set<K>) => {
 		names.forEach(name => {
 			const subscribers = listeners.get(name)
+
 			if (subscribers) {
 				subscribers.forEach(notify)
 			}
@@ -137,6 +142,7 @@ function createFormStore<K extends string, V extends FormValue>(
 		}
 
 		let result = schema['~standard'].validate(values)
+
 		if (result instanceof Promise) {
 			result = await result
 		}
@@ -144,12 +150,13 @@ function createFormStore<K extends string, V extends FormValue>(
 		const fieldsToNotify = new Set<K>()
 
 		const dependentFields: K[] = [name]
-
 		let issues: StandardSchemaV1.Issue[] = []
+
 		if (result.issues && result.issues.length > 0) {
 			issues = result.issues.filter(issue => issue.path?.includes?.(name))
 
 			const meta = schema.shape[name].meta()
+
 			if (meta?.dependOn) {
 				dependentFields.push(...(meta.dependOn as K[]))
 			}
@@ -192,6 +199,7 @@ function createFormStore<K extends string, V extends FormValue>(
 		// Notify all field-level subscribers
 		keys(initialValues).forEach(key => {
 			const subscribers = listeners.get(key)
+
 			if (subscribers) {
 				subscribers.forEach(notify)
 			}
@@ -229,7 +237,7 @@ export function FormProvider({
 }
 
 export function useFormContext<K extends string, V extends FormValue>() {
-	const form = React.use(FormContext) as unknown as ReturnType<
+	const form = React.use<unknown>(FormContext) as ReturnType<
 		typeof createFormStore<K, V>
 	> & {
 		isValid: boolean
@@ -272,7 +280,7 @@ export function useField(name: string) {
 	)
 
 	const onBlur = React.useCallback(() => {
-		form.validate(name)
+		void form.validate(name)
 	}, [name, form])
 
 	return { name, value, onChange, onBlur, errors }
@@ -293,7 +301,7 @@ type FormState = {
 
 export type UseFormProps<K extends string, V extends FormValue, T> = {
 	defaultValues: Dict<K, V>
-	schema?: z.ZodObject<Dict<K, z.ZodType<V>>, z.core.$strip>
+	schema?: z.ZodObject<Dict<K, z.ZodType<V>>>
 	action: ServerAction<T>
 	onSuccess?: (data: T) => unknown
 	onError?: (error: string) => unknown
@@ -306,7 +314,7 @@ export function useForm<K extends string, V extends FormValue, T>({
 	onSuccess,
 	onError
 }: UseFormProps<K, V, T>) {
-	const formRef = React.useRef(createFormStore(defaultValues, schema))
+	const [store] = React.useState(() => createFormStore(defaultValues, schema))
 
 	const initialFormState: FormState = {
 		success: false,
@@ -323,6 +331,7 @@ export function useForm<K extends string, V extends FormValue, T>({
 			if (!result?.success) {
 				const error = result?.error || 'Something went wrong. Please try again.'
 				await onError?.(error)
+
 				return {
 					...state,
 					submitError: error
@@ -330,15 +339,16 @@ export function useForm<K extends string, V extends FormValue, T>({
 			}
 
 			await onSuccess?.(result.data as T)
+
 			return {
 				...state,
 				success: true
 			}
-		} catch (error) {
+		} catch (err) {
 			return {
 				...state,
 				submitError:
-					(error as Error)?.message || 'Something went wrong. Please try again.'
+					(err as Error)?.message || 'Something went wrong. Please try again.'
 			}
 		}
 	}
@@ -348,30 +358,20 @@ export function useForm<K extends string, V extends FormValue, T>({
 		initialFormState
 	)
 
-	const getValuesSnapshot = React.useCallback(
-		() => formRef.current.getValues(),
-		[]
-	)
-
-	const subscribeValues = React.useCallback(
-		(cb: Listener) => formRef.current.subscribeAll(cb),
-		[]
-	)
-
 	const { values, errors, isValid } = React.useSyncExternalStore(
-		subscribeValues,
-		getValuesSnapshot,
-		getValuesSnapshot
+		store.subscribeAll,
+		store.getValues,
+		store.getValues
 	)
 
 	const value = React.useMemo(
 		() => ({
-			...formRef.current,
+			...store,
 			state,
 			isPending,
 			isValid
 		}),
-		[isPending, state, isValid]
+		[store, isPending, state, isValid]
 	)
 
 	return {
@@ -381,7 +381,7 @@ export function useForm<K extends string, V extends FormValue, T>({
 		isValid,
 		isPending,
 		formAction,
-		resetForm: formRef.current.resetForm,
+		resetForm: store.resetForm,
 		state
 	}
 }

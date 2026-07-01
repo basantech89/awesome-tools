@@ -47,12 +47,13 @@ export function pick<T extends object, K extends keyof T>(
 			newObj[key] = obj[key]
 		}
 	}
+
 	return newObj
 }
 
 export function omit<T extends object, K extends keyof T>(
 	obj: T,
-	keys: K[]
+	...keys: K[]
 ): Omit<T, K> {
 	const newObj: Partial<T> = { ...obj }
 
@@ -61,6 +62,30 @@ export function omit<T extends object, K extends keyof T>(
 	}
 
 	return newObj as Omit<T, K>
+}
+
+export function keep<T extends object, K extends keyof T>(
+	obj: T,
+	...keys: K[]
+): Pick<T, K> {
+	const newObj = {} as Pick<T, K>
+
+	for (const key of keys) {
+		if (key in obj) {
+			newObj[key] = obj[key]
+		}
+	}
+
+	return newObj
+}
+
+export function isDate(value: unknown): value is Date {
+	if (typeof value !== 'string' && !(value instanceof Date)) {
+		return false
+	}
+
+	const date = value instanceof Date ? value : new Date(value)
+	return date instanceof Date && !Number.isNaN(date.getTime())
 }
 
 export * from './zod'

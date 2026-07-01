@@ -11,18 +11,21 @@ import {
 	type FieldGroup,
 	FieldSeparator
 } from '@awesome-tools/ui'
+import { cn } from 'cn'
 
 import type { FormValue } from '#blocks/hooks/use-form'
 import type { Provider } from '#blocks/types'
 
 import { FormBuilder, type FormBuilderProps } from '#blocks/components'
-import { cn } from '#blocks/lib/utils'
 
 import { icons } from './icons'
 
 function Auth({ className, ...props }: React.ComponentProps<typeof Card>) {
 	return (
-		<Card className={cn('mx-auto w-full max-w-sm', className)} {...props} />
+		<Card
+			className={cn('mx-auto inline-full max-inline-sm', className)}
+			{...props}
+		/>
 	)
 }
 
@@ -62,7 +65,7 @@ function AuthAction({
 		children ?? (
 			<CardAction
 				className={cn(
-					'flex w-full flex-col gap-8 px-6',
+					'flex flex-col gap-8 px-6 inline-full',
 					{ hidden: !providers.length },
 					className
 				)}
@@ -71,10 +74,10 @@ function AuthAction({
 				<FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
 					Or continue with
 				</FieldSeparator>
-				<Field className="flex flex-row flex-wrap [&>button]:w-fit">
+				<Field className="flex flex-row flex-wrap [&>button]:inline-fit">
 					{providers.map(provider => (
 						<Button
-							className="min-w-20 flex-1"
+							className="flex-1 min-inline-20"
 							key={provider.name}
 							type="button"
 							variant="outline"

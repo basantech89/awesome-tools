@@ -14,6 +14,7 @@ test('deep require keys work as expected', () => {
 	}
 
 	type DeepRequiredObj = DeepRequireKeys<PartialObj, 'a' | 'b'>
+
 	const requiredObj: DeepRequiredObj = {
 		a: 'hello',
 		b: {

@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-
 import { useState } from 'react'
+
+import preview from '#.storybook/preview'
 
 import { Badge } from '../primitives/badge'
 import { Checkbox } from './checkbox'
@@ -19,23 +19,19 @@ import { RadioGroup, RadioGroupItem } from './radio'
 import { Slider } from './slider'
 import { Switch } from './switch'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Forms/Field',
 	component: Field,
 	decorators: [
 		Story => (
-			<div className="w-95">
+			<div className="inline-95">
 				<Story />
 			</div>
 		)
 	]
-} satisfies Meta<typeof Field>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Inputs: Story = {
+export const Inputs = meta.story({
 	render: () => (
 		<FieldGroup>
 			<Field>
@@ -81,7 +77,7 @@ export const Inputs: Story = {
 			<Field>
 				<FieldLabel htmlFor="input-badge">
 					Input with Badge
-					<Badge className="ml-auto" variant="secondary">
+					<Badge className="ms-auto" variant="secondary">
 						Recommended
 					</Badge>
 				</FieldLabel>
@@ -105,9 +101,9 @@ export const Inputs: Story = {
 			</Field>
 		</FieldGroup>
 	)
-}
+})
 
-export const Checkboxes: Story = {
+export const Checkboxes = meta.story({
 	render: () => (
 		<FieldGroup>
 			<Field orientation="horizontal">
@@ -202,9 +198,9 @@ export const Checkboxes: Story = {
 			</Field>
 		</FieldGroup>
 	)
-}
+})
 
-export const Radios: Story = {
+export const Radios = meta.story({
 	render: () => (
 		<FieldGroup>
 			<FieldSet>
@@ -340,9 +336,9 @@ export const Radios: Story = {
 			</FieldSet>
 		</FieldGroup>
 	)
-}
+})
 
-export const Switches: Story = {
+export const Switches = meta.story({
 	render: () => (
 		<FieldGroup>
 			<Field orientation="horizontal">
@@ -417,9 +413,9 @@ export const Switches: Story = {
 			</Field>
 		</FieldGroup>
 	)
-}
+})
 
-export const Sliders: Story = {
+export const Sliders = meta.story({
 	render: function SlidersRender() {
 		const [volume, setVolume] = useState([50])
 		const [brightness, setBrightness] = useState([75])
@@ -537,4 +533,4 @@ export const Sliders: Story = {
 			</FieldGroup>
 		)
 	}
-}
+})

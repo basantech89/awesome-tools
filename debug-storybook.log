@@ -1,862 +1,473 @@
-[07:28:43.115] [INFO] Storybook upgrade - v10.1.11
-[07:28:43.116] [INFO] detect-projects-spinner-start: Detecting projects...
-[07:28:43.117] [DEBUG] Finding Storybook projects...
-[07:28:43.355] [DEBUG] Found 1 Storybook projects
-[07:28:43.356] [INFO] detect-projects-spinner: Detecting projects: 1 projects
-[07:28:43.356] [DEBUG] Getting Storybook data...
-[07:28:43.356] [DEBUG] Getting Storybook info...
-[07:28:43.410] [DEBUG] Loading main config...
-[07:28:43.410] [DEBUG] Getting stories paths...
-[07:28:43.417] [DEBUG] Getting package manager...
-[07:28:43.739] [DEBUG] Getting package.json info for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:28:43.739] [DEBUG] Getting Storybook version...
-[07:28:43.739] [DEBUG] /packages/ui/.storybook - Validating before version... 10.1.9
-[07:28:43.739] [DEBUG] /packages/ui/.storybook - Validating upgrade compatibility...
-[07:28:43.739] [DEBUG] /packages/ui/.storybook - Fetching NPM version information...
-[07:28:43.739] [DEBUG] Getting CLI versions from NPM for storybook...
-[07:28:43.739] [DEBUG] Executing command: npm info storybook version
-[07:28:43.741] [DEBUG] Getting CLI versions from NPM for storybook@next...
-[07:28:43.741] [DEBUG] Executing command: npm info storybook@next version
-[07:28:44.184] [DEBUG] /packages/ui/.storybook - Evaluating blockers...
-[07:28:44.188] [DEBUG] Getting installed version for @storybook/experimental-addon-test...
-[07:28:44.189] [DEBUG] Executing command: npm ls --json --depth=99
-[07:28:59.785] [DEBUG] Executing command: npm ls --json --depth=0
-[07:29:02.674] [DEBUG] An issue occurred while trying to find dependencies metadata using npm: Error: Command failed with exit code 1: npm ls --json --depth=0
-{
-  "version": "0.0.0",
-  "name": "@awesome-tools/source",
-  "problems": [
-    "missing: @awesome-tools/ui@file:/Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui, required by @awesome-tools/source@0.0.0",
-    "missing: @awesome-tools/utils@file:/Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/utils, required by @awesome-tools/source@0.0.0"
-  ],
-  "dependencies": {
-    "@awesome-tools/biome": {
-      "version": "0.1.0",
-      "resolved": "file:../../tools/biome",
-      "overridden": false,
-      "dependencies": {
-        "@biomejs/biome": {
-          "version": "2.3.8",
-          "resolved": "file:../../../../node_modules/.bun/@biomejs+biome@2.3.8/node_modules/@biomejs/biome",
-          "overridden": false
-        },
-        "tslib": {
-          "version": "2.8.1",
-          "resolved": "file:../../../node_modules/.bun/tslib@2.8.1/node_modules/tslib",
-          "overridden": false
-        }
-      }
-    },
-    "@awesome-tools/commitizen": {
-      "version": "1.2.0",
-      "resolved": "file:../../tools/commitizen",
-      "overridden": false,
-      "dependencies": {
-        "commitizen": {
-          "version": "4.3.1",
-          "resolved": "file:../../../node_modules/.bun/commitizen@4.3.1+ab2bc74d4a8b20fb/node_modules/commitizen",
-          "overridden": false
-        },
-        "cz-conventional-changelog": {
-          "version": "3.3.0",
-          "resolved": "file:../../../node_modules/.bun/cz-conventional-changelog@3.3.0+ab2bc74d4a8b20fb/node_modules/cz-conventional-changelog",
-          "overridden": false
-        },
-        "cz-git": {
-          "version": "1.12.0",
-          "resolved": "file:../../../node_modules/.bun/cz-git@1.12.0/node_modules/cz-git",
-          "overridden": false
-        }
-      }
-    },
-    "@awesome-tools/ui": {
-      "required": "file:/Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui",
-      "missing": true,
-      "problems": [
-        "missing: @awesome-tools/ui@file:/Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui, required by @awesome-tools/source@0.0.0"
-      ]
-    },
-    "@awesome-tools/utils": {
-      "missing": true,
-      "problems": [
-        "missing: @awesome-tools/utils@file:/Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/utils, required by @awesome-tools/source@0.0.0"
-      ]
-    },
-    "@biomejs/biome": {
-      "version": "2.3.8",
-      "resolved": "file:../.bun/@biomejs+biome@2.3.8/node_modules/@biomejs/biome",
-      "overridden": false
-    },
-    "@chromatic-com/storybook": {
-      "version": "4.1.3",
-      "resolved": "file:../.bun/@chromatic-com+storybook@4.1.3+9f3b22dde761aee3/node_modules/@chromatic-com/storybook",
-      "overridden": false
-    },
-    "@commitlint/cli": {
-      "version": "20.1.0",
-      "resolved": "file:../.bun/@commitlint+cli@20.1.0+ab2bc74d4a8b20fb/node_modules/@commitlint/cli",
-      "overridden": false
-    },
-    "@commitlint/config-conventional": {
-      "version": "20.0.0",
-      "resolved": "file:../.bun/@commitlint+config-conventional@20.0.0/node_modules/@commitlint/config-conventional",
-      "overridden": false
-    },
-    "@commitlint/types": {
-      "version": "20.0.0",
-      "resolved": "file:../.bun/@commitlint+types@20.0.0/node_modules/@commitlint/types",
-      "overridden": false
-    },
-    "@nx/devkit": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+devkit@22.1.3+89ff41a60cb93b00/node_modules/@nx/devkit",
-      "overridden": false
-    },
-    "@nx/jest": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+jest@22.1.3+6e5c5331313f1c09/node_modules/@nx/jest",
-      "overridden": false
-    },
-    "@nx/js": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+js@22.1.3+1a82529e3cda0fb3/node_modules/@nx/js",
-      "overridden": false
-    },
-    "@nx/plugin": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+plugin@22.1.3+2df6720ac374119e/node_modules/@nx/plugin",
-      "overridden": false
-    },
-    "@nx/react": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+react@22.1.3+60b2e998ae54538c/node_modules/@nx/react",
-      "overridden": false
-    },
-    "@nx/storybook": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+storybook@22.1.3+f33eb22dbefd4a36/node_modules/@nx/storybook",
-      "overridden": false
-    },
-    "@nx/vite": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+vite@22.1.3+3a994af6fc143682/node_modules/@nx/vite",
-      "overridden": false
-    },
-    "@nx/vitest": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+vitest@22.1.3+3a994af6fc143682/node_modules/@nx/vitest",
-      "overridden": false
-    },
-    "@nx/web": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+web@22.1.3+1a82529e3cda0fb3/node_modules/@nx/web",
-      "overridden": false
-    },
-    "@storybook/addon-a11y": {
-      "version": "10.1.9",
-      "resolved": "file:../.bun/@storybook+addon-a11y@10.1.9+9f3b22dde761aee3/node_modules/@storybook/addon-a11y",
-      "overridden": false
-    },
-    "@storybook/addon-docs": {
-      "version": "10.1.9",
-      "resolved": "file:../.bun/@storybook+addon-docs@10.1.9+1f86703fda7714dc/node_modules/@storybook/addon-docs",
-      "overridden": false
-    },
-    "@storybook/addon-vitest": {
-      "version": "10.1.9",
-      "resolved": "file:../.bun/@storybook+addon-vitest@10.1.9+8bdf37daf567c3f9/node_modules/@storybook/addon-vitest",
-      "overridden": false
-    },
-    "@storybook/react-vite": {
-      "version": "10.1.9",
-      "resolved": "file:../.bun/@storybook+react-vite@10.1.9+84ef41cf6f98b961/node_modules/@storybook/react-vite",
-      "overridden": false
-    },
-    "@swc-node/register": {
-      "version": "1.9.2",
-      "resolved": "file:../.bun/@swc-node+register@1.9.2+5cda4b482ffef5e8/node_modules/@swc-node/register",
-      "overridden": false
-    },
-    "@swc/cli": {
-      "version": "0.6.0",
-      "resolved": "file:../.bun/@swc+cli@0.6.0+af7dbd7dbfa5dbe5/node_modules/@swc/cli",
-      "overridden": false
-    },
-    "@swc/core": {
-      "version": "1.5.29",
-      "resolved": "file:../.bun/@swc+core@1.5.29+5315289eb6d3a83d/node_modules/@swc/core",
-      "overridden": false
-    },
-    "@swc/helpers": {
-      "version": "0.5.17",
-      "resolved": "file:../.bun/@swc+helpers@0.5.17/node_modules/@swc/helpers",
-      "overridden": false
-    },
-    "@types/node": {
-      "version": "20.19.9",
-      "resolved": "file:../.bun/@types+node@20.19.9/node_modules/@types/node",
-      "overridden": false
-    },
-    "@types/react-dom": {
-      "version": "19.2.3",
-      "resolved": "file:../.bun/@types+react-dom@19.2.3+b3aeb48c1f537661/node_modules/@types/react-dom",
-      "overridden": false
-    },
-    "@types/react": {
-      "version": "19.2.7",
-      "resolved": "file:../.bun/@types+react@19.2.7/node_modules/@types/react",
-      "overridden": false
-    },
-    "@vitejs/plugin-react-swc": {
-      "version": "3.11.0",
-      "resolved": "file:../.bun/@vitejs+plugin-react-swc@3.11.0+deed3082af5cfa81/node_modules/@vitejs/plugin-react-swc",
-      "overridden": false
-    },
-    "@vitejs/plugin-react": {
-      "version": "5.1.2",
-      "resolved": "file:../.bun/@vitejs+plugin-react@5.1.2+31c22c1bcf74647f/node_modules/@vitejs/plugin-react",
-      "overridden": false
-    },
-    "@vitest/browser-playwright": {
-      "version": "4.0.14",
-      "resolved": "file:../.bun/@vitest+browser-playwright@4.0.14+819c36fbdce41820/node_modules/@vitest/browser-playwright",
-      "overridden": false
-    },
-    "@vitest/coverage-v8": {
-      "version": "4.0.14",
-      "resolved": "file:../.bun/@vitest+coverage-v8@4.0.14+050d0889dc964c97/node_modules/@vitest/coverage-v8",
-      "overridden": false
-    },
-    "@vitest/ui": {
-      "version": "4.0.14",
-      "resolved": "file:../.bun/@vitest+ui@4.0.14+7305293af06cc7d4/node_modules/@vitest/ui",
-      "overridden": false
-    },
-    "ajv": {
-      "version": "8.17.1",
-      "resolved": "file:.bun/ajv@8.17.1/node_modules/ajv",
-      "overridden": false
-    },
-    "all-contributors-cli": {
-      "version": "6.26.1",
-      "resolved": "file:.bun/all-contributors-cli@6.26.1+d56b95ac411b1cdd/node_modules/all-contributors-cli",
-      "overridden": false
-    },
-    "commitlint-config-gitmoji": {
-      "version": "2.3.1",
-      "resolved": "file:.bun/commitlint-config-gitmoji@2.3.1/node_modules/commitlint-config-gitmoji",
-      "overridden": false
-    },
-    "cz-git": {
-      "version": "1.12.0",
-      "resolved": "file:.bun/cz-git@1.12.0/node_modules/cz-git",
-      "overridden": false
-    },
-    "husky": {
-      "version": "9.1.7",
-      "resolved": "file:.bun/husky@9.1.7/node_modules/husky",
-      "overridden": false
-    },
-    "jiti": {
-      "version": "2.4.2",
-      "resolved": "file:.bun/jiti@2.4.2/node_modules/jiti",
-      "overridden": false
-    },
-    "jsdom": {
-      "version": "22.1.0",
-      "resolved": "file:.bun/jsdom@22.1.0/node_modules/jsdom",
-      "overridden": false
-    },
-    "lint-staged": {
-      "version": "16.2.7",
-      "resolved": "file:.bun/lint-staged@16.2.7/node_modules/lint-staged",
-      "overridden": false
-    },
-    "nx": {
-      "version": "22.1.3",
-      "resolved": "file:.bun/nx@22.1.3+4ca920d5ffdcb90c/node_modules/nx",
-      "overridden": false
-    },
-    "playwright": {
-      "version": "1.57.0",
-      "resolved": "file:.bun/playwright@1.57.0/node_modules/playwright",
-      "overridden": false
-    },
-    "react-aria": {
-      "version": "3.45.0",
-      "resolved": "file:.bun/react-aria@3.45.0+2b5434204782a989/node_modules/react-aria",
-      "overridden": false
-    },
-    "react-dom": {
-      "version": "19.2.0",
-      "resolved": "file:.bun/react-dom@19.2.0+2f44e903108183df/node_modules/react-dom",
-      "overridden": false
-    },
-    "react": {
-      "version": "19.2.0",
-      "resolved": "file:.bun/react@19.2.0/node_modules/react",
-      "overridden": false
-    },
-    "storybook": {
-      "version": "10.1.9",
-      "resolved": "file:.bun/storybook@10.1.9+69783f3ac9617547/node_modules/storybook",
-      "overridden": false
-    },
-    "ts-node": {
-      "version": "10.9.1",
-      "resolved": "file:.bun/ts-node@10.9.1+214f04aaeb283fa1/node_modules/ts-node",
-      "overridden": false
-    },
-    "tslib": {
-      "version": "2.8.1",
-      "resolved": "file:.bun/tslib@2.8.1/node_modules/tslib",
-      "overridden": false
-    },
-    "typescript": {
-      "version": "5.9.3",
-      "resolved": "file:.bun/typescript@5.9.3/node_modules/typescript",
-      "overridden": false
-    },
-    "verdaccio": {
-      "version": "6.2.3",
-      "resolved": "file:.bun/verdaccio@6.2.3+d56b95ac411b1cdd/node_modules/verdaccio",
-      "overridden": false
-    },
-    "vite-plugin-dts": {
-      "version": "4.5.4",
-      "resolved": "file:.bun/vite-plugin-dts@4.5.4+a1d4569e070eeb62/node_modules/vite-plugin-dts",
-      "overridden": false
-    },
-    "vite-tsconfig-paths": {
-      "version": "5.1.4",
-      "resolved": "file:.bun/vite-tsconfig-paths@5.1.4+4eb7d0de06dbdf18/node_modules/vite-tsconfig-paths",
-      "overridden": false
-    },
-    "vite": {
-      "version": "7.2.4",
-      "resolved": "file:.bun/vite@7.2.4+9c12a5fce88be3da/node_modules/vite",
-      "overridden": false
-    },
-    "vitest": {
-      "version": "4.0.14",
-      "resolved": "file:.bun/vitest@4.0.14+7305293af06cc7d4/node_modules/vitest",
-      "overridden": false
-    }
-  },
-  "error": {
-    "code": "ELSPROBLEMS",
-    "summary": "missing: @awesome-tools/ui@file:/Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui, required by @awesome-tools/source@0.0.0\nmissing: @awesome-tools/utils@file:/Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/utils, required by @awesome-tools/source@0.0.0",
-    "detail": ""
-  }
-}
-[07:29:02.675] [INFO] detect-projects-spinner-stop: 1 project detected
-[07:29:02.675] [DEBUG] Found 1 valid projects and 0 error projects
-[07:29:02.675] [INFO] Upgrading from [1m10.1.9[22m to [1m10.1.11[22m
-[07:29:02.677] [INFO] upgrade-dependencies-task-start: Fetching versions to update package.json files..
-[07:29:02.677] [DEBUG] Updating dependencies in /packages/ui/.storybook...
-[07:29:02.677] [INFO] upgrade-dependencies-task: /packages/ui/package.json
+[10:37:35.050] [INFO] Storybook upgrade - v11.0.7
+[10:37:35.080] [INFO] detect-projects-spinner-start: Detecting projects...
+[10:37:35.081] [DEBUG] Finding Storybook projects...
+[10:37:35.104] [DEBUG] Found 2 Storybook projects
+[10:37:35.104] [INFO] detect-projects-spinner: Detecting projects: 1 projects
+[10:37:35.104] [DEBUG] Getting Storybook data...
+[10:37:35.104] [DEBUG] Getting Storybook info...
+[10:37:35.105] [INFO] detect-projects-spinner: Detecting projects: 2 projects
+[10:37:35.105] [DEBUG] Getting Storybook data...
+[10:37:35.105] [DEBUG] Getting Storybook info...
+[10:37:35.367] [DEBUG] Getting stories paths...
+[10:37:35.372] [DEBUG] Getting stories paths...
+[10:37:35.382] [DEBUG] Getting package manager...
+[10:37:35.572] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:37:35.572] [DEBUG] Getting Storybook version...
+[10:37:35.572] [DEBUG] Detecting CSF factory usage...
+[10:37:35.573] [DEBUG] Getting package manager...
+[10:37:35.754] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:37:35.754] [DEBUG] Getting Storybook version...
+[10:37:35.754] [DEBUG] Detecting CSF factory usage...
+[10:37:35.769] [DEBUG] /packages/ui/.storybook - Validating before version... 10.6.5
+[10:37:35.770] [DEBUG] /packages/ui/.storybook - Validating upgrade compatibility...
+[10:37:35.770] [DEBUG] /packages/ui/.storybook - Fetching NPM version information...
+[10:37:35.770] [DEBUG] Getting CLI versions from NPM for storybook...
+[10:37:35.770] [DEBUG] Executing command: npm info storybook version
+[10:37:35.774] [DEBUG] Getting CLI versions from NPM for storybook@next...
+[10:37:35.774] [DEBUG] Executing command: npm info storybook@next version
+[10:37:35.777] [DEBUG] /packages/ui-blocks/.storybook - Validating before version... 10.6.5
+[10:37:35.777] [DEBUG] /packages/ui-blocks/.storybook - Validating upgrade compatibility...
+[10:37:35.777] [DEBUG] /packages/ui-blocks/.storybook - Fetching NPM version information...
+[10:37:35.777] [DEBUG] Getting CLI versions from NPM for storybook...
+[10:37:35.777] [DEBUG] Executing command: npm info storybook version
+[10:37:35.780] [DEBUG] Getting CLI versions from NPM for storybook@next...
+[10:37:35.780] [DEBUG] Executing command: npm info storybook@next version
+[10:37:37.085] [DEBUG] /packages/ui/.storybook - Evaluating blockers...
+[10:37:37.098] [DEBUG] Getting installed version for @storybook/preset-create-react-app...
+[10:37:37.098] [DEBUG] Getting installed version for @storybook/experimental-addon-test...
+[10:37:37.098] [DEBUG] Getting installed version for @storybook/test-runner...
+[10:37:37.098] [DEBUG] Executing command: npm ls --json --depth=99
+[10:37:37.102] [DEBUG] Executing command: npm ls --json --depth=99
+[10:37:37.106] [DEBUG] Executing command: npm ls --json --depth=99
+[10:37:37.112] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:37:37.112] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:37:37.115] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:37:37.116] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:37:37.116] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:37:37.116] [DEBUG] Getting installed version for @storybook/addon-vitest...
+[10:37:37.116] [DEBUG] Getting installed version for @storybook/sveltekit...
+[10:37:37.116] [DEBUG] Executing command: npm ls --json --depth=99
+[10:37:37.120] [DEBUG] Executing command: npm ls --json --depth=99
+[10:37:37.127] [DEBUG] /packages/ui-blocks/.storybook - Evaluating blockers...
+[10:37:37.130] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:37:37.130] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:37:37.130] [DEBUG] Getting installed version for @storybook/addon-vitest...
+[10:37:37.130] [DEBUG] Getting installed version for @storybook/sveltekit...
+[10:37:37.130] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:37:37.130] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:37:37.130] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:37:37.131] [DEBUG] Getting installed version for @storybook/preset-create-react-app...
+[10:37:37.131] [DEBUG] Getting installed version for @storybook/experimental-addon-test...
+[10:37:37.131] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:37:37.131] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:37:37.131] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:37:37.131] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:37:37.131] [DEBUG] Getting installed version for @storybook/test-runner...
+[10:37:37.132] [DEBUG] Executing command: npm ls --json --depth=99
+[10:37:37.140] [DEBUG] Executing command: npm ls --json --depth=99
+[10:37:37.161] [DEBUG] Executing command: npm ls --json --depth=99
+[10:37:37.171] [DEBUG] Executing command: npm ls --json --depth=99
+[10:37:37.186] [DEBUG] Executing command: npm ls --json --depth=99
+[10:38:05.323] [DEBUG] No installations found for @storybook/sveltekit
+[10:38:05.787] [DEBUG] No installations found for @storybook/preset-create-react-app
+[10:38:06.641] [DEBUG] No installations found for @storybook/preset-create-react-app
+[10:38:07.027] [DEBUG] No installations found for @storybook/test-runner
+[10:38:07.428] [DEBUG] No installations found for @storybook/experimental-addon-test
+[10:38:07.815] [DEBUG] No installations found for @storybook/test-runner
+[10:38:08.196] [DEBUG] Installed version for @storybook/addon-vitest: 10.6.5
+[10:38:08.604] [DEBUG] No installations found for @storybook/sveltekit
+[10:38:08.997] [DEBUG] No installations found for @storybook/experimental-addon-test
+[10:38:09.400] [DEBUG] Installed version for @storybook/addon-vitest: 10.6.5
+[10:38:09.400] [INFO] detect-projects-spinner-stop: 2 projects detected
+[10:38:09.402] [DEBUG] Found 2 valid projects and 0 error projects
+[10:38:09.403] [INFO] Multiple Storybook projects found. Storybook can only upgrade all projects at once:
+✔ /packages/ui/.storybook
+✔ /packages/ui-blocks/.storybook
+[10:38:15.642] [PROMPT] Continue with the upgrade? {"choice":true}
+[10:38:15.642] [INFO] Upgrading the following projects:
+          /packages/ui/.storybook: 10.6.5 -> 11.0.7
+/packages/ui-blocks/.storybook: 10.6.5 -> 11.0.7
+[10:38:15.645] [DEBUG] Recording 10.6.5 as the project version in /packages/ui/.storybook/storybook.lock
+[10:38:15.649] [DEBUG] Recording 10.6.5 as the project version in /packages/ui-blocks/.storybook/storybook.lock
+[10:38:15.650] [INFO] upgrade-dependencies-task-start: Fetching versions to update package.json files..
+[10:38:15.650] [DEBUG] Updating dependencies in /packages/ui/.storybook...
+[10:38:15.650] [INFO] upgrade-dependencies-task: /packages/ui/package.json
 /package.json
-[07:29:02.678] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui/package.json...
-[07:29:02.678] [DEBUG] {
+[10:38:15.651] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:15.652] [DEBUG] {
   "upgradedDependencies": []
 }
-[07:29:02.678] [DEBUG] {
+[10:38:15.652] [DEBUG] {
   "upgradedDevDependencies": []
 }
-[07:29:02.678] [DEBUG] {
+[10:38:15.652] [DEBUG] {
   "upgradedPeerDependencies": []
 }
-[07:29:02.678] [DEBUG] Getting package.json info for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui/package.json...
-[07:29:02.678] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui/package.json...
-[07:29:02.678] [DEBUG] Getting package.json info for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui/package.json...
-[07:29:02.678] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui/package.json...
-[07:29:02.679] [DEBUG] Getting package.json info for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui/package.json...
-[07:29:02.679] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui/package.json...
-[07:29:02.679] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:29:02.679] [DEBUG] Getting CLI versions from NPM for @chromatic-com/storybook...
-[07:29:02.679] [DEBUG] Executing command: npm info @chromatic-com/storybook version
-[07:29:04.112] [DEBUG] {
+[10:38:15.653] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:15.653] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:15.653] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:15.654] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:15.654] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:15.654] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:15.655] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:15.655] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:15.655] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:15.655] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:15.655] [DEBUG] Getting CLI versions from NPM for @chromatic-com/storybook...
+[10:38:15.655] [DEBUG] Executing command: npm info @chromatic-com/storybook version
+[10:38:16.572] [DEBUG] {
   "upgradedDependencies": []
 }
-[07:29:04.112] [DEBUG] {
+[10:38:16.572] [DEBUG] {
   "upgradedDevDependencies": [
-    "@storybook/addon-a11y@10.1.11",
-    "@storybook/addon-docs@10.1.11",
-    "@storybook/addon-vitest@10.1.11",
-    "@storybook/react-vite@10.1.11",
-    "storybook@10.1.11",
-    "@chromatic-com/storybook@^5.0.0"
+    "@storybook/addon-a11y@11.0.7",
+    "@storybook/addon-docs@11.0.7",
+    "@storybook/addon-vitest@11.0.7",
+    "@storybook/react-vite@11.0.7",
+    "storybook@11.0.7",
+    "@chromatic-com/storybook@5.6.1"
   ]
 }
-[07:29:04.112] [DEBUG] {
+[10:38:16.572] [DEBUG] {
   "upgradedPeerDependencies": []
 }
-[07:29:04.112] [DEBUG] Getting package.json info for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:29:04.112] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:29:04.113] [DEBUG] Getting package.json info for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:29:04.113] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:29:04.113] [DEBUG] Getting CLI versions from NPM for @storybook/addon-a11y...
-[07:29:04.113] [DEBUG] Executing command: npm info @storybook/addon-a11y version
-[07:29:05.683] [DEBUG] Getting CLI versions from NPM for @storybook/addon-docs...
-[07:29:05.683] [DEBUG] Executing command: npm info @storybook/addon-docs version
-[07:29:06.986] [DEBUG] Getting CLI versions from NPM for @storybook/addon-vitest...
-[07:29:06.986] [DEBUG] Executing command: npm info @storybook/addon-vitest version
-[07:29:08.384] [DEBUG] Getting CLI versions from NPM for @storybook/react-vite...
-[07:29:08.384] [DEBUG] Executing command: npm info @storybook/react-vite version
-[07:29:09.476] [DEBUG] Using cached version for storybook...
-[07:29:09.476] [DEBUG] Using cached version for @chromatic-com/storybook...
-[07:29:09.477] [DEBUG] Getting package.json info for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:29:09.477] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:29:09.477] [INFO] upgrade-dependencies-task-success: Updated package versions in package.json files
-[07:29:09.477] [INFO] detect-automigrations-task-start: Detecting automigrations...
-[07:29:09.477] [DEBUG] Starting automigration collection across 1 projects and 19 fixes...
-[07:29:09.477] [INFO] detect-automigrations-task: Checking automigrations for /packages/ui/.storybook...
-[07:29:09.477] [DEBUG] Processing project: /packages/ui/.storybook
-[07:29:09.477] [DEBUG] Checking fix eslintPlugin for project /packages/ui/.storybook...
-[07:29:09.477] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui/package.json...
-[07:29:09.477] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:29:09.477] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:29:09.478] [DEBUG] Checking fix addon-mdx-gfm-remove for project /packages/ui/.storybook...
-[07:29:09.478] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui/package.json...
-[07:29:09.478] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:29:09.478] [DEBUG] Checking fix addon-storysource-code-panel for project /packages/ui/.storybook...
-[07:29:09.478] [DEBUG] Checking fix upgrade-storybook-related-dependencies for project /packages/ui/.storybook...
-[07:29:09.478] [DEBUG] Checking for incompatible storybook packages...
-[07:29:09.478] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui/package.json...
-[07:29:09.478] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:29:09.479] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui/package.json...
-[07:29:09.479] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:29:09.479] [DEBUG] Getting installed version for @nx/storybook...
-[07:29:09.479] [DEBUG] Executing command: npm ls --json --depth=99
-[07:29:26.245] [DEBUG] Executing command: npm ls --json --depth=0
-[07:29:28.942] [DEBUG] An issue occurred while trying to find dependencies metadata using npm: Error: Command failed with exit code 1: npm ls --json --depth=0
-{
-  "version": "0.0.0",
-  "name": "@awesome-tools/source",
-  "problems": [
-    "missing: @awesome-tools/ui@file:/Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui, required by @awesome-tools/source@0.0.0",
-    "missing: @awesome-tools/utils@file:/Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/utils, required by @awesome-tools/source@0.0.0",
-    "invalid: @chromatic-com/storybook@4.1.3 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/@chromatic-com/storybook",
-    "invalid: @storybook/addon-a11y@10.1.9 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/@storybook/addon-a11y",
-    "invalid: @storybook/addon-docs@10.1.9 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/@storybook/addon-docs",
-    "invalid: @storybook/addon-vitest@10.1.9 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/@storybook/addon-vitest",
-    "invalid: @storybook/react-vite@10.1.9 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/@storybook/react-vite",
-    "invalid: storybook@10.1.9 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/storybook"
-  ],
-  "dependencies": {
-    "@awesome-tools/biome": {
-      "version": "0.1.0",
-      "resolved": "file:../../tools/biome",
-      "overridden": false,
-      "dependencies": {
-        "@biomejs/biome": {
-          "version": "2.3.8",
-          "resolved": "file:../../../../node_modules/.bun/@biomejs+biome@2.3.8/node_modules/@biomejs/biome",
-          "overridden": false
-        },
-        "tslib": {
-          "version": "2.8.1",
-          "resolved": "file:../../../node_modules/.bun/tslib@2.8.1/node_modules/tslib",
-          "overridden": false
-        }
-      }
-    },
-    "@awesome-tools/commitizen": {
-      "version": "1.2.0",
-      "resolved": "file:../../tools/commitizen",
-      "overridden": false,
-      "dependencies": {
-        "commitizen": {
-          "version": "4.3.1",
-          "resolved": "file:../../../node_modules/.bun/commitizen@4.3.1+ab2bc74d4a8b20fb/node_modules/commitizen",
-          "overridden": false
-        },
-        "cz-conventional-changelog": {
-          "version": "3.3.0",
-          "resolved": "file:../../../node_modules/.bun/cz-conventional-changelog@3.3.0+ab2bc74d4a8b20fb/node_modules/cz-conventional-changelog",
-          "overridden": false
-        },
-        "cz-git": {
-          "version": "1.12.0",
-          "resolved": "file:../../../node_modules/.bun/cz-git@1.12.0/node_modules/cz-git",
-          "overridden": false
-        }
-      }
-    },
-    "@awesome-tools/ui": {
-      "required": "file:/Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui",
-      "missing": true,
-      "problems": [
-        "missing: @awesome-tools/ui@file:/Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui, required by @awesome-tools/source@0.0.0"
-      ]
-    },
-    "@awesome-tools/utils": {
-      "missing": true,
-      "problems": [
-        "missing: @awesome-tools/utils@file:/Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/utils, required by @awesome-tools/source@0.0.0"
-      ]
-    },
-    "@biomejs/biome": {
-      "version": "2.3.8",
-      "resolved": "file:../.bun/@biomejs+biome@2.3.8/node_modules/@biomejs/biome",
-      "overridden": false
-    },
-    "@chromatic-com/storybook": {
-      "version": "4.1.3",
-      "resolved": "file:../.bun/@chromatic-com+storybook@4.1.3+9f3b22dde761aee3/node_modules/@chromatic-com/storybook",
-      "overridden": false,
-      "invalid": "\"^5.0.0\" from the root project",
-      "problems": [
-        "invalid: @chromatic-com/storybook@4.1.3 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/@chromatic-com/storybook"
-      ]
-    },
-    "@commitlint/cli": {
-      "version": "20.1.0",
-      "resolved": "file:../.bun/@commitlint+cli@20.1.0+ab2bc74d4a8b20fb/node_modules/@commitlint/cli",
-      "overridden": false
-    },
-    "@commitlint/config-conventional": {
-      "version": "20.0.0",
-      "resolved": "file:../.bun/@commitlint+config-conventional@20.0.0/node_modules/@commitlint/config-conventional",
-      "overridden": false
-    },
-    "@commitlint/types": {
-      "version": "20.0.0",
-      "resolved": "file:../.bun/@commitlint+types@20.0.0/node_modules/@commitlint/types",
-      "overridden": false
-    },
-    "@nx/devkit": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+devkit@22.1.3+89ff41a60cb93b00/node_modules/@nx/devkit",
-      "overridden": false
-    },
-    "@nx/jest": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+jest@22.1.3+6e5c5331313f1c09/node_modules/@nx/jest",
-      "overridden": false
-    },
-    "@nx/js": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+js@22.1.3+1a82529e3cda0fb3/node_modules/@nx/js",
-      "overridden": false
-    },
-    "@nx/plugin": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+plugin@22.1.3+2df6720ac374119e/node_modules/@nx/plugin",
-      "overridden": false
-    },
-    "@nx/react": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+react@22.1.3+60b2e998ae54538c/node_modules/@nx/react",
-      "overridden": false
-    },
-    "@nx/storybook": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+storybook@22.1.3+f33eb22dbefd4a36/node_modules/@nx/storybook",
-      "overridden": false
-    },
-    "@nx/vite": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+vite@22.1.3+3a994af6fc143682/node_modules/@nx/vite",
-      "overridden": false
-    },
-    "@nx/vitest": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+vitest@22.1.3+3a994af6fc143682/node_modules/@nx/vitest",
-      "overridden": false
-    },
-    "@nx/web": {
-      "version": "22.1.3",
-      "resolved": "file:../.bun/@nx+web@22.1.3+1a82529e3cda0fb3/node_modules/@nx/web",
-      "overridden": false
-    },
-    "@storybook/addon-a11y": {
-      "version": "10.1.9",
-      "resolved": "file:../.bun/@storybook+addon-a11y@10.1.9+9f3b22dde761aee3/node_modules/@storybook/addon-a11y",
-      "overridden": false,
-      "invalid": "\"10.1.11\" from the root project",
-      "problems": [
-        "invalid: @storybook/addon-a11y@10.1.9 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/@storybook/addon-a11y"
-      ]
-    },
-    "@storybook/addon-docs": {
-      "version": "10.1.9",
-      "resolved": "file:../.bun/@storybook+addon-docs@10.1.9+1f86703fda7714dc/node_modules/@storybook/addon-docs",
-      "overridden": false,
-      "invalid": "\"10.1.11\" from the root project",
-      "problems": [
-        "invalid: @storybook/addon-docs@10.1.9 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/@storybook/addon-docs"
-      ]
-    },
-    "@storybook/addon-vitest": {
-      "version": "10.1.9",
-      "resolved": "file:../.bun/@storybook+addon-vitest@10.1.9+8bdf37daf567c3f9/node_modules/@storybook/addon-vitest",
-      "overridden": false,
-      "invalid": "\"10.1.11\" from the root project",
-      "problems": [
-        "invalid: @storybook/addon-vitest@10.1.9 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/@storybook/addon-vitest"
-      ]
-    },
-    "@storybook/react-vite": {
-      "version": "10.1.9",
-      "resolved": "file:../.bun/@storybook+react-vite@10.1.9+84ef41cf6f98b961/node_modules/@storybook/react-vite",
-      "overridden": false,
-      "invalid": "\"10.1.11\" from the root project",
-      "problems": [
-        "invalid: @storybook/react-vite@10.1.9 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/@storybook/react-vite"
-      ]
-    },
-    "@swc-node/register": {
-      "version": "1.9.2",
-      "resolved": "file:../.bun/@swc-node+register@1.9.2+5cda4b482ffef5e8/node_modules/@swc-node/register",
-      "overridden": false
-    },
-    "@swc/cli": {
-      "version": "0.6.0",
-      "resolved": "file:../.bun/@swc+cli@0.6.0+af7dbd7dbfa5dbe5/node_modules/@swc/cli",
-      "overridden": false
-    },
-    "@swc/core": {
-      "version": "1.5.29",
-      "resolved": "file:../.bun/@swc+core@1.5.29+5315289eb6d3a83d/node_modules/@swc/core",
-      "overridden": false
-    },
-    "@swc/helpers": {
-      "version": "0.5.17",
-      "resolved": "file:../.bun/@swc+helpers@0.5.17/node_modules/@swc/helpers",
-      "overridden": false
-    },
-    "@types/node": {
-      "version": "20.19.9",
-      "resolved": "file:../.bun/@types+node@20.19.9/node_modules/@types/node",
-      "overridden": false
-    },
-    "@types/react-dom": {
-      "version": "19.2.3",
-      "resolved": "file:../.bun/@types+react-dom@19.2.3+b3aeb48c1f537661/node_modules/@types/react-dom",
-      "overridden": false
-    },
-    "@types/react": {
-      "version": "19.2.7",
-      "resolved": "file:../.bun/@types+react@19.2.7/node_modules/@types/react",
-      "overridden": false
-    },
-    "@vitejs/plugin-react-swc": {
-      "version": "3.11.0",
-      "resolved": "file:../.bun/@vitejs+plugin-react-swc@3.11.0+deed3082af5cfa81/node_modules/@vitejs/plugin-react-swc",
-      "overridden": false
-    },
-    "@vitejs/plugin-react": {
-      "version": "5.1.2",
-      "resolved": "file:../.bun/@vitejs+plugin-react@5.1.2+31c22c1bcf74647f/node_modules/@vitejs/plugin-react",
-      "overridden": false
-    },
-    "@vitest/browser-playwright": {
-      "version": "4.0.14",
-      "resolved": "file:../.bun/@vitest+browser-playwright@4.0.14+819c36fbdce41820/node_modules/@vitest/browser-playwright",
-      "overridden": false
-    },
-    "@vitest/coverage-v8": {
-      "version": "4.0.14",
-      "resolved": "file:../.bun/@vitest+coverage-v8@4.0.14+050d0889dc964c97/node_modules/@vitest/coverage-v8",
-      "overridden": false
-    },
-    "@vitest/ui": {
-      "version": "4.0.14",
-      "resolved": "file:../.bun/@vitest+ui@4.0.14+7305293af06cc7d4/node_modules/@vitest/ui",
-      "overridden": false
-    },
-    "ajv": {
-      "version": "8.17.1",
-      "resolved": "file:.bun/ajv@8.17.1/node_modules/ajv",
-      "overridden": false
-    },
-    "all-contributors-cli": {
-      "version": "6.26.1",
-      "resolved": "file:.bun/all-contributors-cli@6.26.1+d56b95ac411b1cdd/node_modules/all-contributors-cli",
-      "overridden": false
-    },
-    "commitlint-config-gitmoji": {
-      "version": "2.3.1",
-      "resolved": "file:.bun/commitlint-config-gitmoji@2.3.1/node_modules/commitlint-config-gitmoji",
-      "overridden": false
-    },
-    "cz-git": {
-      "version": "1.12.0",
-      "resolved": "file:.bun/cz-git@1.12.0/node_modules/cz-git",
-      "overridden": false
-    },
-    "husky": {
-      "version": "9.1.7",
-      "resolved": "file:.bun/husky@9.1.7/node_modules/husky",
-      "overridden": false
-    },
-    "jiti": {
-      "version": "2.4.2",
-      "resolved": "file:.bun/jiti@2.4.2/node_modules/jiti",
-      "overridden": false
-    },
-    "jsdom": {
-      "version": "22.1.0",
-      "resolved": "file:.bun/jsdom@22.1.0/node_modules/jsdom",
-      "overridden": false
-    },
-    "lint-staged": {
-      "version": "16.2.7",
-      "resolved": "file:.bun/lint-staged@16.2.7/node_modules/lint-staged",
-      "overridden": false
-    },
-    "nx": {
-      "version": "22.1.3",
-      "resolved": "file:.bun/nx@22.1.3+4ca920d5ffdcb90c/node_modules/nx",
-      "overridden": false
-    },
-    "playwright": {
-      "version": "1.57.0",
-      "resolved": "file:.bun/playwright@1.57.0/node_modules/playwright",
-      "overridden": false
-    },
-    "react-aria": {
-      "version": "3.45.0",
-      "resolved": "file:.bun/react-aria@3.45.0+2b5434204782a989/node_modules/react-aria",
-      "overridden": false
-    },
-    "react-dom": {
-      "version": "19.2.0",
-      "resolved": "file:.bun/react-dom@19.2.0+2f44e903108183df/node_modules/react-dom",
-      "overridden": false
-    },
-    "react": {
-      "version": "19.2.0",
-      "resolved": "file:.bun/react@19.2.0/node_modules/react",
-      "overridden": false
-    },
-    "storybook": {
-      "version": "10.1.9",
-      "resolved": "file:.bun/storybook@10.1.9+69783f3ac9617547/node_modules/storybook",
-      "overridden": false,
-      "invalid": "\"10.1.11\" from the root project",
-      "problems": [
-        "invalid: storybook@10.1.9 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/storybook"
-      ]
-    },
-    "ts-node": {
-      "version": "10.9.1",
-      "resolved": "file:.bun/ts-node@10.9.1+214f04aaeb283fa1/node_modules/ts-node",
-      "overridden": false
-    },
-    "tslib": {
-      "version": "2.8.1",
-      "resolved": "file:.bun/tslib@2.8.1/node_modules/tslib",
-      "overridden": false
-    },
-    "typescript": {
-      "version": "5.9.3",
-      "resolved": "file:.bun/typescript@5.9.3/node_modules/typescript",
-      "overridden": false
-    },
-    "verdaccio": {
-      "version": "6.2.3",
-      "resolved": "file:.bun/verdaccio@6.2.3+d56b95ac411b1cdd/node_modules/verdaccio",
-      "overridden": false
-    },
-    "vite-plugin-dts": {
-      "version": "4.5.4",
-      "resolved": "file:.bun/vite-plugin-dts@4.5.4+a1d4569e070eeb62/node_modules/vite-plugin-dts",
-      "overridden": false
-    },
-    "vite-tsconfig-paths": {
-      "version": "5.1.4",
-      "resolved": "file:.bun/vite-tsconfig-paths@5.1.4+4eb7d0de06dbdf18/node_modules/vite-tsconfig-paths",
-      "overridden": false
-    },
-    "vite": {
-      "version": "7.2.4",
-      "resolved": "file:.bun/vite@7.2.4+9c12a5fce88be3da/node_modules/vite",
-      "overridden": false
-    },
-    "vitest": {
-      "version": "4.0.14",
-      "resolved": "file:.bun/vitest@4.0.14+7305293af06cc7d4/node_modules/vitest",
-      "overridden": false
-    }
-  },
-  "error": {
-    "code": "ELSPROBLEMS",
-    "summary": "missing: @awesome-tools/ui@file:/Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui, required by @awesome-tools/source@0.0.0\nmissing: @awesome-tools/utils@file:/Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/utils, required by @awesome-tools/source@0.0.0\ninvalid: @chromatic-com/storybook@4.1.3 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/@chromatic-com/storybook\ninvalid: @storybook/addon-a11y@10.1.9 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/@storybook/addon-a11y\ninvalid: @storybook/addon-docs@10.1.9 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/@storybook/addon-docs\ninvalid: @storybook/addon-vitest@10.1.9 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/@storybook/addon-vitest\ninvalid: @storybook/react-vite@10.1.9 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/@storybook/react-vite\ninvalid: storybook@10.1.9 /Users/basantsoni/Documents/data/repos/projects/awesome-tools/node_modules/storybook",
-    "detail": ""
-  }
+[10:38:16.572] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.572] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.572] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.572] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.572] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.572] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.572] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.572] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.572] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.572] [DEBUG] Updating dependencies in /packages/ui-blocks/.storybook...
+[10:38:16.572] [INFO] upgrade-dependencies-task: /packages/ui-blocks/package.json
+[10:38:16.573] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:38:16.573] [DEBUG] {
+  "upgradedDependencies": []
 }
-[07:29:28.942] [DEBUG] Getting CLI versions from NPM for @nx/storybook...
-[07:29:28.942] [DEBUG] Executing command: npm info @nx/storybook version
-[07:29:30.262] [DEBUG] Checking fix initial-globals for project /packages/ui/.storybook...
-[07:29:30.274] [DEBUG] Checking fix addon-globals-api for project /packages/ui/.storybook...
-[07:29:30.276] [DEBUG] Checking fix addon-a11y-addon-test for project /packages/ui/.storybook...
-[07:29:30.278] [DEBUG] Checking fix consolidated-imports for project /packages/ui/.storybook...
-[07:29:30.279] [DEBUG] Checking fix addon-experimental-test for project /packages/ui/.storybook...
-[07:29:30.279] [DEBUG] Using cached installed version for @storybook/experimental-addon-test...
-[07:29:30.279] [DEBUG] Checking fix rnstorybook-config for project /packages/ui/.storybook...
-[07:29:30.279] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui/package.json...
-[07:29:30.279] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:29:30.279] [DEBUG] Checking fix migrate-addon-console for project /packages/ui/.storybook...
-[07:29:30.279] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui/package.json...
-[07:29:30.279] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:29:30.279] [DEBUG] Checking fix nextjs-to-nextjs-vite for project /packages/ui/.storybook...
-[07:29:30.279] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui/package.json...
-[07:29:30.279] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:29:30.279] [DEBUG] Checking fix remove-addon-interactions for project /packages/ui/.storybook...
-[07:29:30.279] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui/package.json...
-[07:29:30.279] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:29:30.279] [DEBUG] Checking fix renderer-to-framework for project /packages/ui/.storybook...
-[07:29:30.279] [DEBUG] Checking fix remove-essential-addons for project /packages/ui/.storybook...
-[07:29:30.279] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/packages/ui/package.json...
-[07:29:30.279] [DEBUG] Using cached package.json for /Users/basantsoni/Documents/data/repos/projects/awesome-tools/package.json...
-[07:29:30.279] [DEBUG] Checking fix addon-a11y-parameters for project /packages/ui/.storybook...
-[07:29:30.279] [DEBUG] Checking fix remove-docs-autodocs for project /packages/ui/.storybook...
-[07:29:30.282] [DEBUG] Checking fix wrap-getAbsolutePath for project /packages/ui/.storybook...
-[07:29:30.284] [DEBUG] Checking fix fix-faux-esm-require for project /packages/ui/.storybook...
-[07:29:30.284] [INFO] detect-automigrations-task: 
+[10:38:16.573] [DEBUG] {
+  "upgradedDevDependencies": []
+}
+[10:38:16.573] [DEBUG] {
+  "upgradedPeerDependencies": []
+}
+[10:38:16.573] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:38:16.573] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:38:16.573] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:38:16.575] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:38:16.575] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.575] [DEBUG] Using cached version for @chromatic-com/storybook...
+[10:38:16.575] [DEBUG] {
+  "upgradedDependencies": []
+}
+[10:38:16.575] [DEBUG] {
+  "upgradedDevDependencies": [
+    "@storybook/addon-a11y@11.0.7",
+    "@storybook/addon-docs@11.0.7",
+    "@storybook/addon-vitest@11.0.7",
+    "@storybook/react-vite@11.0.7",
+    "storybook@11.0.7",
+    "@chromatic-com/storybook@5.6.1"
+  ]
+}
+[10:38:16.575] [DEBUG] {
+  "upgradedPeerDependencies": []
+}
+[10:38:16.575] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.575] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.575] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:16.575] [DEBUG] {
+  "upgradedDependencies": []
+}
+[10:38:16.575] [DEBUG] {
+  "upgradedDevDependencies": []
+}
+[10:38:16.575] [DEBUG] {
+  "upgradedPeerDependencies": []
+}
+[10:38:16.575] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:16.575] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:16.575] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:16.575] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:16.575] [INFO] upgrade-dependencies-task-success: Updated package versions in package.json files
+[10:38:16.576] [INFO] detect-automigrations-task-start: Detecting automigrations for 2 projects...
+[10:38:16.576] [DEBUG] Starting automigration collection across 2 projects and 32 fixes...
+[10:38:16.576] [INFO] detect-automigrations-task: Checking automigrations for /packages/ui/.storybook...
+[10:38:16.576] [DEBUG] Processing project: /packages/ui/.storybook
+[10:38:16.576] [DEBUG] Checking fix eslintPlugin for project /packages/ui/.storybook...
+[10:38:16.577] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:16.577] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.577] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.578] [DEBUG] Checking fix upgrade-storybook-related-dependencies for project /packages/ui/.storybook...
+[10:38:16.578] [DEBUG] Checking for incompatible storybook packages...
+[10:38:16.578] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:16.578] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.579] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:16.579] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:16.579] [DEBUG] Getting installed version for @nx/storybook...
+[10:38:16.580] [DEBUG] Executing command: npm ls --json --depth=99
+[10:38:28.319] [DEBUG] Installed version for @nx/storybook: 24.0.4
+[10:38:28.319] [DEBUG] Getting CLI versions from NPM for @nx/storybook...
+[10:38:28.319] [DEBUG] Executing command: npm info @nx/storybook versions --json
+[10:38:29.682] [DEBUG] Checking fix vitest-setup-file for project /packages/ui/.storybook...
+[10:38:29.686] [DEBUG] Getting installed version for vitest...
+[10:38:29.686] [DEBUG] Executing command: npm ls --json --depth=99
+[10:38:40.807] [DEBUG] Installed version for vitest: 5.1.0
+[10:38:40.845] [DEBUG] Checking fix component-subtitle for project /packages/ui/.storybook...
+[10:38:40.845] [DEBUG] Checking fix argtypes-default-value for project /packages/ui/.storybook...
+[10:38:40.845] [DEBUG] Checking fix globaltypes-default-value for project /packages/ui/.storybook...
+[10:38:40.845] [DEBUG] Checking fix viewport-default-viewport for project /packages/ui/.storybook...
+[10:38:40.845] [DEBUG] Checking fix rn-ondevice-addons-to-device-addons for project /packages/ui/.storybook...
+[10:38:40.845] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:40.846] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:40.846] [DEBUG] Checking fix rn-remove-built-in-ondevice-addons for project /packages/ui/.storybook...
+[10:38:40.846] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:40.846] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:40.846] [DEBUG] Checking fix nextjs-to-nextjs-vite for project /packages/ui/.storybook...
+[10:38:40.846] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:40.846] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:40.846] [DEBUG] Checking fix angular-to-angular-vite for project /packages/ui/.storybook...
+[10:38:40.846] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:40.846] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:40.846] [DEBUG] Checking fix angular-vite-remove-compodoc for project /packages/ui/.storybook...
+[10:38:40.847] [DEBUG] Checking fix web-components-runtime-manifest for project /packages/ui/.storybook...
+[10:38:40.847] [DEBUG] Checking fix react-vite-to-tanstack-react for project /packages/ui/.storybook...
+[10:38:40.847] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:40.847] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:40.847] [DEBUG] Checking fix addon-svelte-csf-to-core for project /packages/ui/.storybook...
+[10:38:40.847] [DEBUG] Checking fix sveltekit-mocking-before-each for project /packages/ui/.storybook...
+[10:38:40.847] [DEBUG] Checking fix wrap-getAbsolutePath for project /packages/ui/.storybook...
+[10:38:40.847] [DEBUG] Checking fix storybookPackageNameConflict for project /packages/ui/.storybook...
+[10:38:40.847] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:40.847] [DEBUG] Checking fix story-sort-to-main for project /packages/ui/.storybook...
+[10:38:40.848] [DEBUG] Checking fix set-config-layout for project /packages/ui/.storybook...
+[10:38:40.848] [DEBUG] Checking fix tag-filter-api for project /packages/ui/.storybook...
+[10:38:40.848] [DEBUG] Checking fix sidebar-filters for project /packages/ui/.storybook...
+[10:38:40.848] [DEBUG] Checking fix csf-next-mocked-args for project /packages/ui/.storybook...
+[10:38:40.848] [DEBUG] Checking fix remove-experimental-review for project /packages/ui/.storybook...
+[10:38:40.848] [DEBUG] Checking fix remove-change-detection-flag for project /packages/ui/.storybook...
+[10:38:40.848] [DEBUG] Checking fix remove-legacy-feature-flags for project /packages/ui/.storybook...
+[10:38:40.848] [DEBUG] Checking fix skills for project /packages/ui/.storybook...
+[10:38:40.848] [DEBUG] Checking fix docgen-server for project /packages/ui/.storybook...
+[10:38:40.848] [DEBUG] Checking fix typescript-dependency for project /packages/ui/.storybook...
+[10:38:40.848] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:40.848] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:40.848] [DEBUG] Checking fix typescript-native-api for project /packages/ui/.storybook...
+[10:38:40.848] [DEBUG] Getting installed version for typescript...
+[10:38:40.848] [DEBUG] Executing command: npm ls --json --depth=99
+[10:38:52.017] [DEBUG] Installed version for typescript: 6.0.3
+[10:38:52.017] [DEBUG] Checking fix typescript-compiler-api for project /packages/ui/.storybook...
+[10:38:52.017] [DEBUG] Using cached installed version for typescript...
+[10:38:52.017] [DEBUG] Checking fix typescript-7-react-docgen for project /packages/ui/.storybook...
+[10:38:52.017] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:52.017] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:52.017] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:52.017] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:52.017] [DEBUG] Using cached installed version for typescript...
+[10:38:52.098] [INFO] detect-automigrations-task: Checking automigrations for /packages/ui-blocks/.storybook...
+[10:38:52.098] [DEBUG] Processing project: /packages/ui-blocks/.storybook
+[10:38:52.098] [DEBUG] Checking fix eslintPlugin for project /packages/ui-blocks/.storybook...
+[10:38:52.098] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:38:52.098] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:52.098] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:52.098] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:52.099] [DEBUG] Checking fix upgrade-storybook-related-dependencies for project /packages/ui-blocks/.storybook...
+[10:38:52.099] [DEBUG] Checking for incompatible storybook packages...
+[10:38:52.099] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:38:52.099] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:52.099] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:52.099] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:38:52.099] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:38:52.099] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:38:52.099] [DEBUG] Getting installed version for @nx/storybook...
+[10:38:52.099] [DEBUG] Executing command: npm ls --json --depth=99
+[10:39:03.646] [DEBUG] Installed version for @nx/storybook: 24.0.4
+[10:39:03.646] [DEBUG] Using cached version for @nx/storybook...
+[10:39:03.646] [DEBUG] Checking fix vitest-setup-file for project /packages/ui-blocks/.storybook...
+[10:39:03.648] [DEBUG] Getting installed version for vitest...
+[10:39:03.648] [DEBUG] Executing command: npm ls --json --depth=99
+[10:39:14.901] [DEBUG] Installed version for vitest: 5.1.0
+[10:39:14.916] [DEBUG] Checking fix component-subtitle for project /packages/ui-blocks/.storybook...
+[10:39:14.916] [DEBUG] Checking fix argtypes-default-value for project /packages/ui-blocks/.storybook...
+[10:39:14.916] [DEBUG] Checking fix globaltypes-default-value for project /packages/ui-blocks/.storybook...
+[10:39:14.916] [DEBUG] Checking fix viewport-default-viewport for project /packages/ui-blocks/.storybook...
+[10:39:14.916] [DEBUG] Checking fix rn-ondevice-addons-to-device-addons for project /packages/ui-blocks/.storybook...
+[10:39:14.916] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:39:14.916] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:39:14.916] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:39:14.916] [DEBUG] Checking fix rn-remove-built-in-ondevice-addons for project /packages/ui-blocks/.storybook...
+[10:39:14.916] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:39:14.916] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:39:14.916] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:39:14.916] [DEBUG] Checking fix nextjs-to-nextjs-vite for project /packages/ui-blocks/.storybook...
+[10:39:14.916] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:39:14.916] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:39:14.916] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:39:14.916] [DEBUG] Checking fix angular-to-angular-vite for project /packages/ui-blocks/.storybook...
+[10:39:14.916] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:39:14.916] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:39:14.916] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:39:14.916] [DEBUG] Checking fix angular-vite-remove-compodoc for project /packages/ui-blocks/.storybook...
+[10:39:14.916] [DEBUG] Checking fix web-components-runtime-manifest for project /packages/ui-blocks/.storybook...
+[10:39:14.916] [DEBUG] Checking fix react-vite-to-tanstack-react for project /packages/ui-blocks/.storybook...
+[10:39:14.916] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:39:14.916] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:39:14.916] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:39:14.916] [DEBUG] Checking fix addon-svelte-csf-to-core for project /packages/ui-blocks/.storybook...
+[10:39:14.916] [DEBUG] Checking fix sveltekit-mocking-before-each for project /packages/ui-blocks/.storybook...
+[10:39:14.916] [DEBUG] Checking fix wrap-getAbsolutePath for project /packages/ui-blocks/.storybook...
+[10:39:14.917] [DEBUG] Checking fix storybookPackageNameConflict for project /packages/ui-blocks/.storybook...
+[10:39:14.917] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:39:14.917] [DEBUG] Checking fix story-sort-to-main for project /packages/ui-blocks/.storybook...
+[10:39:14.918] [DEBUG] Checking fix set-config-layout for project /packages/ui-blocks/.storybook...
+[10:39:14.918] [DEBUG] Checking fix tag-filter-api for project /packages/ui-blocks/.storybook...
+[10:39:14.918] [DEBUG] Checking fix sidebar-filters for project /packages/ui-blocks/.storybook...
+[10:39:14.918] [DEBUG] Checking fix csf-next-mocked-args for project /packages/ui-blocks/.storybook...
+[10:39:14.918] [DEBUG] Checking fix remove-experimental-review for project /packages/ui-blocks/.storybook...
+[10:39:14.918] [DEBUG] Checking fix remove-change-detection-flag for project /packages/ui-blocks/.storybook...
+[10:39:14.918] [DEBUG] Checking fix remove-legacy-feature-flags for project /packages/ui-blocks/.storybook...
+[10:39:14.918] [DEBUG] Checking fix skills for project /packages/ui-blocks/.storybook...
+[10:39:14.918] [DEBUG] Checking fix docgen-server for project /packages/ui-blocks/.storybook...
+[10:39:14.918] [DEBUG] Checking fix typescript-dependency for project /packages/ui-blocks/.storybook...
+[10:39:14.918] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:39:14.918] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:39:14.918] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:39:14.918] [DEBUG] Checking fix typescript-native-api for project /packages/ui-blocks/.storybook...
+[10:39:14.918] [DEBUG] Getting installed version for typescript...
+[10:39:14.918] [DEBUG] Executing command: npm ls --json --depth=99
+[10:39:26.296] [DEBUG] Installed version for typescript: 6.0.3
+[10:39:26.296] [DEBUG] Checking fix typescript-compiler-api for project /packages/ui-blocks/.storybook...
+[10:39:26.296] [DEBUG] Using cached installed version for typescript...
+[10:39:26.296] [DEBUG] Checking fix typescript-7-react-docgen for project /packages/ui-blocks/.storybook...
+[10:39:26.296] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:39:26.296] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:39:26.296] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:39:26.296] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:39:26.296] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:39:26.296] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:39:26.296] [DEBUG] Using cached installed version for typescript...
+[10:39:26.329] [INFO] detect-automigrations-task: 
 Automigrations detected:
-[07:29:30.284] [INFO] detect-automigrations-task-success: No automigrations detected
-[07:29:30.284] [DEBUG] Completed automigrations for /packages/ui/.storybook
-[07:29:30.284] [INFO] Installing dependencies...
-[07:29:30.285] [INFO] install-dependencies-spinner-start: Installing dependencies...
-[07:29:30.285] [DEBUG] Executing command: bun install
-[07:29:30.312] [INFO] Installing dependencies...: bun install v1.3.3 (274e01c7)
+[10:39:26.329] [INFO] detect-automigrations-task: ✔ upgrade-storybook-related-dependencies
+[10:39:26.330] [INFO] detect-automigrations-task: ✔ skills
+[10:39:26.330] [INFO] detect-automigrations-task-success: 2 automigration(s) detected
+[10:39:49.435] [PROMPT] Select automigrations to run {"choice":["skills"]}
+[10:39:49.437] [INFO] automigrate-/packages/ui/.storybook-task-start: (1/2) Running automigrations for /packages/ui/.storybook
+[10:39:49.438] [INFO] bunx skills@latest add storybookjs/skills#v11.0.7 --yes --agent claude-code universal --copy
+[10:39:49.439] [DEBUG] Executing command: bunx skills@latest add storybookjs/skills#v11.0.7 --yes --agent claude-code universal --copy
+[10:39:51.467] [INFO] Added a Storybook section to AGENTS.md and CLAUDE.md that tells agents when to use the skills. Storybook keeps it current on upgrade: remove its markers to keep your own edits, or remove the section to opt out of the workflow.
+[10:39:51.468] [INFO] If you want to remove the Storybook skills, run "bunx skills@latest remove"
+[10:39:51.468] [INFO] automigrate-/packages/ui/.storybook-task: ✔ skills
+[10:39:51.468] [INFO] automigrate-/packages/ui/.storybook-task-success: (1/2) Completed automigrations for /packages/ui/.storybook
+[10:39:51.468] [INFO] automigrate-/packages/ui-blocks/.storybook-task-start: (2/2) Running automigrations for /packages/ui-blocks/.storybook
+[10:39:51.468] [INFO] automigrate-/packages/ui-blocks/.storybook-task: ✔ skills
+[10:39:51.468] [INFO] automigrate-/packages/ui-blocks/.storybook-task-success: (2/2) Completed automigrations for /packages/ui-blocks/.storybook
+[10:39:51.967] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:39:51.968] [INFO] Installing dependencies...
+[10:39:51.968] [INFO] install-dependencies-spinner-start: Installing dependencies...
+[10:39:51.968] [DEBUG] Executing command: bun install
+[10:39:51.982] [INFO] Installing dependencies...: bun install v1.4.4 (38afee6c8)
 
-[07:29:30.312] [INFO] install-dependencies-spinner: Installing dependencies...: bun install v1.3.3 (274e0
-[07:29:40.349] [INFO] Installing dependencies...: 
-+ @chromatic-com/storybook@5.0.0
-+ @nx/storybook@22.1.3
-+ @storybook/addon-a11y@10.1.11
-+ @storybook/addon-docs@10.1.11
-+ @storybook/addon-vitest@10.1.11
-+ @storybook/react-vite@10.1.11
-+ storybook@10.1.11
+[10:39:51.982] [INFO] install-dependencies-spinner: Installing dependencies...: bun install v1.4.4 (38afe
+[10:39:54.235] [INFO] Installing dependencies...: 
++ @chromatic-com/storybook@5.6.1
++ @nx/next@24.0.4
++ @nx/plugin@24.0.4
++ @nx/react@24.0.4
++ @nx/storybook@24.0.4
++ @nx/vite@24.0.4
++ @nx/vitest@24.0.4
++ @nx/web@24.0.4
++ @storybook/addon-a11y@11.0.7
++ @storybook/addon-docs@11.0.7
++ @storybook/addon-vitest@11.0.7
++ @storybook/react-vite@11.0.7
++ @tailwindcss/vite@4.3.4
++ @vitejs/plugin-react@6.2.1
++ @vitest/browser-playwright@5.1.0
++ @vitest/coverage-v8@5.1.0
++ storybook@11.0.7
++ vite@8.3.5
++ vite-plugin-dts@5.1.2
++ vitest@5.1.0
 
-22 packages installed [10.05s]
+28 packages installed [2.25s]
 
-[07:29:40.349] [INFO] install-dependencies-spinner: Installing dependencies...: + @chromatic-com/storyboo
-[07:29:40.356] [INFO] Dependencies installed
-[07:29:40.356] [INFO] install-dependencies-spinner-stop: Dependencies installed
-[07:29:40.356] [WARN] Since you are in a monorepo, we advise you to deduplicate your dependencies. We can do this for you but it might take some time.
-[07:29:58.005] [PROMPT] Execute bun run dedupe? {"choice":true}
-[07:29:58.005] [INFO] Deduplicating dependencies...
-[07:29:58.005] [INFO] Deduplicating dependencies...
-[07:29:58.006] [DEBUG] Executing command: bun dedupe
-[07:29:58.028] [ERROR] An error occurred while deduplicating dependencies. {"error":"Error: Command failed with exit code 1: bun dedupe\nerror: Script not found \"dedupe\"\n    at makeError (file:///Users/basantsoni/.npm/_npx/6b8babe225378cdd/node_modules/storybook/dist/_node-chunks/chunk-Q4DOC7HF.js:12912:95)\n    at file:///Users/basantsoni/.npm/_npx/6b8babe225378cdd/node_modules/storybook/dist/_node-chunks/chunk-Q4DOC7HF.js:13486:27\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Object.executeTask (file:///Users/basantsoni/.npm/_npx/6b8babe225378cdd/node_modules/storybook/dist/_node-chunks/chunk-GRQFL3SI.js:3668:11)\n    at async BUNProxy.dedupeDependencies (file:///Users/basantsoni/.npm/_npx/6b8babe225378cdd/node_modules/storybook/dist/_node-chunks/chunk-Q4DOC7HF.js:11267:5)\n    at async upgrade (file:///Users/basantsoni/.npm/_npx/6b8babe225378cdd/node_modules/@storybook/cli/dist/_node-chunks/run-4UWMWJJE.js:9428:107)\n    at async file:///Users/basantsoni/.npm/_npx/6b8babe225378cdd/node_modules/@storybook/cli/dist/_node-chunks/run-4UWMWJJE.js:9558:70\n    at async withTelemetry (file:///Users/basantsoni/.npm/_npx/6b8babe225378cdd/node_modules/storybook/dist/_node-chunks/chunk-2372JZ52.js:209:12)\n    at async Command.<anonymous> (file:///Users/basantsoni/.npm/_npx/6b8babe225378cdd/node_modules/@storybook/cli/dist/_node-chunks/run-4UWMWJJE.js:9554:3)"}
-[07:29:58.028] [INFO] [31mCommand failed with exit code 1: bun dedupe
-error: Script not found "dedupe"[39m
-[07:29:58.029] [ERROR] [38;2;241;97;97mError: Command failed with exit code 1: bun dedupe
-error: Script not found "dedupe"[39m
-    at makeError (file:///Users/basantsoni/.npm/_npx/6b8babe225378cdd/node_modules/storybook/dist/_node-chunks/chunk-Q4DOC7HF.js:12912:95)
-    at file:///Users/basantsoni/.npm/_npx/6b8babe225378cdd/node_modules/storybook/dist/_node-chunks/chunk-Q4DOC7HF.js:13486:27
-    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at async Object.executeTask (file:///Users/basantsoni/.npm/_npx/6b8babe225378cdd/node_modules/storybook/dist/_node-chunks/chunk-GRQFL3SI.js:3668:11)
-    at async BUNProxy.dedupeDependencies (file:///Users/basantsoni/.npm/_npx/6b8babe225378cdd/node_modules/storybook/dist/_node-chunks/chunk-Q4DOC7HF.js:11267:5)
-    at async upgrade (file:///Users/basantsoni/.npm/_npx/6b8babe225378cdd/node_modules/@storybook/cli/dist/_node-chunks/run-4UWMWJJE.js:9428:107)
-    at async file:///Users/basantsoni/.npm/_npx/6b8babe225378cdd/node_modules/@storybook/cli/dist/_node-chunks/run-4UWMWJJE.js:9558:70
-    at async withTelemetry (file:///Users/basantsoni/.npm/_npx/6b8babe225378cdd/node_modules/storybook/dist/_node-chunks/chunk-2372JZ52.js:209:12)
-    at async Command.<anonymous> (file:///Users/basantsoni/.npm/_npx/6b8babe225378cdd/node_modules/@storybook/cli/dist/_node-chunks/run-4UWMWJJE.js:9554:3)
-[07:29:58.837] [ERROR] Error: Command failed with exit code 1: bun dedupe
-error: Script not found "dedupe"
+[10:39:54.235] [INFO] install-dependencies-spinner: Installing dependencies...: + @chromatic-com/storyboo
+[10:39:54.238] [INFO] Dependencies installed
+[10:39:54.238] [INFO] install-dependencies-spinner-stop: Dependencies installed
+[10:39:54.239] [WARN] Since you are in a monorepo, we advise you to deduplicate your dependencies. We can do this for you but it might take some time.
+[10:40:01.138] [PROMPT] Execute bun run dedupe? {"choice":false}
+[10:40:01.138] [INFO] If you find any issues running Storybook, you can run bun run dedupe manually to deduplicate your dependencies and try again.
+[10:40:01.140] [INFO] Checking the health of your project(s)..
+[10:40:01.142] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:40:01.142] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:40:01.142] [DEBUG] Executing command: npm ls --json --depth=99
+[10:40:01.151] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:40:01.151] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:40:12.081] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:40:12.081] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:40:12.088] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:40:12.088] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:40:12.088] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:40:12.090] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:40:12.090] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:40:12.090] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:40:12.090] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:40:12.090] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:40:12.090] [DEBUG] Executing command: npm ls --json --depth=99
+[10:40:12.094] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:40:12.094] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:40:12.094] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:40:23.237] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:40:23.237] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:40:23.237] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:40:23.238] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:40:23.238] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:40:23.238] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[10:40:23.239] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/test-app/package.json...
+[10:40:23.239] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui-blocks/package.json...
+[10:40:23.239] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/ui/package.json...
+[10:40:23.239] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/packages/utils/package.json...
+[10:40:23.239] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/tools/biome/package.json...
+[10:40:23.239] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/tools/commitizen/package.json...
+[10:40:23.239] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/tools/oxlint/package.json...
+[10:40:23.239] [DEBUG] Using cached package.json for /Users/basantsoni/data/repos/projects/awesome-tools/tools/scaffolder/package.json...
+[10:40:23.239] [WARN] Found 1 issue across 2 projects
+[10:40:23.240] [INFO] These packages need attention:
+
+@nx/storybook
+  - 24.0.4 requires Storybook >=8.0.0 <11.0.0, which excludes 11.0.7
+  Homepage: https://nx.dev
+
+- Update the incompatible packages, or ask their maintainers about compatibility: https://github.com/storybookjs/storybook/issues/36283
+
+Affected projects: /packages/ui/.storybook, /packages/ui-blocks/.storybook
+[10:40:23.240] [INFO] Storybook doctor is complete!
+[10:40:23.240] [INFO] You can always recheck the health of your project(s) by running:
+npx storybook doctor
+[10:40:23.240] [INFO] Your project(s) have been upgraded successfully, but some issues were found which need your attention, please check Storybook doctor logs above.
+[10:40:23.241] [INFO] If you want to learn more about the automigrations that executed in your project(s), please check the following links:
+• skills
+[10:40:23.241] [INFO] For a full list of changes, please check our migration guide: https://storybook.js.org/docs/releases/migration-guide?ref=upgrade
+[10:40:23.241] [DEBUG] Recording 11.0.7 as the project version in /packages/ui/.storybook/storybook.lock
+[10:40:23.242] [DEBUG] Recording 11.0.7 as the project version in /packages/ui-blocks/.storybook/storybook.lock
+[10:40:23.243] [INFO] Storybook upgrade completed!

@@ -2,6 +2,7 @@
 
 import type { ConfigEnv, PluginOption, UserConfig } from 'vite'
 
+import { libraryBuild } from '@awesome-tools/vite-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { globSync } from 'node:fs'
@@ -36,21 +37,9 @@ const getInputEntries = () => {
 	)
 }
 
-const externalPackages = [
-	'react',
-	'react-dom',
-	'react/jsx-runtime',
-	'tailwindcss',
-	'tailwind-merge',
-	'tailwind-variants',
-	'@awesome-tools/utils'
-]
-
-const isExternalPackage = (id: string) =>
-	externalPackages.some(pkg => id === pkg || id.startsWith(`${pkg}/`))
-
 const config = ({ command }: ConfigEnv): UserConfig => {
 	const plugins: PluginOption[] = [
+		libraryBuild(configDir),
 		react(),
 		dts({
 			entryRoot: 'src',
@@ -71,11 +60,7 @@ const config = ({ command }: ConfigEnv): UserConfig => {
 			emptyOutDir: true,
 			cssCodeSplit: true,
 			reportCompressedSize: true,
-			commonjsOptions: {
-				transformMixedEsModules: true
-			},
 			lib: {
-				// Could also be a dictionary or array of multiple entry points.
 				entry: {
 					main: 'src/index.ts',
 					styles: 'src/styles.css'
@@ -87,19 +72,15 @@ const config = ({ command }: ConfigEnv): UserConfig => {
 				formats: ['es'],
 				cssFileName: 'styles'
 			},
-			rollupOptions: {
+			rolldownOptions: {
 				input: {
 					...getInputEntries(),
 					styles: resolve(process.cwd(), 'src/styles.css')
 				},
-				// External packages that should not be bundled into your library.
-				external: isExternalPackage,
 				plugins: [preserveDirectives()],
 				output: {
 					preserveModules: true,
-					preserveModulesRoot: 'src',
-					entryFileNames: `[name].js`
-					// chunkFileNames: `[name].[hash].[ext]`,
+					preserveModulesRoot: 'src'
 				}
 			},
 			minify: false

@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-
 import { expect, fn } from 'storybook/test'
+
+import preview from '#.storybook/preview'
 
 import { Input } from './input'
 import { Label } from './label'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Forms/Input',
 	component: Input,
 	argTypes: {
@@ -26,21 +26,17 @@ const meta = {
 		}
 	},
 	args: { type: 'text', placeholder: 'Enter text here', onChange: fn() }
-} satisfies Meta<typeof Input>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	play: async ({ canvas, userEvent }) => {
 		const input = canvas.getByRole('textbox')
 		await userEvent.type(input, 'Hello, World!')
-		expect(input).toHaveValue('Hello, World!')
+		void expect(input).toHaveValue('Hello, World!')
 	}
-}
+})
 
-export const States: Story = {
+export const States = meta.story({
 	args: {
 		type: 'email',
 		placeholder: 'Enter your email'
@@ -67,28 +63,28 @@ export const States: Story = {
 			</div>
 		</div>
 	)
-}
+})
 
-export const Types: Story = {
+export const Types = meta.story({
 	args: {
 		placeholder: 'Enter value'
 	},
 	render: args => (
 		<div className="flex flex-col gap-4">
 			<div className="flex gap-4">
-				<Label className="is-32" htmlFor="text-input">
+				<Label className="inline-32" htmlFor="text-input">
 					Text
 				</Label>
 				<Input {...args} id="text-input" name="text-input" type="text" />
 			</div>
 			<div className="flex gap-4">
-				<Label className="is-32" htmlFor="number-input">
+				<Label className="inline-32" htmlFor="number-input">
 					Number
 				</Label>
 				<Input {...args} id="number-input" name="number-input" type="number" />
 			</div>
 			<div className="flex gap-4">
-				<Label className="is-32" htmlFor="password-input">
+				<Label className="inline-32" htmlFor="password-input">
 					Password
 				</Label>
 				<Input
@@ -99,23 +95,23 @@ export const Types: Story = {
 				/>
 			</div>
 			<div className="flex gap-4">
-				<Label className="is-32" htmlFor="email-input">
+				<Label className="inline-32" htmlFor="email-input">
 					Email
 				</Label>
 				<Input {...args} id="email-input" name="email-input" type="email" />
 			</div>
 			<div className="flex gap-4">
-				<Label className="is-32" htmlFor="search-input">
+				<Label className="inline-32" htmlFor="search-input">
 					Search
 				</Label>
 				<Input {...args} id="search-input" name="search-input" type="search" />
 			</div>
 			<div className="flex gap-4">
-				<Label className="is-32" htmlFor="file-input">
+				<Label className="inline-32" htmlFor="file-input">
 					File Input
 				</Label>
 				<Input {...args} id="file-input" name="file-input" type="file" />
 			</div>
 		</div>
 	)
-}
+})
