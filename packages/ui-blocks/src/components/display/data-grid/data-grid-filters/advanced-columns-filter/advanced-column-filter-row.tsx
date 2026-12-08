@@ -10,7 +10,7 @@ import { Column } from '@tanstack/react-table'
 import { CircleMinus, CirclePlus, SplitIcon } from 'lucide-react'
 import React from 'react'
 
-import { useDataGrid } from '#blocks/components'
+import { useTableContext } from '#blocks/components'
 
 import { LOGICAL_OPERATORS, isLogicalFilter } from '.'
 import {
@@ -77,7 +77,7 @@ function InternalAdvancedColumnFilterRow<TData>({
 	getFilter,
 	...props
 }: AdvancedColumnFilterRowProps<TData>) {
-	const { table } = useDataGrid<TData>()
+	const table = useTableContext()
 
 	const filter = getFilter(filterId)
 
@@ -89,7 +89,7 @@ function InternalAdvancedColumnFilterRow<TData>({
 		const dataFilter = event.currentTarget.dataset.filter as LOGICAL_OPERATORS
 
 		if (dataFilter) {
-			table.setAdvancedColumnFilters(prev => ({
+			table.setAdvancedFilters(prev => ({
 				...prev,
 				nodes: {
 					...prev.nodes,
@@ -126,7 +126,7 @@ function InternalAdvancedColumnFilterRow<TData>({
 		}
 
 		const filterIdx = parent.childIds.findIndex(id => id === filterId)
-		table.setAdvancedColumnFilters(prev => ({
+		table.setAdvancedFilters(prev => ({
 			...prev,
 			nodes: {
 				...prev.nodes,
@@ -158,7 +158,7 @@ function InternalAdvancedColumnFilterRow<TData>({
 		}
 
 		const filterIdx = parent.childIds.findIndex(id => id === filterId)
-		table.setAdvancedColumnFilters(prev => ({
+		table.setAdvancedFilters(prev => ({
 			...prev,
 			nodes: {
 				...prev.nodes,
@@ -185,7 +185,7 @@ function InternalAdvancedColumnFilterRow<TData>({
 		const isLastFilter = parent.id === props.rootId && root.childIds.length <= 1
 
 		if (!(isRoot || isLastFilter)) {
-			table.setAdvancedColumnFilters(prev => {
+			table.setAdvancedFilters(prev => {
 				const updatedNodes = { ...prev.nodes }
 				delete updatedNodes[filter.id]
 
@@ -202,7 +202,7 @@ function InternalAdvancedColumnFilterRow<TData>({
 				}
 			})
 		} else {
-			table.resetAdvancedColumnFilters()
+			table.resetAdvancedFilters()
 		}
 	}
 
@@ -245,7 +245,7 @@ function InternalAdvancedColumnFilterRow<TData>({
 					</DropdownMenu>
 				) : (
 					<AdvancedColumnFilterActions<TData> filter={filter}>
-						<ColumnFilterRow
+						<ColumnFilterRow<TData>
 							slot={ColumnFilterSlot.ADVANCED}
 							getAvailableColumns={props.getAvailableColumns}
 							column={column}

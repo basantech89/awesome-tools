@@ -26,11 +26,12 @@ const ignoreStaticImport = (importKeys: string[]) => ({
 	}
 })
 
-const plugins = [react(), tailwindcss(), nxViteTsPaths()]
+const plugins = [react(), tailwindcss()]
 
 export default defineConfig(({ command }) => {
 	const aliases = {
 		resolve: {
+			tsconfigPaths: true,
 			alias: {
 				'@awesome-tools/ui/styles.css': path.resolve(
 					import.meta.dirname,

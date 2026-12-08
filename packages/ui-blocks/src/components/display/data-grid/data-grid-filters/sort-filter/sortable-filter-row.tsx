@@ -30,7 +30,7 @@ import {
 } from 'lucide-react'
 import React from 'react'
 
-import { useDataGrid } from '#blocks'
+import { useTableContext } from '#blocks'
 
 export default function SortableFilterRow<TData>({
 	index,
@@ -46,7 +46,7 @@ export default function SortableFilterRow<TData>({
 	parentRef: React.RefObject<HTMLUListElement | null>
 	columns: (Column<TData, unknown> & { label: string })[]
 }) {
-	const { table } = useDataGrid<TData>()
+	const table = useTableContext()
 
 	const { ref, handleRef } = useSortable({
 		id: sort.id,

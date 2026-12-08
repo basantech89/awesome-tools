@@ -13,10 +13,10 @@ import {
 } from '@awesome-tools/ui'
 import { SearchIcon, Settings2 } from 'lucide-react'
 
-import { useDataGrid } from '../data-grid'
+import { useTableContext } from '../data-grid'
 
-export function ViewFilter<TData>() {
-	const { table } = useDataGrid<TData>()
+export function ViewFilter() {
+	const table = useTableContext()
 	const columns = table.getAllLeafColumns()
 
 	return (

@@ -87,7 +87,7 @@ const config = ({ command }: ConfigEnv): UserConfig => {
 				formats: ['es'],
 				cssFileName: 'styles'
 			},
-			rollupOptions: {
+			rolldownOptions: {
 				input: {
 					...getInputEntries(),
 					styles: resolve(process.cwd(), 'src/styles.css')

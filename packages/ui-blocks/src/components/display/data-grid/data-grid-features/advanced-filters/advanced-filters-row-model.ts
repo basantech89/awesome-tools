@@ -1,10 +1,4 @@
-import {
-	getFilteredRowModel,
-	memo,
-	RowData,
-	RowModel,
-	Table
-} from '@tanstack/react-table'
+import { memo, RowData, RowModel, Table } from '@tanstack/react-table'
 
 import { dataGridAdvancedFilterFn } from './advanced-filter-function'
 

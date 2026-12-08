@@ -63,3 +63,4 @@ out
 .nx/self-healing
 
 packages/test-app/*
+.nx/migrate-runs

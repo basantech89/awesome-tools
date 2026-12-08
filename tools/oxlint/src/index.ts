@@ -1,13 +1,13 @@
 import {
 	type CreateNodesResult,
-	type CreateNodesV2,
+	type CreateNodes,
 	createNodesFromFiles
 } from '@nx/devkit'
 import { dirname } from 'node:path'
 
 type MyPluginOptions = Record<string, never>
 
-export const createNodesV2: CreateNodesV2<MyPluginOptions> = [
+export const createNodesV2: CreateNodes<MyPluginOptions> = [
 	'**/package.json',
 	async (configFiles, options, context) => {
 		return await createNodesFromFiles(

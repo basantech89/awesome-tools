@@ -19,14 +19,20 @@ import {
 } from '@tanstack/react-query'
 import {
 	type ColumnDef,
+	columnOrderingFeature,
+	columnPinningFeature,
+	columnVisibilityFeature,
 	createColumnHelper,
 	getFacetedMinMaxValues,
 	getFacetedRowModel,
 	getFacetedUniqueValues,
-	getFilteredRowModel,
-	getPaginationRowModel,
 	getSortedRowModel,
-	PaginationState
+	metaHelper,
+	PaginationState,
+	StockFeatures,
+	TableFeature,
+	tableFeatures,
+	TableFeatures
 } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import { MoreHorizontal } from 'lucide-react'
@@ -39,7 +45,10 @@ import {
 	DATA_GRID_CELL,
 	DataGridTableExport,
 	SortFilter,
-	ViewFilter
+	ViewFilter,
+	DataGridCell,
+	DataGridFeatures,
+	createAppColumnHelper
 } from '#blocks'
 
 import { getAdvancedFilteredRowModel } from './data-grid-features'
@@ -54,7 +63,7 @@ const meta = {
 	excludeStories: ['makeData', 'fetchData', 'columns'],
 	decorators: [
 		Story => (
-			<div className="mx-auto max-w-[94%]">
+			<div className="mx-auto max-w-275">
 				<QueryClientProvider client={queryClient}>
 					<Story />
 				</QueryClientProvider>
@@ -74,14 +83,14 @@ export const Default = {
 			email: string
 		}
 
-		const columns: ColumnDef<Payment>[] = [
+		const columns: ColumnDef<DataGridFeatures, Payment>[] = [
 			{
 				accessorKey: 'status',
 				header: 'Status'
 			},
 			{
 				accessorKey: 'email',
-				sortingFn: 'text',
+				// sortingFn: 'text',
 				header: 'Email'
 			},
 			{
@@ -166,11 +175,9 @@ export const Default = {
 		]
 
 		return (
-			<div className="container mx-auto py-10">
-				<DataGrid columns={columns} data={data}>
-					<DataGridTable />
-				</DataGrid>
-			</div>
+			<DataGrid columns={columns} data={data}>
+				<DataGridTable />
+			</DataGrid>
 		)
 	}
 }
@@ -223,7 +230,7 @@ const newPerson = (): Person => {
 export function makeData(...lens: number[]) {
 	const makeDataLevel = (depth = 0): Person[] => {
 		const len = lens[depth]
-		return range(len).map((_): Person => {
+		return range(len).map((_i): Person => {
 			return Object.assign(newPerson(), {
 				subRows: lens[depth + 1] ? makeDataLevel(depth + 1) : undefined
 			})
@@ -232,8 +239,6 @@ export function makeData(...lens: number[]) {
 
 	return makeDataLevel()
 }
-
-const columnHelper = createColumnHelper<Person>()
 
 export const ColumnGrouping = {
 	parameters: {
@@ -244,11 +249,13 @@ export const ColumnGrouping = {
 		}
 	},
 	render: () => {
-		const columns: ColumnDef<Person>[] = [
+		const columnHelper = createAppColumnHelper<Person>()
+
+		const columns = columnHelper.columns([
 			columnHelper.group({
 				header: 'Name',
 				footer: props => props.column.id,
-				columns: [
+				columns: columnHelper.columns([
 					columnHelper.accessor('firstName', {
 						header: 'First Name',
 						cell: info => info.getValue(),
@@ -260,12 +267,12 @@ export const ColumnGrouping = {
 						header: () => <span>Last Name</span>,
 						footer: props => props.column.id
 					})
-				]
+				])
 			}),
 			columnHelper.group({
 				header: 'Info',
 				footer: props => props.column.id,
-				columns: [
+				columns: columnHelper.columns([
 					columnHelper.accessor('age', {
 						header: () => 'Age',
 						footer: props => props.column.id
@@ -282,9 +289,9 @@ export const ColumnGrouping = {
 						header: 'Profile Progress',
 						footer: props => props.column.id
 					})
-				]
+				])
 			})
-		]
+		])
 
 		return (
 			<DataGrid columns={columns} data={makeData(10)}>
@@ -294,10 +301,12 @@ export const ColumnGrouping = {
 	}
 }
 
-const columns = [
+const columnHelper = createAppColumnHelper<Person>()
+
+const columns = columnHelper.columns([
 	columnHelper.accessor('firstName', {
-		cell: info => info.getValue(),
 		header: 'First Name',
+		cell: info => info.getValue(),
 		footer: props => props.column.id,
 		meta: { label: 'First Name' }
 	}),
@@ -327,7 +336,10 @@ const columns = [
 		header: 'Languages',
 		footer: props => props.column.id,
 		cell: ({ getValue }) => <span>{getValue().join(', ')}</span>,
-		meta: { type: DATA_GRID_CELL.MultiSelect }
+		meta: {
+			options: ['English', 'Spanish', 'French', 'German', 'Chinese'],
+			type: DATA_GRID_CELL.MultiSelect
+		}
 	}),
 	columnHelper.accessor('progress', {
 		header: 'Profile Progress',
@@ -377,7 +389,7 @@ const columns = [
 			)
 		}
 	})
-]
+])
 
 export const ColumnPinning = {
 	render: function ColumnPinningRender() {
@@ -416,7 +428,6 @@ export const ClientSidePagination = {
 				data={data}
 				enableColumnPinning
 				enableRowSelection
-				getPaginationRowModel={getPaginationRowModel()}
 			>
 				<div className="flex flex-col gap-5">
 					<DataGridTable />
@@ -436,7 +447,6 @@ export const ManyPagesPagination = {
 				data={data}
 				enableColumnPinning
 				enableRowSelection
-				getPaginationRowModel={getPaginationRowModel()}
 			>
 				<div className="flex flex-col gap-5">
 					<DataGridTable />
@@ -457,9 +467,9 @@ export const Scrollable = {
 				data={data}
 				enableColumnPinning
 				enableRowSelection
-				getPaginationRowModel={getPaginationRowModel()}
 				initialState={{
 					pagination: {
+						pageIndex: 0,
 						pageSize: 20
 					}
 				}}
@@ -483,9 +493,6 @@ export const SortViewFilters = {
 				data={data}
 				enableColumnPinning
 				enableRowSelection
-				getPaginationRowModel={getPaginationRowModel()}
-				getSortedRowModel={getSortedRowModel()}
-				initialState={{ pagination: { pageSize: 20 } }}
 			>
 				<div className="flex max-h-150 flex-col gap-5">
 					<div className="flex gap-2 self-end">
@@ -505,18 +512,7 @@ export const ColumnFilters = {
 		const data = React.useMemo(() => makeData(200), [])
 
 		return (
-			<DataGrid
-				columns={columns}
-				data={data}
-				enableRowSelection
-				getFacetedMinMaxValues={getFacetedMinMaxValues()}
-				getFacetedRowModel={getFacetedRowModel()}
-				getFacetedUniqueValues={getFacetedUniqueValues()}
-				getFilteredRowModel={getFilteredRowModel()}
-				getPaginationRowModel={getPaginationRowModel()}
-				getSortedRowModel={getSortedRowModel()}
-				initialState={{ pagination: { pageSize: 20 } }}
-			>
+			<DataGrid columns={columns} data={data} enableRowSelection>
 				<div className="flex max-h-150 flex-col gap-5">
 					<div className="flex gap-2 self-end">
 						<ColumnsFilter />
@@ -546,162 +542,162 @@ async function fetchData(options: { pageIndex: number; pageSize: number }) {
 	}
 }
 
-export const ServerSidePagination = {
-	render: function ServerSidePaginationRender() {
-		const [pagination, setPagination] = React.useState<PaginationState>({
-			pageIndex: 0,
-			pageSize: 10
-		})
+// export const ServerSidePagination = {
+// 	render: function ServerSidePaginationRender() {
+// 		const [pagination, setPagination] = React.useState<PaginationState>({
+// 			pageIndex: 0,
+// 			pageSize: 10
+// 		})
 
-		const dataQuery = useQuery({
-			queryKey: ['data', pagination],
-			queryFn: () => fetchData(pagination),
-			placeholderData: keepPreviousData // don't have 0 rows flash while changing pages/loading next page
-		})
+// 		const dataQuery = useQuery({
+// 			queryKey: ['data', pagination],
+// 			queryFn: () => fetchData(pagination),
+// 			placeholderData: keepPreviousData // don't have 0 rows flash while changing pages/loading next page
+// 		})
 
-		const defaultData = React.useMemo(() => [], [])
+// 		const defaultData = React.useMemo(() => [], [])
 
-		return (
-			<DataGrid
-				columns={columns}
-				data={dataQuery.data?.rows ?? defaultData}
-				isLoading={dataQuery.isPlaceholderData}
-				rowCount={dataQuery.data?.rowCount}
-				manualPagination={true}
-				state={{ pagination }}
-				onPaginationChange={setPagination}
-				enableRowSelection
-				getFacetedMinMaxValues={getFacetedMinMaxValues()}
-				getFacetedRowModel={getFacetedRowModel()}
-				getFacetedUniqueValues={getFacetedUniqueValues()}
-				getFilteredRowModel={getFilteredRowModel()}
-				getSortedRowModel={getSortedRowModel()}
-			>
-				<div className="flex max-h-150 flex-col gap-5">
-					<div className="flex gap-2 self-end">
-						<ColumnsFilter />
-						<SortFilter />
-						<ViewFilter />
-					</div>
-					<DataGridTable />
-					<DataGridPagination />
-				</div>
-			</DataGrid>
-		)
-	}
-}
+// 		return (
+// 			<DataGrid
+// 				columns={columns}
+// 				data={dataQuery.data?.rows ?? defaultData}
+// 				isLoading={dataQuery.isPlaceholderData}
+// 				rowCount={dataQuery.data?.rowCount}
+// 				manualPagination={true}
+// 				state={{ pagination }}
+// 				onPaginationChange={setPagination}
+// 				enableRowSelection
+// 				getFacetedMinMaxValues={getFacetedMinMaxValues()}
+// 				getFacetedRowModel={getFacetedRowModel()}
+// 				getFacetedUniqueValues={getFacetedUniqueValues()}
+// 				getFilteredRowModel={getFilteredRowModel()}
+// 				getSortedRowModel={getSortedRowModel()}
+// 			>
+// 				<div className="flex max-h-150 flex-col gap-5">
+// 					<div className="flex gap-2 self-end">
+// 						<ColumnsFilter />
+// 						<SortFilter />
+// 						<ViewFilter />
+// 					</div>
+// 					<DataGridTable />
+// 					<DataGridPagination />
+// 				</div>
+// 			</DataGrid>
+// 		)
+// 	}
+// }
 
-export const Export = {
-	render: function ExportRender() {
-		const data = React.useMemo(() => makeData(200), [])
+// export const Export = {
+// 	render: function ExportRender() {
+// 		const data = React.useMemo(() => makeData(200), [])
 
-		return (
-			<DataGrid
-				columns={columns}
-				data={data}
-				enableRowSelection
-				getFacetedMinMaxValues={getFacetedMinMaxValues()}
-				getFacetedRowModel={getFacetedRowModel()}
-				getFacetedUniqueValues={getFacetedUniqueValues()}
-				getFilteredRowModel={getFilteredRowModel()}
-				getPaginationRowModel={getPaginationRowModel()}
-				getSortedRowModel={getSortedRowModel()}
-				initialState={{ pagination: { pageSize: 20 } }}
-			>
-				<div className="flex max-h-150 flex-col gap-5">
-					<div className="flex gap-2 self-end">
-						<DataGridTableExport fileName="users" />
-						<ColumnsFilter />
-						<SortFilter />
-						<ViewFilter />
-					</div>
-					<DataGridTable />
-					<DataGridPagination />
-				</div>
-			</DataGrid>
-		)
-	}
-}
+// 		return (
+// 			<DataGrid
+// 				columns={columns}
+// 				data={data}
+// 				enableRowSelection
+// 				getFacetedMinMaxValues={getFacetedMinMaxValues()}
+// 				getFacetedRowModel={getFacetedRowModel()}
+// 				getFacetedUniqueValues={getFacetedUniqueValues()}
+// 				getFilteredRowModel={getFilteredRowModel()}
+// 				getPaginationRowModel={getPaginationRowModel()}
+// 				getSortedRowModel={getSortedRowModel()}
+// 				initialState={{ pagination: { pageSize: 20 } }}
+// 			>
+// 				<div className="flex max-h-150 flex-col gap-5">
+// 					<div className="flex gap-2 self-end">
+// 						<DataGridTableExport fileName="users" />
+// 						<ColumnsFilter />
+// 						<SortFilter />
+// 						<ViewFilter />
+// 					</div>
+// 					<DataGridTable />
+// 					<DataGridPagination />
+// 				</div>
+// 			</DataGrid>
+// 		)
+// 	}
+// }
 
-export const AdvancedFilters = {
-	render: function AdvancedFiltersRender() {
-		const dataQuery = useQuery({
-			queryKey: ['data'],
-			queryFn: () => fetchData({ pageIndex: 0, pageSize: 500 }),
-			placeholderData: keepPreviousData // don't have 0 rows flash while changing pages/loading next page
-		})
+// export const AdvancedFilters = {
+// 	render: function AdvancedFiltersRender() {
+// 		const dataQuery = useQuery({
+// 			queryKey: ['data'],
+// 			queryFn: () => fetchData({ pageIndex: 0, pageSize: 500 }),
+// 			placeholderData: keepPreviousData // don't have 0 rows flash while changing pages/loading next page
+// 		})
 
-		const defaultData = React.useMemo(() => [], [])
+// 		const defaultData = React.useMemo(() => [], [])
 
-		return (
-			<DataGrid
-				columns={columns}
-				data={dataQuery.data?.rows ?? defaultData}
-				isLoading={dataQuery.isPlaceholderData}
-				rowCount={dataQuery.data?.rowCount}
-				enableRowSelection
-				getFacetedMinMaxValues={getFacetedMinMaxValues()}
-				getFacetedRowModel={getFacetedRowModel()}
-				getFacetedUniqueValues={getFacetedUniqueValues()}
-				getFilteredRowModel={getAdvancedFilteredRowModel()}
-				getSortedRowModel={getSortedRowModel()}
-				getPaginationRowModel={getPaginationRowModel()}
-			>
-				<div className="flex max-h-150 flex-col gap-5">
-					<div className="flex justify-between">
-						<AdvancedColumnFilter />
-						<div className="flex gap-2 self-end">
-							<ColumnsFilter />
-							<SortFilter />
-							<ViewFilter />
-						</div>
-					</div>
-					<DataGridTable />
-					<DataGridPagination />
-				</div>
-			</DataGrid>
-		)
-	}
-}
+// 		return (
+// 			<DataGrid
+// 				columns={columns}
+// 				data={dataQuery.data?.rows ?? defaultData}
+// 				isLoading={dataQuery.isPlaceholderData}
+// 				rowCount={dataQuery.data?.rowCount}
+// 				enableRowSelection
+// 				getFacetedMinMaxValues={getFacetedMinMaxValues()}
+// 				getFacetedRowModel={getFacetedRowModel()}
+// 				getFacetedUniqueValues={getFacetedUniqueValues()}
+// 				getFilteredRowModel={getAdvancedFilteredRowModel()}
+// 				getSortedRowModel={getSortedRowModel()}
+// 				getPaginationRowModel={getPaginationRowModel()}
+// 			>
+// 				<div className="flex max-h-150 flex-col gap-5">
+// 					<div className="flex justify-between">
+// 						<AdvancedColumnFilter />
+// 						<div className="flex gap-2 self-end">
+// 							<ColumnsFilter />
+// 							<SortFilter />
+// 							<ViewFilter />
+// 						</div>
+// 					</div>
+// 					<DataGridTable />
+// 					<DataGridPagination />
+// 				</div>
+// 			</DataGrid>
+// 		)
+// 	}
+// }
 
-export const FullClientSideGrid = {
-	render: function FullClientSideGridRender() {
-		const dataQuery = useQuery({
-			queryKey: ['data'],
-			queryFn: () => fetchData({ pageIndex: 0, pageSize: 500 }),
-			placeholderData: keepPreviousData // don't have 0 rows flash while changing pages/loading next page
-		})
+// export const FullClientSideGrid = {
+// 	render: function FullClientSideGridRender() {
+// 		const dataQuery = useQuery({
+// 			queryKey: ['data'],
+// 			queryFn: () => fetchData({ pageIndex: 0, pageSize: 500 }),
+// 			placeholderData: keepPreviousData // don't have 0 rows flash while changing pages/loading next page
+// 		})
 
-		const defaultData = React.useMemo(() => [], [])
+// 		const defaultData = React.useMemo(() => [], [])
 
-		return (
-			<DataGrid
-				columns={columns}
-				data={dataQuery.data?.rows ?? defaultData}
-				isLoading={dataQuery.isPlaceholderData}
-				rowCount={dataQuery.data?.rowCount}
-				enableRowSelection
-				getFacetedMinMaxValues={getFacetedMinMaxValues()}
-				getFacetedRowModel={getFacetedRowModel()}
-				getFacetedUniqueValues={getFacetedUniqueValues()}
-				getFilteredRowModel={getAdvancedFilteredRowModel()}
-				getSortedRowModel={getSortedRowModel()}
-				getPaginationRowModel={getPaginationRowModel()}
-			>
-				<div className="flex max-h-150 flex-col gap-5">
-					<div className="flex justify-between">
-						<AdvancedColumnFilter />
-						<div className="flex gap-2 self-end">
-							<DataGridTableExport fileName="users" />
-							<ColumnsFilter />
-							<SortFilter />
-							<ViewFilter />
-						</div>
-					</div>
-					<DataGridTable />
-					<DataGridPagination />
-				</div>
-			</DataGrid>
-		)
-	}
-}
+// 		return (
+// 			<DataGrid
+// 				columns={columns}
+// 				data={dataQuery.data?.rows ?? defaultData}
+// 				isLoading={dataQuery.isPlaceholderData}
+// 				rowCount={dataQuery.data?.rowCount}
+// 				enableRowSelection
+// 				getFacetedMinMaxValues={getFacetedMinMaxValues()}
+// 				getFacetedRowModel={getFacetedRowModel()}
+// 				getFacetedUniqueValues={getFacetedUniqueValues()}
+// 				getFilteredRowModel={getAdvancedFilteredRowModel()}
+// 				getSortedRowModel={getSortedRowModel()}
+// 				getPaginationRowModel={getPaginationRowModel()}
+// 			>
+// 				<div className="flex max-h-150 flex-col gap-5">
+// 					<div className="flex justify-between">
+// 						<AdvancedColumnFilter />
+// 						<div className="flex gap-2 self-end">
+// 							<DataGridTableExport fileName="users" />
+// 							<ColumnsFilter />
+// 							<SortFilter />
+// 							<ViewFilter />
+// 						</div>
+// 					</div>
+// 					<DataGridTable />
+// 					<DataGridPagination />
+// 				</div>
+// 			</DataGrid>
+// 		)
+// 	}
+// }

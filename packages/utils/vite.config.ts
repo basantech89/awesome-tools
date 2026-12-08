@@ -24,7 +24,7 @@ export default defineConfig({
 			name: 'utils',
 			formats: ['es']
 		},
-		rollupOptions: {
+		rolldownOptions: {
 			external: ['zod/v4']
 		},
 		minify: false

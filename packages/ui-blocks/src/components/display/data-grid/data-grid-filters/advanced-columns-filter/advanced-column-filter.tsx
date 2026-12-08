@@ -15,14 +15,14 @@ import { Column } from '@tanstack/react-table'
 import { SlidersHorizontal } from 'lucide-react'
 import React from 'react'
 
-import { LogicalFilter, useDataGrid } from '#blocks'
+import { LogicalFilter, useTableContext } from '#blocks'
 
 import { LOGICAL_OPERATORS } from '.'
 import { DataGridActionableCell } from '../filters'
 import { AdvancedColumnFilterRow } from './advanced-column-filter-row'
 
 export function AdvancedColumnFilter<TData>() {
-	const { table } = useDataGrid<TData>()
+	const table = useTableContext()
 
 	const { advancedColumnFilters } = table.getState()
 
@@ -69,7 +69,7 @@ export function AdvancedColumnFilter<TData>() {
 			table.setColumnFilters([])
 			const childId = `logical-0-basic-${id}`
 
-			table.setAdvancedColumnFilters({
+			table.setAdvancedFilters({
 				rootId,
 				nodes: {
 					[rootId]: {
@@ -93,7 +93,7 @@ export function AdvancedColumnFilter<TData>() {
 			})
 		} else {
 			const childId = `${advancedColumnFilters.rootId}-logical-${id}`
-			table.setAdvancedColumnFilters(prev => ({
+			table.setAdvancedFilters(prev => ({
 				...prev,
 				nodes: {
 					...prev.nodes,
@@ -117,7 +117,7 @@ export function AdvancedColumnFilter<TData>() {
 	}, [table, advancedColumnFilters, filterableColumns, id, rootId])
 
 	const resetFilters = React.useCallback(() => {
-		table.resetAdvancedColumnFilters()
+		table.resetAdvancedFilters()
 	}, [table])
 
 	const filtersLength = Object.keys(advancedColumnFilters.nodes).length

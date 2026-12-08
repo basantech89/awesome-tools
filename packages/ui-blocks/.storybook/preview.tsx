@@ -8,10 +8,10 @@ import './storybook-styles.css'
 const preview: Preview = {
 	decorators: [
 		Story => (
-			<div className="w-screen">
+			<>
 				<Toaster richColors theme="system" />
 				<Story />
-			</div>
+			</>
 		)
 	],
 	parameters: {

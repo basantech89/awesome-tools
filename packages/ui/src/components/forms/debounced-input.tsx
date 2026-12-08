@@ -1,6 +1,13 @@
+import { X } from 'lucide-react'
 import React from 'react'
 
-import { Input } from '.'
+import {
+	Input,
+	InputGroup,
+	InputGroupAddon,
+	InputGroupButton,
+	InputGroupInput
+} from '.'
 
 export function DebouncedInput<
 	T extends React.ComponentProps<typeof Input>['value']
@@ -8,10 +15,12 @@ export function DebouncedInput<
 	value: initialValue,
 	onChange,
 	debounce = 500,
+	slot = 'input',
 	...props
 }: {
 	value: T
 	onChange: (value: T) => void
+	slot?: 'input-group' | 'input'
 	debounce?: number
 } & Omit<React.ComponentProps<typeof Input>, 'onChange'>) {
 	const [value, setValue] = React.useState<T>(initialValue)
@@ -39,12 +48,36 @@ export function DebouncedInput<
 	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) =>
 		setValue(e.target.value as T)
 
+	const clearValue = () => setValue('' as T)
+
+	if (slot === 'input') {
+		return (
+			<Input
+				{...props}
+				data-slot="debounced-input"
+				onChange={handleChange}
+				value={value}
+			/>
+		)
+	}
+
 	return (
-		<Input
-			{...props}
-			data-slot="debounced-input"
-			onChange={handleChange}
-			value={value}
-		/>
+		<InputGroup>
+			<InputGroupInput
+				{...props}
+				data-slot="debounced-input"
+				onChange={handleChange}
+				value={value}
+			/>
+			<InputGroupAddon align="inline-end">
+				<InputGroupButton
+					size="icon-xs"
+					onClick={clearValue}
+					aria-label="clear the input value"
+				>
+					<X />
+				</InputGroupButton>
+			</InputGroupAddon>
+		</InputGroup>
 	)
 }

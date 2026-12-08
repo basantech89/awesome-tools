@@ -1,21 +1,40 @@
 'use client'
 
 import {
-	createColumnHelper,
-	getCoreRowModel,
-	type HeaderContext,
 	type CellContext,
-	type RowData,
+	RowData,
 	type Table,
 	type TableOptions,
-	useReactTable
+	TableFeatures,
+	Row,
+	CellData,
+	columnSizingFeature,
+	columnVisibilityFeature,
+	columnPinningFeature,
+	columnFilteringFeature,
+	rowSortingFeature,
+	columnResizingFeature,
+	rowSelectionFeature,
+	rowPaginationFeature,
+	createPaginatedRowModel,
+	createSortedRowModel,
+	createFilteredRowModel,
+	columnFacetingFeature,
+	createFacetedRowModel,
+	createFacetedUniqueValues,
+	createFacetedMinMaxValues,
+	StockFeatures,
+	Table_RowSelection,
+	Row_RowSelection,
+	tableFeatures,
+	createTableHook,
+	columnOrderingFeature,
+	TableState
 } from '@tanstack/react-table'
 import React from 'react'
 
-import {
-	AdvancedColumnFeature,
-	AdvancedColumnFiltersFeature
-} from './data-grid-features'
+import { advancedColumnsFeature } from './data-grid-features'
+import { advancedFiltersFeature } from './data-grid-features/advanced-filters/advanced-filters'
 import {
 	dataGridFilterFn,
 	DATA_GRID_CELL,
@@ -23,32 +42,50 @@ import {
 } from './data-grid-filters'
 import IndeterminateCheckbox from './indeterminate-checkbox'
 
+const TableContext = React.createContext<unknown>(null)
+
+const features = tableFeatures({
+	rowSelectionFeature,
+	rowSortingFeature,
+	rowPaginationFeature,
+	paginatedRowModel: createPaginatedRowModel(),
+	columnFacetingFeature,
+	columnFilteringFeature,
+	filteredRowModel: createFilteredRowModel(),
+	facetedRowModel: createFacetedRowModel(),
+	facetedUniqueValues: createFacetedUniqueValues(),
+	facetedMinMaxValues: createFacetedMinMaxValues(),
+	columnPinningFeature,
+	columnSizingFeature,
+	columnVisibilityFeature,
+	columnResizingFeature,
+	columnOrderingFeature,
+	advancedColumnsFeature,
+	advancedFiltersFeature
+})
+
+export type DataGridFeatures = typeof features
+
+let currentPage = 0
+let pageSize = 1
+
 declare module '@tanstack/react-table' {
-	interface ColumnMeta<TData extends RowData, TValue> {
+	interface ColumnMeta<
+		TFeatures extends TableFeatures,
+		TData extends RowData,
+		TValue extends CellData = CellData
+	> {
 		type?: DataGridCell
 		label?: string
 		options?: readonly string[]
 	}
 }
 
-const TableContext = React.createContext<unknown>(null)
-
-export function useDataGrid<TData>() {
-	const context = React.useContext(TableContext)
-
-	if (!context) {
-		throw new Error('useDataGrid must be used within a DataGrid component.')
-	}
-
-	return context as {
-		table: Table<TData>
-	}
-}
-
-let currentPage = 0
-let pageSize = 1
-
-function SelectAllHeader<TData>({ table }: HeaderContext<TData, unknown>) {
+function SelectAllHeader<TData extends RowData>({
+	table
+}: {
+	table: Table<DataGridFeatures, TData>
+}) {
 	return (
 		<IndeterminateCheckbox
 			aria-label="Select all rows"
@@ -59,7 +96,11 @@ function SelectAllHeader<TData>({ table }: HeaderContext<TData, unknown>) {
 	)
 }
 
-function SelectRowCell<TData>({ row }: CellContext<TData, unknown>) {
+function SelectRowCell<TData extends RowData>({
+	row
+}: {
+	row: Row<DataGridFeatures, TData> & Row_RowSelection
+}) {
 	return (
 		<IndeterminateCheckbox
 			aria-label="Select this row"
@@ -72,7 +113,9 @@ function SelectRowCell<TData>({ row }: CellContext<TData, unknown>) {
 	)
 }
 
-function RowNumberCell<TData>({ row }: CellContext<TData, unknown>) {
+function RowNumberCell<TData extends RowData>({
+	row
+}: CellContext<DataGridFeatures, TData>) {
 	return (
 		<div className="text-muted-foreground text-center text-xs">
 			{row.index + 1}
@@ -80,18 +123,32 @@ function RowNumberCell<TData>({ row }: CellContext<TData, unknown>) {
 	)
 }
 
-export function DataGrid<TData>({
+const {
+	useAppTable,
+	createAppColumnHelper,
+	useTableContext,
+	useCellContext,
+	useHeaderContext
+} = createTableHook({
+	features
+})
+
+export function DataGrid<TData extends RowData>({
 	children,
 	isLoading,
 	...props
-}: Omit<TableOptions<TData>, 'getCoreRowModel'> &
-	React.ComponentProps<'div'> & {
-		isLoading?: boolean
-	}) {
-	if (props.state?.pagination && !isLoading) {
-		currentPage = props.state.pagination?.pageIndex
-		pageSize = props.state.pagination?.pageSize
-	}
+}: Omit<TableOptions<DataGridFeatures, TData>, 'features'> & {
+	children: React.ReactNode
+	isLoading?: boolean
+}) {
+	const pagination = props.state?.pagination
+
+	React.useEffect(() => {
+		if (pagination && !isLoading) {
+			currentPage = pagination.pageIndex
+			pageSize = pagination.pageSize
+		}
+	}, [isLoading, pagination])
 
 	const columns = React.useMemo(() => {
 		const cols = [...props.columns]
@@ -103,7 +160,7 @@ export function DataGrid<TData>({
 			)
 		})
 
-		const columnHelper = createColumnHelper<TData>()
+		const columnHelper = createAppColumnHelper<TData>()
 
 		if (props.enableRowSelection) {
 			cols.unshift(
@@ -111,7 +168,8 @@ export function DataGrid<TData>({
 					id: 'rowNumber',
 					meta: { type: DATA_GRID_CELL.RowNumber, label: 'Row Number' },
 					header: SelectAllHeader,
-					cell: SelectRowCell
+					cell: SelectRowCell,
+					size: 20
 				})
 			)
 		} else {
@@ -120,39 +178,42 @@ export function DataGrid<TData>({
 					id: 'rowNumber',
 					header: '#',
 					meta: { type: DATA_GRID_CELL.RowNumber, label: 'Row Number' },
-					cell: RowNumberCell
+					cell: RowNumberCell,
+					size: 20
 				})
 			)
 		}
 
+		// cols.forEach(column => {
+		// 	const id = column.id || (column as { accessorKey: string }).accessorKey
+		// 	const minSize = minColumnSizes[id]
+
+		// 	if (minSize !== undefined) {
+		// 		column.minSize = minSize
+		// 	}
+		// })
+
 		return cols
 	}, [props.columns, props.enableRowSelection])
 
-	const table = useReactTable({
+	const table = useAppTable({
 		...props,
 		columns,
 		initialState: {
 			...props.initialState,
-			columnPinning: { left: ['rowNumber'] }
+			// columnPinning: { start: ['rowNumber'] },
+			columnOrder: columns.map(
+				column => column.id || (column as { accessorKey: string }).accessorKey
+			)
 		},
-		getCoreRowModel: getCoreRowModel(),
-		_features: [AdvancedColumnFiltersFeature, AdvancedColumnFeature]
+		columnResizeMode: 'onChange',
+		defaultColumn: {
+			minSize: 20,
+			maxSize: 800
+		}
 	})
 
-	if (!table) {
-		throw new Error(
-			'DataGrid requires either a table instance or data and columns.'
-		)
-	}
-
-	const state = table.getState()
-	const contextValue = React.useMemo(() => {
-		void state
-
-		return {
-			table
-		}
-	}, [table, state])
-
-	return <TableContext value={contextValue}>{children}</TableContext>
+	return <table.AppTable>{children}</table.AppTable>
 }
+
+export { createAppColumnHelper, useTableContext }

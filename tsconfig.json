@@ -27,5 +27,8 @@
 		{
 			"path": "./tools/oxlint"
 		}
-	]
+	],
+	"compilerOptions": {
+		"ignoreDeprecations": "6.0"
+	}
 }

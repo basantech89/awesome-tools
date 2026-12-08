@@ -5,11 +5,11 @@ import {
 	isLogicalFilter,
 	LOGICAL_OPERATORS
 } from '../../data-grid-filters'
-import { AdvancedColumnFilters } from './advanced-filters'
+import { AdvancedFilters } from './advanced-filters'
 
 export function dataGridAdvancedFilterFn<TData>(
 	row: Row<TData>,
-	filters: AdvancedColumnFilters['nodes'],
+	filters: AdvancedFilters['nodes'],
 	filterId: string
 ): boolean {
 	const filter = filters[filterId]

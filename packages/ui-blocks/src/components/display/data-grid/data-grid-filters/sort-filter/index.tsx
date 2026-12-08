@@ -14,18 +14,16 @@ import { DragDropProvider } from '@dnd-kit/react'
 import { ArrowDownUp } from 'lucide-react'
 import React from 'react'
 
-import { useDataGrid } from '../../data-grid'
+import { useTableContext } from '../../data-grid'
 import SortableFilterRow from './sortable-filter-row'
 
-export function SortFilter<TData>(
-	props: React.ComponentProps<typeof PopoverTrigger>
-) {
-	const { table } = useDataGrid<TData>()
+export function SortFilter(props: React.ComponentProps<typeof PopoverTrigger>) {
+	const table = useTableContext()
 	const columns = table.getAllLeafColumns()
 
 	const listRef = React.useRef<HTMLUListElement>(null)
 
-	const sorting = table.getState().sorting
+	const sorting = table.store.state.sorting
 	const sortingIds = new Set(sorting.map(s => s.id))
 
 	const sortingColumns = columns.filter(column => column.getCanSort())

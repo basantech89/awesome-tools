@@ -3,7 +3,7 @@
 import { Column } from '@tanstack/react-table'
 import React from 'react'
 
-import { useDataGrid } from '#blocks'
+import { useTableContext } from '#blocks'
 
 import { BaseFilter } from '../data-grid-features'
 import { ColumnFilterRowFilter } from './column-filter'
@@ -19,7 +19,7 @@ export function BasicColumnFilterActions<TData>({
 	filter: ColumnFilterRowFilter
 	children: React.ReactNode
 }) {
-	const { table } = useDataGrid<TData>()
+	const table = useTableContext()
 
 	const updateColumn = React.useCallback(
 		(newColumn: Column<TData, unknown>) => {
@@ -75,11 +75,11 @@ export function AdvancedColumnFilterActions<TData>({
 	filter: BaseFilter
 	children: React.ReactNode
 }) {
-	const { table } = useDataGrid<TData>()
+	const table = useTableContext()
 
 	const updateFilter = React.useCallback(
 		(updates: Partial<FilterValue>) => {
-			table.setAdvancedColumnFilters(prev => ({
+			table.setAdvancedFilters(prev => ({
 				...prev,
 				nodes: {
 					...prev.nodes,
@@ -100,7 +100,7 @@ export function AdvancedColumnFilterActions<TData>({
 		(newColumn: Column<TData, unknown>) => {
 			const operator = newColumn.getFilters()[0].operator
 
-			table.setAdvancedColumnFilters(prev => ({
+			table.setAdvancedFilters(prev => ({
 				...prev,
 				nodes: {
 					...prev.nodes,

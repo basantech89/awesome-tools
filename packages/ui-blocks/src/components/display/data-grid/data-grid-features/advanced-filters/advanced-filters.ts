@@ -1,11 +1,12 @@
 import { entries, values } from '@awesome-tools/utils'
 import {
+	assignTableAPIs,
 	functionalUpdate,
 	makeStateUpdater,
 	OnChangeFn,
 	RowData,
-	Table,
 	TableFeature,
+	TableFeatures,
 	Updater
 } from '@tanstack/react-table'
 
@@ -51,75 +52,148 @@ export type LogicalFilter = {
 	depth: number
 }
 
-export type AdvancedColumnFilters = {
+export type AdvancedFilters = {
 	rootId: string
 	nodes: {
 		[id: string]: LogicalFilter | BaseFilter
 	}
 }
 
-export interface AdvancedColumnFiltersState {
-	advancedColumnFilters: AdvancedColumnFilters
+export interface TableState_AdvancedFilters {
+	advancedFiltersFeature: AdvancedFilters
 }
 
-export interface AdvancedColumnFiltersOptions {
+export interface TableOptions_AdvancedFilters {
 	dataGridFilters?: typeof allFilters
-	onAdvancedColumnFiltersChange?: OnChangeFn<AdvancedColumnFilters>
+	onAdvancedFiltersChange?: OnChangeFn<AdvancedFilters>
 }
 
-export interface AdvancedColumnFiltersInstance {
-	setAdvancedColumnFilters: (updater: Updater<AdvancedColumnFilters>) => void
-	resetAdvancedColumnFilters: () => void
+export interface Table_AdvancedFilters {
+	dataGridFilters: typeof allFilters
+	setAdvancedFilters: (updater: Updater<AdvancedFilters>) => void
+	resetAdvancedFilters: () => void
 }
 
 declare module '@tanstack/react-table' {
-	interface TableState extends AdvancedColumnFiltersState {}
+	interface Plugins {
+		advancedFiltersFeature: TableFeature
+	}
 
-	interface TableOptionsResolved<
+	interface TableState_FeatureMap {
+		advancedFiltersFeature: TableState_AdvancedFilters
+	}
+
+	interface TableOptions_FeatureMap<
+		TFeatures extends TableFeatures,
 		TData extends RowData
-	> extends AdvancedColumnFiltersOptions {}
+	> {
+		advancedFiltersFeature: TableOptions_AdvancedFilters
+	}
 
-	interface Table<TData extends RowData> extends AdvancedColumnFiltersInstance {
-		dataGridFilters: typeof allFilters
+	interface Table_FeatureMap<
+		TFeatures extends TableFeatures,
+		TData extends RowData
+	> {
+		advancedFiltersFeature: Table_AdvancedFilters
 	}
 }
 
-export const initialAdvancedColumnFilters: AdvancedColumnFilters = {
+// declare module '@tanstack/react-table' {
+// 	interface TableState extends AdvancedColumnFiltersState {}
+
+// 	interface TableOptionsResolved<
+// 		TData extends RowData
+// 	> extends AdvancedColumnFiltersOptions {}
+
+// 	interface Table<TData extends RowData> extends AdvancedColumnFiltersInstance {
+// 		dataGridFilters: typeof allFilters
+// 	}
+// }
+
+export const initialAdvancedFilters: AdvancedFilters = {
 	rootId: '',
 	nodes: {}
 }
 
-export const AdvancedColumnFiltersFeature: TableFeature = {
-	getInitialState: (state): AdvancedColumnFiltersState => ({
-		advancedColumnFilters: initialAdvancedColumnFilters,
-		...state
+export const advancedFiltersFeature: TableFeature = {
+	getInitialState: state => ({
+		...state,
+		advancedFiltersFeature: initialAdvancedFilters
 	}),
 
-	getDefaultOptions: <TData extends RowData>(
-		table: Table<TData>
-	): AdvancedColumnFiltersOptions => {
-		return {
-			dataGridFilters: allFilters,
-			onAdvancedColumnFiltersChange: makeStateUpdater(
-				'advancedColumnFilters',
-				table
+	getDefaultTableOptions: table => ({
+		dataGridFilters: allFilters,
+		onAdvancedFiltersChange: makeStateUpdater('advancedFiltersFeature', table)
+	}),
+
+	initTableInstanceData: table => {
+		const options = table.options as TableOptions_AdvancedFilters
+		if (options?.dataGridFilters) {
+			;(table as Table_AdvancedFilters).dataGridFilters = sortFilters(
+				options.dataGridFilters
 			)
 		}
 	},
 
-	createTable: <TData extends RowData>(table: Table<TData>): void => {
-		table.dataGridFilters = sortFilters(table.options.dataGridFilters!)
+	constructTableAPIs: table => {
+		assignTableAPIs('advancedFiltersFeature', table, {
+			table_setAdvancedFilters: {
+				fn: (updater: Updater<AdvancedFilters>) => {
+					const safeUpdater: Updater<AdvancedFilters> = old => {
+						return functionalUpdate(updater, old)
+					}
 
-		table.setAdvancedColumnFilters = updater => {
-			const safeUpdater: Updater<AdvancedColumnFilters> = old => {
-				return functionalUpdate(updater, old)
+					return (
+						table.options as TableOptions_AdvancedFilters
+					).onAdvancedFiltersChange?.(safeUpdater)
+				}
+			},
+			table_resetAdvancedFilters: {
+				fn: () => {
+					const safeUpdater: Updater<AdvancedFilters> = () => {
+						return initialAdvancedFilters
+					}
+
+					return (
+						table.options as TableOptions_AdvancedFilters
+					).onAdvancedFiltersChange?.(safeUpdater)
+				}
 			}
-
-			return table.options.onAdvancedColumnFiltersChange?.(safeUpdater)
-		}
-
-		table.resetAdvancedColumnFilters = () => {
-			table.setAdvancedColumnFilters(() => initialAdvancedColumnFilters)
-		}
+		})
 	}
 }
+
+// export const AdvancedColumnFiltersFeature2: TableFeature = {
+// 	getInitialState: (state): AdvancedColumnFiltersState => ({
+// 		advancedColumnFilters: initialAdvancedFilters,
+// 		...state
+// 	}),
+
+// 	getDefaultOptions: <TData extends RowData>(
+// 		table: Table<TData>
+// 	): AdvancedColumnFiltersOptions => {
+// 		return {
+// 			dataGridFilters: allFilters,
+// 			onAdvancedColumnFiltersChange: makeStateUpdater(
+// 				'advancedColumnFilters',
+// 				table
+// 			)
+// 		}
+// 	},
+
+// 	createTable: <TData extends RowData>(table: Table<TData>): void => {
+// 		table.dataGridFilters = sortFilters(table.options.dataGridFilters!)
+
+// 		table.setAdvancedColumnFilters = updater => {
+// 			const safeUpdater: Updater<AdvancedFilters> = old => {
+// 				return functionalUpdate(updater, old)
+// 			}
+
+// 			return table.options.onAdvancedColumnFiltersChange?.(safeUpdater)
+// 		}
+
+// 		table.resetAdvancedColumnFilters = () => {
+// 			table.setAdvancedColumnFilters(() => initialAdvancedFilters)
+// 		}
+// 	}
+// }

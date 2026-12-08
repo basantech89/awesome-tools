@@ -14,17 +14,17 @@ import {
 	usePaginationRange
 } from '@awesome-tools/ui'
 
-import { useDataGrid } from './data-grid'
+import { useTableContext } from './data-grid'
 
 export function DataGridPagination() {
-	const { table } = useDataGrid()
+	const table = useTableContext()
 
 	const isManualPagination = table.options.manualPagination
 
-	const pageIndex = table.getState().pagination.pageIndex + 1
-	const pageSize = table.getState().pagination.pageSize
+	const pageIndex = table.store.state.pagination.pageIndex + 1
+	const pageSize = table.store.state.pagination.pageSize
 
-	const prePaginationTotalRows = table.getPrePaginationRowModel().rows.length
+	const prePaginationTotalRows = table.getPrePaginatedRowModel().rows.length
 
 	const totalRows = isManualPagination
 		? (table.options.rowCount ?? prePaginationTotalRows)
@@ -45,8 +45,8 @@ export function DataGridPagination() {
 				<ButtonGroup>
 					<Input
 						aria-invalid={
-							table.getState().pagination.pageSize <= 0 ||
-							table.getState().pagination.pageSize >
+							table.store.state.pagination.pageSize <= 0 ||
+							table.store.state.pagination.pageSize >
 								table.getCoreRowModel().rows.length
 						}
 						className="min-w-[6ch]"

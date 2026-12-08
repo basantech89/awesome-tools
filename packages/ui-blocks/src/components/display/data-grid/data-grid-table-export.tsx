@@ -18,11 +18,8 @@ import { format } from 'date-fns'
 import { HardDriveDownload } from 'lucide-react'
 import React from 'react'
 
-import { useDataGrid } from './data-grid'
-import {
-	AdvancedColumnFilters,
-	initialAdvancedColumnFilters
-} from './data-grid-features'
+import { useTableContext } from './data-grid'
+import { AdvancedFilters, initialAdvancedFilters } from './data-grid-features'
 
 function exportData<T extends object>(
 	headersMap: Map<string, string>,
@@ -117,10 +114,10 @@ export function DataGridTableExport<TData extends object>({
 		pagination: PaginationState
 		sorting: SortingState
 		columnFilters: ColumnFiltersState
-		advancedColumnFilters: AdvancedColumnFilters
+		advancedColumnFilters: AdvancedFilters
 	}) => Promise<TData[]>
 }) {
-	const { table } = useDataGrid<TData>()
+	const table = useTableContext<TData>()
 
 	const isManualPagination = table.options.manualPagination
 	const { pagination, sorting, columnFilters, advancedColumnFilters } =
@@ -146,7 +143,7 @@ export function DataGridTableExport<TData extends object>({
 				pagination,
 				sorting: [],
 				columnFilters: [],
-				advancedColumnFilters: initialAdvancedColumnFilters
+				advancedColumnFilters: initialAdvancedFilters
 			})
 
 			data = getData(rows)

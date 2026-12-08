@@ -63,8 +63,7 @@ export default defineConfig(({ command }) => {
 		dts({
 			entryRoot: 'src',
 			tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json')
-		}),
-		nxViteTsPaths()
+		})
 	]
 
 	if (command === 'serve') {
@@ -75,6 +74,9 @@ export default defineConfig(({ command }) => {
 		root: import.meta.dirname,
 		cacheDir: '../../node_modules/.vite/packages/ui-blocks',
 		plugins,
+		resolve: {
+			tsconfigPaths: true
+		},
 		build: {
 			outDir: './dist',
 			emptyOutDir: true,
@@ -96,7 +98,7 @@ export default defineConfig(({ command }) => {
 				formats: ['es'],
 				cssFileName: 'styles'
 			},
-			rollupOptions: {
+			rolldownOptions: {
 				input: {
 					...getInputEntries(),
 					styles: resolve(process.cwd(), 'src/styles.css')

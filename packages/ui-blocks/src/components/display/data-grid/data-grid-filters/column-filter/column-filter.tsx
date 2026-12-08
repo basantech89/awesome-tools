@@ -10,7 +10,7 @@ import {
 import { ListFilter, Trash2 } from 'lucide-react'
 import React from 'react'
 
-import { useDataGrid } from '../../data-grid'
+import { useTableContext } from '../../data-grid'
 import {
 	BasicColumnFilterActions,
 	ColumnFilterSlot
@@ -19,9 +19,9 @@ import { FilterValue } from '../filters'
 import ColumnFilterRow, { ColumnFilterRowFilter } from './column-filter-row'
 
 export function ColumnsFilter<TData>() {
-	const { table } = useDataGrid<TData>()
+	const table = useTableContext()
 
-	const { columnFilters } = table.getState()
+	const { columnFilters } = table.store.state
 	const columns = table.getAllLeafColumns()
 
 	const { availableColumns, columnsMap } = React.useMemo(() => {
@@ -57,7 +57,7 @@ export function ColumnsFilter<TData>() {
 		const firstAvailableColumn = availableColumns[0]
 		const filters = firstAvailableColumn.getFilters()
 
-		table.resetAdvancedColumnFilters()
+		table.resetAdvancedFilters()
 		table.setColumnFilters(prev => [
 			...prev,
 			{

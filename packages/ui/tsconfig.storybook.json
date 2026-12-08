@@ -7,10 +7,9 @@
 		"jsx": "preserve",
 		"skipLibCheck": true,
 		"paths": {
-			"#ui/*": [
-				"./src/*"
-			]
-		}
+			"#ui/*": ["./src/*"]
+		},
+		"rootDir": "."
 	},
 	"exclude": [
 		"src/**/*.spec.ts",

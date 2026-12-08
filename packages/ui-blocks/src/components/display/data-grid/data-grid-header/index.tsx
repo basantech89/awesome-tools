@@ -15,10 +15,12 @@ import {
 	TooltipTrigger
 } from '@awesome-tools/ui'
 import { toPascalCase } from '@awesome-tools/utils'
+import { useSortable } from '@dnd-kit/react/sortable'
 import {
 	type ColumnSort,
 	flexRender,
 	type Header,
+	RowData,
 	type SortDirection,
 	type SortingState
 } from '@tanstack/react-table'
@@ -32,7 +34,9 @@ import {
 } from 'lucide-react'
 import React from 'react'
 
-import { useDataGrid } from '../data-grid'
+import { cn } from '#blocks/lib/utils'
+
+import { DataGridFeatures, useTableContext } from '../data-grid'
 import {
 	DATA_GRID_CELL,
 	FilterValue,
@@ -44,18 +48,24 @@ import DataGridHeaderIcon, {
 	Sort
 } from './data-grid-header-icon'
 
-export default function DataGridHeader<TData>({
+export default function DataGridHeader<TData extends RowData>({
 	header
 }: {
-	header: Header<TData, unknown>
+	header: Header<DataGridFeatures, TData, unknown>
 }) {
-	const { table } = useDataGrid<TData>()
+	const table = useTableContext()
 	const column = header.column
 	const cellType = column.cellType
 
-	const pinLeft = () => column.pin('left')
-	const pinRight = () => column.pin('right')
+	const pinLeft = () => column.pin('start')
+	const pinRight = () => column.pin('end')
 	const unpin = () => column.pin(false)
+
+	const { ref, handleRef, isDragging } = useSortable({
+		id: column.id,
+		index: header.index,
+		group: column.id
+	})
 
 	const onSortingChange = React.useCallback(
 		(direction: SortDirection) => {
@@ -84,31 +94,30 @@ export default function DataGridHeader<TData>({
 	const sortDirection = column.getIsSorted()
 
 	const isColumnFiltered = column.getIsFiltered()
-	const filterValue = column.getFilterValue() as FilterValue
 
 	const resetColumnFilter = React.useCallback(
 		(open: boolean) => {
-			if (!open && isColumnFiltered && isEmpty(filterValue.value)) {
-				column.setFilterValue(undefined)
+			const filters = column.getFilters()
+			const filterValue = column.getFilterValue() as FilterValue
+
+			if (open) {
+				table.resetAdvancedFilters()
+				if (!filterValue?.value && !filterValue?.operator) {
+					column.setFilterValue((prev: FilterValue) => ({
+						...prev,
+						operator: filters[0].operator,
+						value: '',
+						type: cellType
+					}))
+				}
+			} else {
+				if (isColumnFiltered && isEmpty(filterValue.value)) {
+					column.setFilterValue(undefined)
+				}
 			}
 		},
-		[column, isColumnFiltered, filterValue]
+		[column, cellType, table, isColumnFiltered]
 	)
-
-	const filters = column.getFilters()
-
-	const triggerFilter = React.useCallback(() => {
-		table.resetAdvancedColumnFilters()
-
-		if (!filterValue?.value && !filterValue?.operator) {
-			column.setFilterValue((prev: FilterValue) => ({
-				...prev,
-				operator: filters[0].operator,
-				value: '',
-				type: cellType
-			}))
-		}
-	}, [column, filters, cellType, table, filterValue])
 
 	const updateFilter = React.useCallback(
 		(updates: Partial<FilterValue>) => {
@@ -120,16 +129,53 @@ export default function DataGridHeader<TData>({
 		[column]
 	)
 
+	const className = cn({
+		'opacity-40': isDragging,
+		'z-1': isDragging
+	})
+
+	const style = {
+		width: `calc(var(--header-${header?.id}-size) * 1px)`
+	}
+
+	const resizeHandler = header.getResizeHandler()
+
+	const resizingProps = {
+		onDoubleClick: () => header.column.resetSize(),
+		onMouseDown: (event: React.MouseEvent) => {
+			event.stopPropagation()
+			resizeHandler(event)
+		},
+		onTouchStart: (event: React.TouchEvent) => {
+			event.stopPropagation()
+			resizeHandler(event)
+		}
+	}
+	console.log('inside ')
+
 	if (header.subHeaders.length >= 1) {
 		return (
 			<TableHead
-				className="border-t-0 border-r border-b border-l-0 text-center"
+				style={style}
+				className={cn(
+					className,
+					'relative border-t-0 border-r border-b border-l-0 text-center'
+				)}
 				colSpan={header.colSpan}
 				key={header.id}
 			>
 				{header.isPlaceholder
 					? null
 					: flexRender(column.columnDef.header, header.getContext())}
+				<div
+					{...resizingProps}
+					className={cn(
+						'absolute top-0 right-0 h-full w-1.25 cursor-col-resize touch-none select-none',
+						{
+							'bg-sidebar-ring': header.column.getIsResizing()
+						}
+					)}
+				/>
 			</TableHead>
 		)
 	}
@@ -137,7 +183,11 @@ export default function DataGridHeader<TData>({
 	if (shouldShowOnlyTitle) {
 		return (
 			<TableHead
-				className="text-muted-foreground border-t-0 border-r border-b border-l-0 text-center text-xs"
+				style={style}
+				className={cn(
+					className,
+					'text-muted-foreground relative border-t-0 border-r border-b border-l-0 text-center text-xs'
+				)}
 				colSpan={header.colSpan}
 				key={header.id}
 			>
@@ -146,26 +196,47 @@ export default function DataGridHeader<TData>({
 						{flexRender(column.columnDef.header, header.getContext())}
 					</span>
 				)}
+				<div
+					{...resizingProps}
+					className={cn(
+						'absolute top-0 right-0 h-full w-1.25 cursor-col-resize touch-none select-none',
+						{
+							'bg-sidebar-ring': header.column.getIsResizing()
+						}
+					)}
+				/>
 			</TableHead>
 		)
 	}
 
 	return (
 		<TableHead
-			className="border-t-0 border-r border-b border-l-0 last:border-r-0"
+			style={style}
+			className={cn(
+				className,
+				'relative border-t-0 border-r border-b border-l-0 last:border-r-0'
+			)}
 			colSpan={header.colSpan}
 			key={header.id}
+			ref={ref}
 		>
-			<div className="flex items-center justify-between gap-6">
+			<div className="flex items-center justify-between gap-4">
 				<div className="flex">
 					<Tooltip>
 						<TooltipTrigger
 							render={
-								<DataGridHeaderIcon
-									cellType={cellType}
-									className="text-muted-foreground"
-									size={16}
-								/>
+								<Button
+									className="cursor-grab"
+									aria-label="change column order"
+									size="icon-sm"
+									variant="ghost"
+									ref={handleRef}
+								>
+									<DataGridHeaderIcon
+										cellType={cellType}
+										className="text-muted-foreground"
+									/>
+								</Button>
 							}
 						/>
 						<TooltipContent>
@@ -174,12 +245,20 @@ export default function DataGridHeader<TData>({
 					</Tooltip>
 
 					{header.isPlaceholder ? null : (
-						<Button variant="ghost" onClick={column.getToggleSortingHandler()}>
+						<Button
+							className={cn('relative', {
+								'cursor-pointer': canSort,
+								'cursor-auto': !canSort
+							})}
+							variant="ghost"
+							onClick={column.getToggleSortingHandler()}
+						>
 							{flexRender(column.columnDef.header, header.getContext())}
 							{getDataGridSortIcon({
 								cellType,
 								sortDirection,
-								className: 'text-muted-foreground',
+								className:
+									'text-muted-foreground absolute top-0 -right-1 translate-x-1/2 translate-y-1/2',
 								size: 16
 							})}
 						</Button>
@@ -190,7 +269,6 @@ export default function DataGridHeader<TData>({
 					{canFilter && (
 						<Popover onOpenChange={resetColumnFilter}>
 							<PopoverTrigger
-								onClick={triggerFilter}
 								className="relative"
 								aria-label="trigger filters"
 								render={
@@ -209,7 +287,7 @@ export default function DataGridHeader<TData>({
 								}
 							/>
 							<PopoverContent align="start">
-								<DataGridFilterContent
+								<DataGridFilterContent<TData>
 									column={column}
 									updateFilter={updateFilter}
 								/>
@@ -271,7 +349,7 @@ export default function DataGridHeader<TData>({
 
 							{canPin && (
 								<>
-									{pinnedTo === 'left' ? (
+									{pinnedTo === 'start' ? (
 										<DropdownMenuItem onClick={unpin}>
 											<PinOff className="text-muted-foreground" size={16} />
 											Unpin from left
@@ -282,7 +360,7 @@ export default function DataGridHeader<TData>({
 											Pin to left
 										</DropdownMenuItem>
 									)}
-									{pinnedTo === 'right' ? (
+									{pinnedTo === 'end' ? (
 										<DropdownMenuItem onClick={unpin}>
 											<PinOff className="text-muted-foreground" size={16} />
 											Unpin from right
@@ -307,6 +385,15 @@ export default function DataGridHeader<TData>({
 					</DropdownMenu>
 				</div>
 			</div>
+			<div
+				{...resizingProps}
+				className={cn(
+					'absolute top-0 right-0 h-full w-1.25 cursor-col-resize touch-none select-none',
+					{
+						'bg-sidebar-ring': header.column.getIsResizing()
+					}
+				)}
+			/>
 		</TableHead>
 	)
 }

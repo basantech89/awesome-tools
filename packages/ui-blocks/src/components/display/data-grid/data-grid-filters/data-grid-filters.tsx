@@ -10,6 +10,8 @@ import {
 	ComboboxList,
 	ComboboxValue,
 	DebouncedInput,
+	InputGroup,
+	InputGroupButton,
 	Popover,
 	PopoverContent,
 	PopoverTrigger,
@@ -18,17 +20,19 @@ import {
 	TooltipTrigger,
 	useComboboxAnchor
 } from '@awesome-tools/ui'
-import { Column } from '@tanstack/react-table'
+import { Column, RowData } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import { CalendarIcon, ChevronDownIcon, XIcon } from 'lucide-react'
 import React from 'react'
 import { DateRange } from 'react-day-picker'
 
-import { Calendar } from '#blocks/index'
+import { Calendar, type DataGridFeatures } from '#blocks'
 
 import { FilterValue } from './filters'
 
-const getFilterOptions = <TData,>(column: Column<TData>) => {
+const getFilterOptions = <TData extends RowData>(
+	column: Column<DataGridFeatures, TData>
+) => {
 	const configuredOptions = column.columnDef.meta?.options
 
 	if (configuredOptions && configuredOptions.length > 0) {
@@ -38,17 +42,17 @@ const getFilterOptions = <TData,>(column: Column<TData>) => {
 	return Array.from(column.getFacetedUniqueValues().keys())
 }
 
-export function DataGridMultiSelectFilter<TData>({
+export function DataGridMultiSelectFilter<TData extends RowData>({
 	column,
 	updateValue,
 	...props
 }: React.ComponentProps<typeof Combobox> & {
-	column: Column<TData>
+	column: Column<DataGridFeatures, TData>
 	updateValue: React.ComponentProps<typeof Combobox>['onValueChange']
 }) {
 	const anchor = useComboboxAnchor()
 
-	const filterValue = column.getFilterValue() as FilterValue
+	const filterValue = column.getFilterValue() as FilterValue | undefined
 	const uniqueFilterValues = getFilterOptions(column)
 
 	const handleValueChange: typeof updateValue = (value, eventDetails) => {
@@ -67,7 +71,7 @@ export function DataGridMultiSelectFilter<TData>({
 		<Combobox
 			multiple
 			items={uniqueFilterValues}
-			value={filterValue.value}
+			value={filterValue?.value || ''}
 			onValueChange={handleValueChange}
 			{...props}
 		>
@@ -118,14 +122,14 @@ export function DataGridMultiSelectFilter<TData>({
 	)
 }
 
-export function DataGridNumberFilter<TData>({
+export function DataGridNumberFilter<TData extends RowData>({
 	needRangeInput,
 	updateValue,
 	column,
 	...props
 }: Partial<React.ComponentProps<typeof DebouncedInput>> & {
 	needRangeInput?: boolean
-	column: Column<TData>
+	column: Column<DataGridFeatures, TData>
 	updateValue: (value: unknown) => void
 }) {
 	const filterValue = column.getFilterValue() as FilterValue
@@ -151,6 +155,7 @@ export function DataGridNumberFilter<TData>({
 			<div className="flex gap-4">
 				<DebouncedInput
 					{...props}
+					slot="input-group"
 					type="number"
 					min={Number(facetedMinMaxValues?.[0] ?? '')}
 					max={Number(facetedMinMaxValues?.[1] ?? '')}
@@ -164,6 +169,7 @@ export function DataGridNumberFilter<TData>({
 				/>
 				<DebouncedInput
 					{...props}
+					slot="input-group"
 					type="number"
 					min={Number(facetedMinMaxValues?.[0] ?? '')}
 					max={Number(facetedMinMaxValues?.[1] ?? '')}
@@ -178,6 +184,7 @@ export function DataGridNumberFilter<TData>({
 	return (
 		<DebouncedInput
 			{...props}
+			slot="input-group"
 			type="number"
 			min={Number(facetedMinMaxValues?.[0] ?? '')}
 			max={Number(facetedMinMaxValues?.[1] ?? '')}
@@ -188,16 +195,24 @@ export function DataGridNumberFilter<TData>({
 	)
 }
 
-export function DataGridDateFilter<TData>({
+export function DataGridDateFilter<TData extends RowData>({
 	column,
 	needDateInput,
 	updateValue
 }: {
-	column: Column<TData>
+	column: Column<DataGridFeatures, TData>
 	needDateInput?: boolean
 	updateValue: (value: unknown) => void
 }) {
 	const filterValue = column.getFilterValue() as FilterValue
+
+	const resetColumnFilter = (event: React.MouseEvent<HTMLButtonElement>) => {
+		if (filterValue?.value) {
+			event.stopPropagation()
+		}
+
+		updateValue('')
+	}
 
 	if (needDateInput) {
 		const date = filterValue?.value as Date
@@ -205,14 +220,21 @@ export function DataGridDateFilter<TData>({
 		return (
 			<Popover>
 				<PopoverTrigger
+					nativeButton={false}
 					render={
-						<Button
-							className="min-w-36 justify-start px-2.5 font-normal"
-							variant="outline"
-						>
-							{date ? format(date, 'PPP') : <span>Pick a date</span>}
-							<ChevronDownIcon className="ml-auto" data-icon="inline-start" />
-						</Button>
+						<InputGroup>
+							<InputGroupButton className="min-w-36 flex-1 rounded-tr-none rounded-br-none font-normal has-[>svg]:px-2">
+								<CalendarIcon data-icon="inline-start" />
+								{date ? format(date, 'PPP') : <span>Pick a date</span>}
+								<ChevronDownIcon className="ml-auto" data-icon="inline-start" />
+							</InputGroupButton>
+							<InputGroupButton
+								className="rounded-tl-none rounded-bl-none"
+								onClick={resetColumnFilter}
+							>
+								<XIcon />
+							</InputGroupButton>
+						</InputGroup>
 					}
 				/>
 				<PopoverContent>
@@ -233,29 +255,39 @@ export function DataGridDateFilter<TData>({
 	return (
 		<Popover>
 			<PopoverTrigger
+				nativeButton={false}
 				render={
-					<Button
-						className="min-w-36 justify-start px-2.5! font-normal"
-						id="date-picker-range"
-						variant="outline"
-					>
-						<CalendarIcon data-icon="inline-start" />
-						{range?.from ? (
-							range.to ? (
-								<>
-									{format(range.from, 'LLL dd, y')} -{' '}
-									{format(range.to, 'LLL dd, y')}
-								</>
+					<InputGroup>
+						<InputGroupButton
+							className="min-w-36 flex-1 font-normal"
+							id="date-picker-range"
+							variant="outline"
+						>
+							<CalendarIcon data-icon="inline-start" />
+							{range?.from ? (
+								range.to ? (
+									<>
+										{format(range.from, 'LLL dd, y')} -{' '}
+										{format(range.to, 'LLL dd, y')}
+									</>
+								) : (
+									format(range.from, 'LLL dd, y')
+								)
 							) : (
-								format(range.from, 'LLL dd, y')
-							)
-						) : (
-							<span>Pick a date range</span>
-						)}
-					</Button>
+								<span>Pick a date range</span>
+							)}
+							<ChevronDownIcon className="ml-auto" data-icon="inline-start" />
+						</InputGroupButton>
+						<InputGroupButton
+							className="rounded-tl-none rounded-bl-none"
+							onClick={resetColumnFilter}
+						>
+							<XIcon />
+						</InputGroupButton>
+					</InputGroup>
 				}
 			/>
-			<PopoverContent className="w-fit">
+			<PopoverContent>
 				<Calendar
 					required
 					defaultMonth={range?.from}
