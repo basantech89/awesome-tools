@@ -1,5 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-
 import {
 	AppWindowIcon,
 	CodeIcon,
@@ -8,18 +6,16 @@ import {
 	SettingsIcon
 } from 'lucide-react'
 
+import preview from '#.storybook/preview'
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './tabs'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Primitives/Tabs',
 	component: Tabs
-} satisfies Meta<typeof Tabs>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	render: () => (
 		<Tabs defaultValue="home">
 			<TabsList>
@@ -32,9 +28,9 @@ export const Default: Story = {
 			</TabsList>
 		</Tabs>
 	)
-}
+})
 
-export const TabsLine: Story = {
+export const TabsLine = meta.story({
 	render: () => (
 		<Tabs defaultValue="overview">
 			<TabsList variant="line">
@@ -50,9 +46,9 @@ export const TabsLine: Story = {
 			</TabsList>
 		</Tabs>
 	)
-}
+})
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
 	render: () => (
 		<Tabs defaultValue="home">
 			<TabsList>
@@ -69,9 +65,9 @@ export const Disabled: Story = {
 			</TabsList>
 		</Tabs>
 	)
-}
+})
 
-export const WithIcons: Story = {
+export const WithIcons = meta.story({
 	render: () => (
 		<Tabs defaultValue="preview">
 			<TabsList>
@@ -86,9 +82,9 @@ export const WithIcons: Story = {
 			</TabsList>
 		</Tabs>
 	)
-}
+})
 
-export const IconsOnly: Story = {
+export const IconsOnly = meta.story({
 	render: () => (
 		<Tabs defaultValue="home">
 			<TabsList>
@@ -104,9 +100,9 @@ export const IconsOnly: Story = {
 			</TabsList>
 		</Tabs>
 	)
-}
+})
 
-export const WithContent: Story = {
+export const WithContent = meta.story({
 	render: () => (
 		<Tabs defaultValue="account">
 			<TabsList>
@@ -123,7 +119,7 @@ export const WithContent: Story = {
 					Notifications
 				</TabsTrigger>
 			</TabsList>
-			<div className="style-lyra:rounded-none style-maia:rounded-xl style-mira:rounded-md style-nova:rounded-lg style-vega:rounded-lg style-lyra:p-4 style-maia:p-6 style-mira:p-4 style-nova:p-4 style-vega:p-6 border">
+			<div className="rounded-lg border p-6">
 				<TabsContent value="account">
 					Manage your account preferences and profile information.
 				</TabsContent>
@@ -136,9 +132,9 @@ export const WithContent: Story = {
 			</div>
 		</Tabs>
 	)
-}
+})
 
-export const VerticalTabs: Story = {
+export const VerticalTabs = meta.story({
 	render: () => (
 		<Tabs defaultValue="account" orientation="vertical">
 			<TabsList>
@@ -155,7 +151,7 @@ export const VerticalTabs: Story = {
 					Notifications
 				</TabsTrigger>
 			</TabsList>
-			<div className="style-lyra:rounded-none style-maia:rounded-xl style-mira:rounded-md style-nova:rounded-lg style-vega:rounded-lg style-lyra:p-4 style-maia:p-6 style-mira:p-4 style-nova:p-4 style-vega:p-6 border">
+			<div className="rounded-lg border p-6">
 				<TabsContent value="account">
 					Manage your account preferences and profile information.
 				</TabsContent>
@@ -170,4 +166,4 @@ export const VerticalTabs: Story = {
 			</div>
 		</Tabs>
 	)
-}
+})

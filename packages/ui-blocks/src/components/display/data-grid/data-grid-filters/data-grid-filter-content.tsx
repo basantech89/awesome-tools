@@ -1,57 +1,67 @@
-import type { Column } from '@tanstack/react-table'
+import type { Column, RowData } from '@tanstack/react-table'
 
+import { useIconHover } from '@animateicons/react'
+import { ChevronsUpDownIcon } from '@animateicons/react/lucide/chevrons-up-down-icon'
 import {
+	type CommandBox,
 	Button,
-	CommandBox,
-	CommandBoxContent,
-	CommandBoxList,
-	CommandInput,
-	DebouncedInput,
-	InputGroupAddon,
-	PopoverTrigger
-} from '@awesome-tools/ui'
-import { ChevronsUpDown, SearchIcon } from 'lucide-react'
+	Combobox,
+	ComboboxContent,
+	ComboboxInput,
+	ComboboxItem,
+	ComboboxList,
+	ComboboxTrigger,
+	ComboboxValue,
+	DebouncedInput} from '@awesome-tools/ui';
+import { cn } from 'cn'
 import React from 'react'
 
-import { DATA_GRID_CELL, useDataGrid } from '#blocks'
+import {
+	type DataGridFeatures,
+	type DataGridTableFilter,
+	DATA_GRID_CELL,
+	useDataGrid} from '#blocks';
 
+import useDataGridSubscription from '../use-data-grid-subscription'
 import {
 	DataGridDateFilter,
 	DataGridMultiSelectFilter,
 	DataGridNumberFilter
 } from './data-grid-filters'
-import { type FilterValue, isDataGridActionableCell, Operator } from './filters'
+import { type Operator,type FilterValue,isDataGridActionableCell } from './filters';
 
-export function DataGridFilterContent<TData>({
+export function DataGridFilterContent<TData extends RowData>({
 	updateFilter,
 	column,
 	filterValue: filterValueProp
 }: React.ComponentProps<typeof CommandBox> & {
 	updateFilter: (updates: Partial<FilterValue>) => void
-	column: Column<TData>
+	column: Column<DataGridFeatures, TData>
+	filteredFromHeader?: boolean
 	filterValue?: FilterValue
 }) {
-	const { table } = useDataGrid<TData>()
+	const table = useDataGrid()
 
 	const dataGridFilters = table.dataGridFilters
 
 	const cellType = column.cellType
 	const filters = column.getFilters()
 
+	const { columnFilters } = useDataGridSubscription('columnFilters')
+
 	const filterValue = (filterValueProp ??
-		column.getFilterValue()) as FilterValue
+		columnFilters.find(filter => filter.id === column.id)?.value) as FilterValue
 
 	const filtersForCellType = isDataGridActionableCell(cellType)
 		? dataGridFilters[cellType]
 		: {}
 
 	const selectedOperator = filtersForCellType?.[filterValue?.operator]
-
 	const filterNeedInput = selectedOperator?.needInput ?? true
 
 	const updateOperator = React.useCallback(
-		(newOperator: string) => {
-			updateFilter({ operator: newOperator as Operator, value: '' })
+		(newOperator: DataGridTableFilter<Operator> | null) => {
+			updateFilter({ operator: newOperator?.operator, value: '' })
 		},
 		[updateFilter]
 	)
@@ -63,64 +73,74 @@ export function DataGridFilterContent<TData>({
 		[updateFilter]
 	)
 
+	const { ref, triggerProps } = useIconHover({ trigger: 'hover' })
+
 	return (
 		<>
-			<CommandBox>
-				<PopoverTrigger
+			<Combobox items={filters} onValueChange={updateOperator} autoHighlight>
+				<ComboboxTrigger
+					aria-label="Select an operator"
+					className={cn('min-inline-52', { 'inline-52': !!filterValueProp })}
 					render={
-						<Button className="min-w-36 justify-between" variant="outline">
-							<span className="truncate">{selectedOperator?.label}</span>
-							<ChevronsUpDown className="opacity-50" />
+						<Button
+							className="justify-between"
+							variant="outline"
+							{...triggerProps}
+						>
+							<span className="truncate">
+								<ComboboxValue>{selectedOperator?.label}</ComboboxValue>
+							</span>
+							<ChevronsUpDownIcon className="opacity-50" ref={ref} />
 						</Button>
 					}
 				/>
-				<CommandBoxContent className="p-0">
-					<CommandInput placeholder="Search operators...">
-						<InputGroupAddon>
-							<SearchIcon className="size-4 shrink-0 opacity-50" />
-						</InputGroupAddon>
-					</CommandInput>
-					<CommandBoxList
-						emptyMessage="No operators found."
-						items={filters.map(operator => ({
-							id: operator.operator,
-							label: operator.label,
-							value: operator.operator,
-							onSelect: updateOperator
-						}))}
-					/>
-				</CommandBoxContent>
-			</CommandBox>
+				<ComboboxContent className="p-1">
+					<ComboboxInput placeholder="Search operator..." />
+					<ComboboxList>
+						{(item: DataGridTableFilter<Operator>) => (
+							<ComboboxItem
+								key={item.operator}
+								value={item}
+								data-highlighted={item.operator === filterValue?.operator}
+							>
+								{item.label}
+							</ComboboxItem>
+						)}
+					</ComboboxList>
+				</ComboboxContent>
+			</Combobox>
 
 			{filterNeedInput &&
 				(cellType === DATA_GRID_CELL.Number ? (
 					<DataGridNumberFilter
+						filterValue={filterValue}
 						needRangeInput={selectedOperator?.needRangeInput}
 						column={column}
 						updateValue={updateValue}
+						className="field-sizing-content"
 					/>
-				) : cellType === DATA_GRID_CELL.Select ? (
+				) : cellType === DATA_GRID_CELL.Select ||
+				  cellType === DATA_GRID_CELL.MultiSelect ? (
 					<DataGridMultiSelectFilter
-						column={column}
-						updateValue={updateValue}
-					/>
-				) : cellType === DATA_GRID_CELL.MultiSelect ? (
-					<DataGridMultiSelectFilter
+						filterValue={filterValue}
 						column={column}
 						updateValue={updateValue}
 					/>
 				) : cellType === DATA_GRID_CELL.Date ? (
 					<DataGridDateFilter
-						column={column}
+						filterValue={filterValue}
 						needDateInput={selectedOperator?.needDateInput}
 						updateValue={updateValue}
 					/>
 				) : (
 					<DebouncedInput
+						slot="input-group"
+						aria-label="filter value"
 						onChange={updateValue}
+						onClear={() => updateValue('')}
 						placeholder={`Search... (${column.getFacetedUniqueValues().size})`}
 						value={(filterValue?.value as string) || ''}
-						className="min-w-36"
+						className="min-inline-36"
 					/>
 				))}
 		</>

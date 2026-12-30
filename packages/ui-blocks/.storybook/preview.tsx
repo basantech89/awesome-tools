@@ -1,17 +1,19 @@
-import type { Preview } from '@storybook/react-vite'
+import addonA11y from '@storybook/addon-a11y'
+import addonDocs from '@storybook/addon-docs'
+import { definePreview } from '@storybook/react-vite'
 
+import './storybook-styles.css'
 import { INITIAL_VIEWPORTS, MINIMAL_VIEWPORTS } from 'storybook/viewport'
 
 import { Toaster } from '../src/components/display/sonner'
-import './storybook-styles.css'
 
-const preview: Preview = {
+export default definePreview({
 	decorators: [
 		Story => (
-			<div className="w-screen">
+			<>
 				<Toaster richColors theme="system" />
 				<Story />
-			</div>
+			</>
 		)
 	],
 	parameters: {
@@ -44,7 +46,6 @@ const preview: Preview = {
 			test: 'error'
 		}
 	},
-	tags: ['autodocs']
-}
-
-export default preview
+	tags: ['autodocs'],
+	addons: [addonDocs(), addonA11y()]
+})

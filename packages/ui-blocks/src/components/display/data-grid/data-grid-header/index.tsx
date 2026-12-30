@@ -1,3 +1,9 @@
+import React from 'react'
+
+import { useSortable } from '@dnd-kit/react/sortable'
+import { type RowData, flexRender, type Header } from '@tanstack/react-table'
+import { cn } from 'cn'
+
 import {
 	Badge,
 	Button,
@@ -15,61 +21,52 @@ import {
 	TooltipTrigger
 } from '@awesome-tools/ui'
 import { toPascalCase } from '@awesome-tools/utils'
-import {
-	type ColumnSort,
-	flexRender,
-	type Header,
-	type SortDirection,
-	type SortingState
-} from '@tanstack/react-table'
-import {
-	ChevronDown,
-	EyeOff,
-	ListFilter,
-	Pin,
-	PinOff,
-	XIcon
-} from 'lucide-react'
-import React from 'react'
 
-import { useDataGrid } from '../data-grid'
+import { ChevronDownIcon } from '@animateicons/react/lucide/chevron-down-icon'
+import { ListFilterIcon } from '@animateicons/react/lucide/list-filter-icon'
+import { Pin, PinOff, XIcon, EyeOff } from 'lucide-react'
+
+import { type DataGridFeatures, useDataGrid } from '../data-grid'
 import {
+	type FilterValue,
 	DATA_GRID_CELL,
-	FilterValue,
 	DataGridFilterContent,
 	isEmpty
 } from '../data-grid-filters'
+import useDataGridSubscription from '../use-data-grid-subscription'
 import DataGridHeaderIcon, {
 	getDataGridSortIcon,
 	Sort
 } from './data-grid-header-icon'
 
-export default function DataGridHeader<TData>({
+function DataGridHeaderImpl<TData extends RowData>({
 	header
 }: {
-	header: Header<TData, unknown>
+	header: Header<DataGridFeatures, TData>
 }) {
-	const { table } = useDataGrid<TData>()
+	'use no memo'
+
+	const table = useDataGrid()
+
+	useDataGridSubscription(
+		'sorting',
+		'columnFilters',
+		'columnPinning',
+		'columnResizing'
+	)
+
 	const column = header.column
 	const cellType = column.cellType
 
-	const pinLeft = () => column.pin('left')
-	const pinRight = () => column.pin('right')
+	const pinLeft = () => column.pin('start')
+	const pinRight = () => column.pin('end')
 	const unpin = () => column.pin(false)
 
-	const onSortingChange = React.useCallback(
-		(direction: SortDirection) => {
-			table.setSorting((prev: SortingState) => {
-				const newSort: ColumnSort = {
-					id: column.id,
-					desc: direction === 'desc'
-				}
-
-				return [...prev, newSort]
-			})
-		},
-		[column.id, table]
-	)
+	const { ref, handleRef, isDragging } = useSortable({
+		id: column.id,
+		index: header.index,
+		group: 'columns'
+	})
 
 	const canHide = column.getCanHide()
 	const canPin = column.getCanPin()
@@ -83,32 +80,35 @@ export default function DataGridHeader<TData>({
 	const pinnedTo = column.getIsPinned()
 	const sortDirection = column.getIsSorted()
 
+	const onSortingChange = (direction: Sort) =>
+		column.toggleSorting(direction === Sort.DESC, true)
+
 	const isColumnFiltered = column.getIsFiltered()
-	const filterValue = column.getFilterValue() as FilterValue
 
 	const resetColumnFilter = React.useCallback(
 		(open: boolean) => {
-			if (!open && isColumnFiltered && isEmpty(filterValue.value)) {
-				column.setFilterValue(undefined)
+			const filters = column.getFilters()
+			const filterValue = column.getFilterValue() as FilterValue
+
+			if (open) {
+				table.resetColumnAdvancedFilters()
+
+				if (!filterValue?.value && !filterValue?.operator) {
+					column.setFilterValue((prev: FilterValue) => ({
+						...prev,
+						operator: filters[0].operator,
+						value: '',
+						type: cellType
+					}))
+				}
+			} else {
+				if (isColumnFiltered && isEmpty(filterValue.value)) {
+					column.setFilterValue(undefined)
+				}
 			}
 		},
-		[column, isColumnFiltered, filterValue]
+		[column, cellType, table, isColumnFiltered]
 	)
-
-	const filters = column.getFilters()
-
-	const triggerFilter = React.useCallback(() => {
-		table.resetAdvancedColumnFilters()
-
-		if (!filterValue?.value && !filterValue?.operator) {
-			column.setFilterValue((prev: FilterValue) => ({
-				...prev,
-				operator: filters[0].operator,
-				value: '',
-				type: cellType
-			}))
-		}
-	}, [column, filters, cellType, table, filterValue])
 
 	const updateFilter = React.useCallback(
 		(updates: Partial<FilterValue>) => {
@@ -120,16 +120,51 @@ export default function DataGridHeader<TData>({
 		[column]
 	)
 
+	const className = cn({
+		'opacity-40': isDragging,
+		'z-1': isDragging
+	})
+
+	const style = {
+		inlineSize: `calc(var(--header-${header?.id}-size) * 1px)`
+	}
+
+	const resizeHandler = (event: React.MouseEvent | React.TouchEvent) => {
+		event.stopPropagation()
+		header.getResizeHandler()(event)
+	}
+
+	const resizingProps = {
+		onDoubleClick: () => header.column.resetSize(),
+		onMouseDown: resizeHandler,
+		onTouchStart: resizeHandler
+	}
+
+	const clearSorting = () => column.clearSorting()
+
 	if (header.subHeaders.length >= 1) {
 		return (
 			<TableHead
-				className="border-t-0 border-r border-b border-l-0 text-center"
+				style={style}
+				className={cn(
+					className,
+					'relative border-s-0 border-e border-bs-0 border-be text-center'
+				)}
 				colSpan={header.colSpan}
 				key={header.id}
 			>
 				{header.isPlaceholder
 					? null
 					: flexRender(column.columnDef.header, header.getContext())}
+				<div
+					{...resizingProps}
+					className={cn(
+						'absolute inset-e-0 inset-bs-0 cursor-col-resize touch-none select-none block-full inline-1.25',
+						{
+							'bg-sidebar-ring': header.column.getIsResizing()
+						}
+					)}
+				/>
 			</TableHead>
 		)
 	}
@@ -137,35 +172,60 @@ export default function DataGridHeader<TData>({
 	if (shouldShowOnlyTitle) {
 		return (
 			<TableHead
-				className="text-muted-foreground border-t-0 border-r border-b border-l-0 text-center text-xs"
+				style={style}
+				className={cn(
+					className,
+					'relative border-s-0 border-e border-bs-0 border-be text-center text-xs text-muted-foreground'
+				)}
 				colSpan={header.colSpan}
 				key={header.id}
 			>
 				{header.isPlaceholder ? null : (
-					<span className="max-w-[20ch] truncate">
+					<span className="block truncate">
 						{flexRender(column.columnDef.header, header.getContext())}
 					</span>
 				)}
+				<div
+					{...resizingProps}
+					className={cn(
+						'absolute inset-e-0 inset-bs-0 cursor-col-resize touch-none select-none block-full inline-1.25',
+						{
+							'bg-sidebar-ring': header.column.getIsResizing()
+						}
+					)}
+				/>
 			</TableHead>
 		)
 	}
 
 	return (
 		<TableHead
-			className="border-t-0 border-r border-b border-l-0 last:border-r-0"
+			style={style}
+			className={cn(
+				className,
+				'relative border-s-0 border-e border-bs-0 border-be last:border-e-0'
+			)}
 			colSpan={header.colSpan}
 			key={header.id}
+			ref={ref}
 		>
-			<div className="flex items-center justify-between gap-6">
-				<div className="flex">
+			<div className="flex items-center justify-between gap-2 min-inline-0">
+				<div className="flex items-center min-inline-0">
 					<Tooltip>
 						<TooltipTrigger
 							render={
-								<DataGridHeaderIcon
-									cellType={cellType}
-									className="text-muted-foreground"
-									size={16}
-								/>
+								<Button
+									className="cursor-grab"
+									aria-label="change column order"
+									size="icon-sm"
+									variant="ghost"
+									ref={handleRef}
+								>
+									<DataGridHeaderIcon
+										cellType={cellType}
+										className="text-muted-foreground"
+									/>
+								</Button>
 							}
 						/>
 						<TooltipContent>
@@ -174,44 +234,58 @@ export default function DataGridHeader<TData>({
 					</Tooltip>
 
 					{header.isPlaceholder ? null : (
-						<Button variant="ghost" onClick={column.getToggleSortingHandler()}>
+						<Button
+							className={cn('relative shrink ps-0 min-inline-0', {
+								'cursor-pointer': canSort,
+								'pointer-events-none cursor-auto': !canSort
+							})}
+							variant="ghost"
+							onClick={column.getToggleSortingHandler()}
+						>
 							{flexRender(column.columnDef.header, header.getContext())}
 							{getDataGridSortIcon({
 								cellType,
 								sortDirection,
-								className: 'text-muted-foreground',
+								className:
+									'text-muted-foreground absolute top-0 -right-1 translate-x-1/2 translate-y-1/2',
 								size: 16
 							})}
 						</Button>
 					)}
 				</div>
 
-				<div className="flex gap-1">
+				<div className="flex shrink-0 items-center gap-1">
 					{canFilter && (
 						<Popover onOpenChange={resetColumnFilter}>
 							<PopoverTrigger
-								onClick={triggerFilter}
 								className="relative"
 								aria-label="trigger filters"
 								render={
 									isColumnFiltered ? (
 										<Button variant="secondary" size="icon-xs">
-											<ListFilter className="text-muted-foreground" size={16} />
+											<ListFilterIcon
+												className="text-muted-foreground"
+												size={16}
+											/>
 											<Badge indicator="inset" variant="ghost">
 												<div />
 											</Badge>
 										</Button>
 									) : (
 										<Button variant="link" size="icon-xs">
-											<ListFilter className="text-muted-foreground" size={18} />
+											<ListFilterIcon
+												className="text-muted-foreground"
+												size={18}
+											/>
 										</Button>
 									)
 								}
 							/>
-							<PopoverContent align="start">
+							<PopoverContent align="start" aria-label={`Filter ${column.id}`}>
 								<DataGridFilterContent
 									column={column}
 									updateFilter={updateFilter}
+									filteredFromHeader
 								/>
 							</PopoverContent>
 						</Popover>
@@ -219,20 +293,20 @@ export default function DataGridHeader<TData>({
 
 					<DropdownMenu>
 						<DropdownMenuTrigger
-							className="flex w-full justify-between gap-1"
+							className="flex justify-between gap-1 inline-full"
 							aria-label="trigger column actions"
 						>
-							<ChevronDown className="text-muted-foreground" size="16" />
+							<ChevronDownIcon className="text-muted-foreground" size={16} />
 						</DropdownMenuTrigger>
 						<DropdownMenuContent
 							alignOffset={-8}
-							className="min-w-45"
+							className="min-inline-45"
 							sideOffset={11}
 						>
 							{canSort && (
 								<>
 									{sortDirection === Sort.ASC ? (
-										<DropdownMenuItem onClick={column.clearSorting}>
+										<DropdownMenuItem onClick={clearSorting}>
 											<XIcon className="text-muted-foreground" />
 											Remove sort asc
 										</DropdownMenuItem>
@@ -247,8 +321,9 @@ export default function DataGridHeader<TData>({
 											Sort asc
 										</DropdownMenuItem>
 									)}
+
 									{sortDirection === Sort.DESC ? (
-										<DropdownMenuItem onClick={column.clearSorting}>
+										<DropdownMenuItem onClick={clearSorting}>
 											<XIcon className="text-muted-foreground" />
 											Remove sort desc
 										</DropdownMenuItem>
@@ -271,7 +346,7 @@ export default function DataGridHeader<TData>({
 
 							{canPin && (
 								<>
-									{pinnedTo === 'left' ? (
+									{pinnedTo === 'start' ? (
 										<DropdownMenuItem onClick={unpin}>
 											<PinOff className="text-muted-foreground" size={16} />
 											Unpin from left
@@ -282,7 +357,8 @@ export default function DataGridHeader<TData>({
 											Pin to left
 										</DropdownMenuItem>
 									)}
-									{pinnedTo === 'right' ? (
+
+									{pinnedTo === 'end' ? (
 										<DropdownMenuItem onClick={unpin}>
 											<PinOff className="text-muted-foreground" size={16} />
 											Unpin from right
@@ -307,6 +383,19 @@ export default function DataGridHeader<TData>({
 					</DropdownMenu>
 				</div>
 			</div>
+			<div
+				{...resizingProps}
+				className={cn(
+					'absolute inset-e-0 inset-bs-0 cursor-col-resize touch-none select-none block-full inline-1.25',
+					{
+						'bg-sidebar-ring': header.column.getIsResizing()
+					}
+				)}
+			/>
 		</TableHead>
 	)
 }
+
+const DataGridHeader = React.memo(DataGridHeaderImpl)
+
+export default DataGridHeader

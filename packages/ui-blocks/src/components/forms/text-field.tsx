@@ -1,8 +1,8 @@
 import { Field, FieldError, FieldLabel, Input } from '@awesome-tools/ui'
+import { cn } from 'cn'
 import React, { useId } from 'react'
 
 import { useField } from '#blocks/hooks'
-import { cn } from '#blocks/lib/utils'
 
 export type TextFieldProps = React.ComponentProps<typeof Input> & {
 	id?: string

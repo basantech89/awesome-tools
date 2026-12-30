@@ -1,10 +1,6 @@
-'use client'
-
-import type * as React from 'react'
-
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar'
-
-import { cn } from '#ui/lib/utils'
+import { cn } from 'cn'
+import * as React from 'react'
 
 function Avatar({
 	className,
@@ -15,12 +11,12 @@ function Avatar({
 }) {
 	return (
 		<AvatarPrimitive.Root
+			data-slot="avatar"
+			data-size={size}
 			className={cn(
-				'group/avatar after:border-border relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6 dark:after:mix-blend-lighten',
+				'group/avatar relative flex shrink-0 rounded-full select-none block-8 inline-8 after:absolute after:inset-0 after:rounded-full after:border after:border-border after:mix-blend-darken data-[size=lg]:block-10 data-[size=lg]:inline-10 data-[size=sm]:block-6 data-[size=sm]:inline-6 dark:after:mix-blend-lighten',
 				className
 			)}
-			data-size={size}
-			data-slot="avatar"
 			{...props}
 		/>
 	)
@@ -29,11 +25,11 @@ function Avatar({
 function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
 	return (
 		<AvatarPrimitive.Image
+			data-slot="avatar-image"
 			className={cn(
-				'aspect-square size-full rounded-full object-cover',
+				'aspect-square rounded-full object-cover block-full inline-full',
 				className
 			)}
-			data-slot="avatar-image"
 			{...props}
 		/>
 	)
@@ -45,11 +41,11 @@ function AvatarFallback({
 }: AvatarPrimitive.Fallback.Props) {
 	return (
 		<AvatarPrimitive.Fallback
+			data-slot="avatar-fallback"
 			className={cn(
-				'bg-muted text-muted-foreground flex size-full items-center justify-center rounded-full text-sm group-data-[size=sm]/avatar:text-xs',
+				'flex items-center justify-center rounded-full bg-muted text-sm text-muted-foreground block-full inline-full group-data-[size=sm]/avatar:text-xs',
 				className
 			)}
-			data-slot="avatar-fallback"
 			{...props}
 		/>
 	)
@@ -58,14 +54,14 @@ function AvatarFallback({
 function AvatarBadge({ className, ...props }: React.ComponentProps<'span'>) {
 	return (
 		<span
+			data-slot="avatar-badge"
 			className={cn(
-				'bg-primary text-primary-foreground ring-background absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-blend-color ring-2 select-none',
-				'group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden',
-				'group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2',
-				'group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2',
+				'absolute inset-e-0 inset-be-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground bg-blend-color ring-2 ring-background select-none',
+				'group-data-[size=sm]/avatar:block-2 group-data-[size=sm]/avatar:inline-2 group-data-[size=sm]/avatar:[&>svg]:hidden',
+				'group-data-[size=default]/avatar:block-2.5 group-data-[size=default]/avatar:inline-2.5 group-data-[size=default]/avatar:[&>svg]:block-2 group-data-[size=default]/avatar:[&>svg]:inline-2',
+				'group-data-[size=lg]/avatar:block-3 group-data-[size=lg]/avatar:inline-3 group-data-[size=lg]/avatar:[&>svg]:block-2 group-data-[size=lg]/avatar:[&>svg]:inline-2',
 				className
 			)}
-			data-slot="avatar-badge"
 			{...props}
 		/>
 	)
@@ -74,11 +70,11 @@ function AvatarBadge({ className, ...props }: React.ComponentProps<'span'>) {
 function AvatarGroup({ className, ...props }: React.ComponentProps<'div'>) {
 	return (
 		<div
+			data-slot="avatar-group"
 			className={cn(
-				'group/avatar-group *:data-[slot=avatar]:ring-background flex -space-x-2 *:data-[slot=avatar]:ring-2',
+				'group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background',
 				className
 			)}
-			data-slot="avatar-group"
 			{...props}
 		/>
 	)
@@ -90,11 +86,11 @@ function AvatarGroupCount({
 }: React.ComponentProps<'div'>) {
 	return (
 		<div
+			data-slot="avatar-group-count"
 			className={cn(
-				'bg-muted text-muted-foreground ring-background relative flex size-8 shrink-0 items-center justify-center rounded-full text-sm ring-2 group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3',
+				'relative flex shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background block-8 inline-8 group-has-data-[size=lg]/avatar-group:block-10 group-has-data-[size=lg]/avatar-group:inline-10 group-has-data-[size=sm]/avatar-group:block-6 group-has-data-[size=sm]/avatar-group:inline-6 [&>svg]:block-4 [&>svg]:inline-4 group-has-data-[size=lg]/avatar-group:[&>svg]:block-5 group-has-data-[size=lg]/avatar-group:[&>svg]:inline-5 group-has-data-[size=sm]/avatar-group:[&>svg]:block-3 group-has-data-[size=sm]/avatar-group:[&>svg]:inline-3',
 				className
 			)}
-			data-slot="avatar-group-count"
 			{...props}
 		/>
 	)

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '#.storybook/preview'
 
 import {
 	Field,
@@ -9,8 +9,7 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue
-} from '#ui'
-
+} from '..'
 import {
 	Pagination,
 	PaginationButton,
@@ -20,16 +19,12 @@ import {
 	PaginationPrevious
 } from './pagination'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Display/Pagination',
 	component: Pagination
-} satisfies Meta<typeof Pagination>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	render: () => (
 		<Pagination>
 			<PaginationContent>
@@ -42,15 +37,15 @@ export const Default: Story = {
 			</PaginationContent>
 		</Pagination>
 	)
-}
+})
 
-export const WithSelect: Story = {
+export const WithSelect = meta.story({
 	render: () => (
 		<div className="flex items-center justify-between gap-4">
-			<Field className="w-fit" orientation="horizontal">
+			<Field className="inline-fit" orientation="horizontal">
 				<FieldLabel htmlFor="select-rows-per-page">Rows per page</FieldLabel>
 				<Select defaultValue="25">
-					<SelectTrigger className="w-20" id="select-rows-per-page">
+					<SelectTrigger className="inline-20" id="select-rows-per-page">
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent align="start">
@@ -63,7 +58,7 @@ export const WithSelect: Story = {
 					</SelectContent>
 				</Select>
 			</Field>
-			<Pagination className="mx-0 w-auto">
+			<Pagination className="mx-0 inline-auto">
 				<PaginationContent>
 					<PaginationPrevious />
 					<PaginationNext />
@@ -71,4 +66,4 @@ export const WithSelect: Story = {
 			</Pagination>
 		</div>
 	)
-}
+})

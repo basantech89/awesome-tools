@@ -23,7 +23,7 @@ jobs:
       - name: 🌿 Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: '24'
+          node-version: '26'
 
       - uses: oven-sh/setup-bun@v2
         with:
@@ -34,21 +34,21 @@ jobs:
         with:
           cache: 'pnpm'
           cache-dependency-path: '**/pnpm-lock.yaml'
-          node-version: 24
+          node-version: 26
       <% } else if (pm === 'yarn') { %>
       - name: 🌿 Setup Node.js
         uses: actions/setup-node@v6
         with:
           cache: 'yarn'
           cache-dependency-path: '**/yarn.lock'
-          node-version: 24
+          node-version: 26
       <% } else if (pm === 'npm') { %>
       - name: 🌿 Setup Node.js
         uses: actions/setup-node@v6
         with:
           cache: 'npm'
           cache-dependency-path: '**/package-lock.json'
-          node-version: 24
+          node-version: 26
       <% } %>
       
       # Prepend any command with "nx-cloud record --" to record its logs to Nx Cloud

@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-
 import { InboxIcon } from 'lucide-react'
+
+import preview from '#.storybook/preview'
 
 import { Button } from '../primitives/button'
 import {
@@ -12,18 +12,14 @@ import {
 	ItemTitle
 } from './item'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Display/Item',
 	component: Item
-} satisfies Meta<typeof Item>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	render: () => (
-		<div className="bg-background text-foreground flex min-w-0 flex-1 flex-col items-start gap-6 p-4 sm:p-6 *:[div:not([class*='w-'])]:w-full">
+		<div className="flex flex-1 flex-col items-start gap-6 bg-background p-4 text-foreground min-inline-0 sm:p-6 *:[div:not([class*='w-'])]:inline-full">
 			<Item variant="outline">
 				<ItemContent>
 					<ItemTitle>Title Only</ItemTitle>
@@ -115,4 +111,4 @@ export const Default: Story = {
 			</Item>
 		</div>
 	)
-}
+})

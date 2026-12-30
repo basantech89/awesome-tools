@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-
 import { MoreHorizontalIcon } from 'lucide-react'
+
+import preview from '#.storybook/preview'
 
 import {
 	DropdownMenu,
@@ -29,15 +29,11 @@ import {
 	TableRow
 } from './table'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Primitives/Table',
 	component: Table,
 	argTypes: {}
-} satisfies Meta<typeof Table>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 const invoices = [
 	{
@@ -84,15 +80,15 @@ const invoices = [
 	}
 ]
 
-export const Default: Story = {
+export const Default = meta.story({
 	render: () => (
 		<Table>
 			<TableHeader>
 				<TableRow>
-					<TableHead className="w-25">Invoice</TableHead>
+					<TableHead className="inline-25">Invoice</TableHead>
 					<TableHead>Status</TableHead>
 					<TableHead>Method</TableHead>
-					<TableHead className="text-right">Amount</TableHead>
+					<TableHead className="text-end">Amount</TableHead>
 				</TableRow>
 			</TableHeader>
 			<TableBody>
@@ -101,29 +97,29 @@ export const Default: Story = {
 						<TableCell className="font-medium">{invoice.invoice}</TableCell>
 						<TableCell>{invoice.paymentStatus}</TableCell>
 						<TableCell>{invoice.paymentMethod}</TableCell>
-						<TableCell className="text-right">{invoice.totalAmount}</TableCell>
+						<TableCell className="text-end">{invoice.totalAmount}</TableCell>
 					</TableRow>
 				))}
 			</TableBody>
 			<TableFooter>
 				<TableRow>
 					<TableCell colSpan={3}>Total</TableCell>
-					<TableCell className="text-right">$2,500.00</TableCell>
+					<TableCell className="text-end">$2,500.00</TableCell>
 				</TableRow>
 			</TableFooter>
 			<TableCaption>A list of your recent invoices.</TableCaption>
 		</Table>
 	)
-}
+})
 
-export const WithBadges: Story = {
+export const WithBadges = meta.story({
 	render: () => (
 		<Table>
 			<TableHeader>
 				<TableRow>
 					<TableHead>Task</TableHead>
 					<TableHead>Status</TableHead>
-					<TableHead className="text-right">Priority</TableHead>
+					<TableHead className="text-end">Priority</TableHead>
 				</TableRow>
 			</TableHeader>
 			<TableBody>
@@ -134,7 +130,7 @@ export const WithBadges: Story = {
 							Completed
 						</span>
 					</TableCell>
-					<TableCell className="text-right">
+					<TableCell className="text-end">
 						<span className="inline-flex items-center rounded-full bg-blue-500/10 px-2 py-1 text-xs font-medium text-blue-700 dark:text-blue-400">
 							High
 						</span>
@@ -147,7 +143,7 @@ export const WithBadges: Story = {
 							In Progress
 						</span>
 					</TableCell>
-					<TableCell className="text-right">
+					<TableCell className="text-end">
 						<span className="inline-flex items-center rounded-full bg-gray-500/10 px-2 py-1 text-xs font-medium text-gray-700 dark:text-gray-400">
 							Medium
 						</span>
@@ -160,7 +156,7 @@ export const WithBadges: Story = {
 							Pending
 						</span>
 					</TableCell>
-					<TableCell className="text-right">
+					<TableCell className="text-end">
 						<span className="inline-flex items-center rounded-full bg-gray-500/10 px-2 py-1 text-xs font-medium text-gray-700 dark:text-gray-400">
 							Low
 						</span>
@@ -169,27 +165,27 @@ export const WithBadges: Story = {
 			</TableBody>
 		</Table>
 	)
-}
+})
 
-export const WithActions: Story = {
+export const WithActions = meta.story({
 	render: () => (
 		<Table>
 			<TableHeader>
 				<TableRow>
 					<TableHead>Product</TableHead>
 					<TableHead>Price</TableHead>
-					<TableHead className="text-right">Actions</TableHead>
+					<TableHead className="text-end">Actions</TableHead>
 				</TableRow>
 			</TableHeader>
 			<TableBody>
 				<TableRow>
 					<TableCell className="font-medium">Wireless Mouse</TableCell>
 					<TableCell>$29.99</TableCell>
-					<TableCell className="text-right">
+					<TableCell className="text-end">
 						<DropdownMenu>
 							<DropdownMenuTrigger
 								render={
-									<Button className="size-8" size="icon" variant="ghost">
+									<Button className="block-8 inline-8" size="icon" variant="ghost">
 										<MoreHorizontalIcon />
 										<span className="sr-only">Open menu</span>
 									</Button>
@@ -209,11 +205,11 @@ export const WithActions: Story = {
 				<TableRow>
 					<TableCell className="font-medium">Mechanical Keyboard</TableCell>
 					<TableCell>$129.99</TableCell>
-					<TableCell className="text-right">
+					<TableCell className="text-end">
 						<DropdownMenu>
 							<DropdownMenuTrigger
 								render={
-									<Button className="size-8" size="icon" variant="ghost">
+									<Button className="block-8 inline-8" size="icon" variant="ghost">
 										<MoreHorizontalIcon />
 										<span className="sr-only">Open menu</span>
 									</Button>
@@ -233,11 +229,11 @@ export const WithActions: Story = {
 				<TableRow>
 					<TableCell className="font-medium">USB-C Hub</TableCell>
 					<TableCell>$49.99</TableCell>
-					<TableCell className="text-right">
+					<TableCell className="text-end">
 						<DropdownMenu>
 							<DropdownMenuTrigger
 								render={
-									<Button className="size-8" size="icon" variant="ghost">
+									<Button className="block-8 inline-8" size="icon" variant="ghost">
 										<MoreHorizontalIcon />
 										<span className="sr-only">Open menu</span>
 									</Button>
@@ -257,7 +253,7 @@ export const WithActions: Story = {
 			</TableBody>
 		</Table>
 	)
-}
+})
 
 const people = [
 	{ value: 'sarah', label: 'Sarah Chen' },
@@ -284,7 +280,7 @@ const tasks = [
 	}
 ]
 
-export const WithSelect: Story = {
+export const WithSelect = meta.story({
 	render: () => (
 		<Table>
 			<TableHeader>
@@ -310,7 +306,7 @@ export const WithSelect: Story = {
 							>
 								<SelectTrigger
 									aria-label="select assignee trigger"
-									className="w-40"
+									className="inline-40"
 								>
 									<SelectValue />
 								</SelectTrigger>
@@ -331,4 +327,4 @@ export const WithSelect: Story = {
 			</TableBody>
 		</Table>
 	)
-}
+})

@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-
 import { ArrowRightIcon } from 'lucide-react'
+
+import preview from '#.storybook/preview'
 
 import {
 	Badge,
@@ -16,29 +16,24 @@ import {
 	InputGroup,
 	InputGroupAddon,
 	InputGroupInput
-} from '#ui'
-
+} from '..'
 import { Spinner } from './spinner'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Primitives/Spinner',
 	component: Spinner
-} satisfies Meta<typeof Spinner>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	render: () => (
 		<div className="flex items-center gap-6">
 			<Spinner />
-			<Spinner className="size-6" />
+			<Spinner className="block-6 inline-6" />
 		</div>
 	)
-}
+})
 
-export const Buttons: Story = {
+export const Buttons = meta.story({
 	render: () => (
 		<div className="flex flex-wrap items-center gap-4">
 			<Button>
@@ -56,9 +51,9 @@ export const Buttons: Story = {
 			</Button>
 		</div>
 	)
-}
+})
 
-export const Badges: Story = {
+export const Badges = meta.story({
 	render: () => (
 		<div className="flex flex-wrap items-center justify-center gap-4">
 			<Badge>
@@ -79,9 +74,9 @@ export const Badges: Story = {
 			</Badge>
 		</div>
 	)
-}
+})
 
-export const InputGroupField: Story = {
+export const InputGroupField = meta.story({
 	render: () => (
 		<Field>
 			<FieldLabel htmlFor="input-group-spinner">Input Group</FieldLabel>
@@ -93,11 +88,11 @@ export const InputGroupField: Story = {
 			</InputGroup>
 		</Field>
 	)
-}
+})
 
-export const EmptyState: Story = {
+export const EmptyState = meta.story({
 	render: () => (
-		<Empty className="min-h-[300px]">
+		<Empty className="min-block-75">
 			<EmptyHeader>
 				<EmptyMedia variant="icon">
 					<Spinner />
@@ -129,4 +124,4 @@ export const EmptyState: Story = {
 			</EmptyContent>
 		</Empty>
 	)
-}
+})

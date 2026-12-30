@@ -1,0 +1,29 @@
+[15:10:49.218] [INFO] storybook v11.0.7
+[15:10:49.529] [DEBUG] Getting package.json info for /Users/basantsoni/data/repos/projects/awesome-tools/package.json...
+[15:10:49.531] [WARN] You are currently using Storybook 11.0.7 but you have packages which are incompatible with it:
+
+- @nx/storybook@24.1.1 which depends on >=8.0.0 <11.0.0
+ Repo: https://nx.dev
+
+Please consider updating your packages or contacting the maintainers for compatibility details.
+
+For more details on compatibility guidance, see:
+https://github.com/storybookjs/storybook/issues/36283
+[15:10:50.366] [DEBUG] Serving static files from node_modules/.bun/@chromatic-com+storybook@5.6.2+31f90ac7edfc1198/node_modules/@chromatic-com/storybook/assets at /addon-visual-tests-assets
+[15:10:50.366] [INFO] Starting...
+[15:10:50.475] [DEBUG] Starting preview..
+[15:10:50.753] [ERROR] Failed to build the preview
+[15:10:50.755] [ERROR] DTK0034: Vite DevTools has been registered multiple times.
+    at BasicMinimalPluginContext.handler (file:///Users/basantsoni/data/repos/projects/awesome-tools/node_modules/.bun/@vitejs+devtools@0.9.2+1f1e3fbf6b9a267a/node_modules/@vitejs/devtools/dist/plugins-37dc1378.js:46:110)
+    at BasicMinimalPluginContext.<anonymous> (file:///Users/basantsoni/data/repos/projects/awesome-tools/node_modules/.bun/vite@8.4.6+aa1db5970c75e1a4/node_modules/vite/dist/node/chunks/node.js:35582:27)
+    at file:///Users/basantsoni/data/repos/projects/awesome-tools/node_modules/.bun/vite@8.4.6+aa1db5970c75e1a4/node_modules/vite/dist/node/chunks/node.js:39553:87
+    at Array.map (<anonymous>)
+    at resolveConfig (file:///Users/basantsoni/data/repos/projects/awesome-tools/node_modules/.bun/vite@8.4.6+aa1db5970c75e1a4/node_modules/vite/dist/node/chunks/node.js:39553:68)
+    at async _createServer (file:///Users/basantsoni/data/repos/projects/awesome-tools/node_modules/.bun/vite@8.4.6+aa1db5970c75e1a4/node_modules/vite/dist/node/chunks/node.js:26628:65)
+    at async Module.start (file:///Users/basantsoni/data/repos/projects/awesome-tools/node_modules/.bun/@storybook+builder-vite@11.0.7+9325145dd4ea0c43/node_modules/@storybook/builder-vite/dist/index.js:298:17)
+    at async storybookDevServer (file:///Users/basantsoni/data/repos/projects/awesome-tools/node_modules/.bun/storybook@11.0.7+a3da94ac77e5ea3b/node_modules/storybook/dist/core-server/index.js:5703:57)
+    at async buildOrThrow (file:///Users/basantsoni/data/repos/projects/awesome-tools/node_modules/.bun/storybook@11.0.7+a3da94ac77e5ea3b/node_modules/storybook/dist/core-server/index.js:1633:12)
+    at async buildDevStandalone (file:///Users/basantsoni/data/repos/projects/awesome-tools/node_modules/.bun/storybook@11.0.7+a3da94ac77e5ea3b/node_modules/storybook/dist/core-server/index.js:6660:41)
+[15:10:50.756] [WARN] Broken build, fix the error above.
+You may need to refresh the browser.
+[15:11:33.725] [PROMPT] Would you like to send anonymous crash reports to improve Storybook and fix bugs faster? {"choice":false}

@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '#.storybook/preview'
 
 import { Input } from '../forms/input'
 import { Label } from '../forms/label'
 import { Button } from './button'
 import { Popover, PopoverContent, PopoverTrigger } from './popover'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Primitives/Popover',
 	component: Popover,
 	subcomponents: { PopoverContent, PopoverTrigger },
@@ -37,13 +37,9 @@ const meta = {
 		}
 	},
 	args: { defaultOpen: false, modal: false }
-} satisfies Meta<typeof Popover>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	render: args => (
 		<Popover {...args}>
 			<PopoverTrigger render={<Button variant="outline" />}>
@@ -53,7 +49,7 @@ export const Default: Story = {
 				<div className="grid gap-4">
 					<div className="space-y-2">
 						<h4 className="leading-none font-medium">Dimensions</h4>
-						<p className="text-muted-foreground text-sm">
+						<p className="text-sm text-muted-foreground">
 							Set the dimensions for the layer.
 						</p>
 					</div>
@@ -61,7 +57,7 @@ export const Default: Story = {
 						<div className="grid grid-cols-3 items-center gap-4">
 							<Label htmlFor="width">Width</Label>
 							<Input
-								className="bs-8 col-span-2"
+								className="col-span-2 block-8"
 								defaultValue="100%"
 								id="width"
 							/>
@@ -69,7 +65,7 @@ export const Default: Story = {
 						<div className="grid grid-cols-3 items-center gap-4">
 							<Label htmlFor="maxWidth">Max. width</Label>
 							<Input
-								className="bs-8 col-span-2"
+								className="col-span-2 block-8"
 								defaultValue="300px"
 								id="maxWidth"
 							/>
@@ -77,7 +73,7 @@ export const Default: Story = {
 						<div className="grid grid-cols-3 items-center gap-4">
 							<Label htmlFor="height">Height</Label>
 							<Input
-								className="bs-8 col-span-2"
+								className="col-span-2 block-8"
 								defaultValue="25px"
 								id="height"
 							/>
@@ -85,7 +81,7 @@ export const Default: Story = {
 						<div className="grid grid-cols-3 items-center gap-4">
 							<Label htmlFor="maxHeight">Max. height</Label>
 							<Input
-								className="bs-8 col-span-2"
+								className="col-span-2 block-8"
 								defaultValue="none"
 								id="maxHeight"
 							/>
@@ -95,4 +91,4 @@ export const Default: Story = {
 			</PopoverContent>
 		</Popover>
 	)
-}
+})

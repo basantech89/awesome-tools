@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '#.storybook/preview'
 
 import { Input } from '../forms/input'
 import { Label } from '../forms/label'
@@ -14,7 +14,7 @@ import {
 	DialogTrigger
 } from './dialog'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Primitives/Dialog',
 	component: Dialog,
 	argTypes: {
@@ -43,20 +43,16 @@ const meta = {
 			table: { defaultValue: { summary: 'true' } }
 		}
 	}
-} satisfies Meta<typeof Dialog>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	render: args => (
 		<Dialog {...args}>
 			<form>
 				<DialogTrigger
 					render={<Button variant="outline">Open Dialog</Button>}
 				/>
-				<DialogContent className="sm:max-is-[425px]">
+				<DialogContent className="sm:max-inline-106.25">
 					<DialogHeader>
 						<DialogTitle>Edit profile</DialogTitle>
 						<DialogDescription>
@@ -82,13 +78,13 @@ export const Default: Story = {
 			</form>
 		</Dialog>
 	)
-}
+})
 
-export const CustomCloseButton: Story = {
+export const CustomCloseButton = meta.story({
 	render: args => (
 		<Dialog {...args}>
 			<DialogTrigger render={<Button variant="outline" />}>Share</DialogTrigger>
-			<DialogContent className="sm:max-is-md">
+			<DialogContent className="sm:max-inline-md">
 				<DialogHeader>
 					<DialogTitle>Share link</DialogTitle>
 					<DialogDescription>
@@ -113,4 +109,4 @@ export const CustomCloseButton: Story = {
 			</DialogContent>
 		</Dialog>
 	)
-}
+})

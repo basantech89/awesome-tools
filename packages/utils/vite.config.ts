@@ -1,3 +1,4 @@
+import { libraryBuild } from '@awesome-tools/vite-plugin'
 /// <reference types='vitest' />
 import path from 'node:path'
 import dts from 'vite-plugin-dts'
@@ -7,6 +8,7 @@ export default defineConfig({
 	root: import.meta.dirname,
 	cacheDir: '../../node_modules/.vite/packages/utils',
 	plugins: [
+		libraryBuild(import.meta.dirname),
 		dts({
 			entryRoot: 'src',
 			tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json')
@@ -23,9 +25,6 @@ export default defineConfig({
 			entry: 'src/index.ts',
 			name: 'utils',
 			formats: ['es']
-		},
-		rollupOptions: {
-			external: ['zod/v4']
 		},
 		minify: false
 	},

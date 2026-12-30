@@ -16,6 +16,8 @@ import { promisify } from 'node:util'
 
 import type { AwesomeToolsGeneratorSchema } from './schema.ts'
 
+import { findTailwindProjects, generateTailwindConfigs } from './tailwind.js'
+
 const asyncExec = promisify(exec)
 
 const getPackageVersion = async (name: string) => {
@@ -48,26 +50,35 @@ export async function toolsGenerator(
 	tree: Tree,
 	options: AwesomeToolsGeneratorSchema
 ) {
+	const tailwindProjects = findTailwindProjects(tree)
+
 	const dependencies = [
+		'@animateicons/react',
 		'@awesome-tools/ui',
 		'@awesome-tools/ui-blocks',
 		'@awesome-tools/utils',
-		'tailwindcss',
-		'tailwind-merge',
-		'tailwind-variants',
+		'@base-ui/react',
+		'button-sounds',
+		'lucide-react',
+		'class-variance-authority',
 		'@dnd-kit/abstract',
 		'@dnd-kit/dom',
 		'@dnd-kit/helpers',
 		'@dnd-kit/react',
 		'@tanstack/react-table',
+		'@tanstack/match-sorter-utils',
 		'date-fns',
 		'react-day-picker',
 		'sonner',
-		'zod'
+		'zod',
+		'cn'
 	]
 
 	const devDependencies = [
 		'@awesome-tools/oxlint',
+		'@awesome-tools/bundle-analyzer',
+		'eslint-plugin-better-tailwindcss',
+		'oxlint-tailwindcss',
 		'@awesome-tools/commitizen',
 		'cz-git',
 		'@commitlint/cli',
@@ -75,11 +86,22 @@ export async function toolsGenerator(
 		'@commitlint/types',
 		'commitlint-config-gitmoji',
 		'husky',
-		'all-contributors-cli',
+		'@all-contributors/cli',
 		'oxlint',
+		'@fisch0920/config',
 		'oxfmt',
-		'@types/node'
+		'tsrs',
+		'@tanstack/devtools-vite',
+		'@tanstack/react-devtools',
+		'@tanstack/react-table-devtools',
+		'@total-typescript/ts-reset',
+		'@types/node',
+		'knip'
 	]
+
+	if (tailwindProjects.length > 0) {
+		devDependencies.push('jiti')
+	}
 
 	const filename = fileURLToPath(import.meta.url)
 	const dirname = path.dirname(filename)
@@ -90,12 +112,17 @@ export async function toolsGenerator(
 	removeDependenciesFromPackageJson(tree, [], ['@types/node'])
 	addDependenciesToPackageJson(tree, depVersions, devDepVersions)
 
-	const pkgJson = readJson(tree, 'package.json')
+	const pkgJson = readJson(tree, 'package.json') as {
+		nx?: { name?: string }
+		name?: string
+		scripts?: Record<string, string>
+	}
+
 	const rootPackage = pkgJson?.nx?.name || pkgJson.name
 
-	updateJson(tree, 'package.json', pkgJson => {
+	updateJson<typeof pkgJson>(tree, 'package.json', pkgJson => {
 		pkgJson.scripts = {
-			...pkgJson.scripts,
+			...pkgJson?.scripts,
 			prepare: 'husky',
 			'contributors:init': 'all-contributors init',
 			'contributors:add': 'all-contributors add',
@@ -104,7 +131,9 @@ export async function toolsGenerator(
 			'format:check': 'bun oxfmt --check',
 			validate: `nx run-many -t format lint test typecheck build --exclude=${rootPackage}`,
 			'validate:affected': `nx affected -t format lint test typecheck build --tui false --exclude=${rootPackage}`,
-			release: 'nx release --first-release --skip-publish'
+			'lint:fix': `nx run-many -t lint:fix --exclude=${rootPackage}`,
+			release: 'nx release --first-release',
+			knip: 'knip'
 		}
 
 		return pkgJson
@@ -114,11 +143,12 @@ export async function toolsGenerator(
 
 	const { exec, dlx } = getPackageManagerCommand()
 	const pm = exec.split(' ')[0].trim()
+
 	if (!pm) {
 		throw new Error('Could not determine package manager.')
 	}
 
-	const resolvedOptions = { ...options, pm, dlx }
+	const resolvedOptions = { ...options, pm, dlx, rootPackage, tailwindProjects }
 
 	const generateOptions = {
 		overwriteStrategy: options.force
@@ -140,6 +170,15 @@ export async function toolsGenerator(
 			path.join(dirname, 'bun-files'),
 			projectRoot,
 			resolvedOptions,
+			generateOptions
+		)
+	}
+
+	if (tailwindProjects.length > 0) {
+		generateTailwindConfigs(
+			tree,
+			tailwindProjects,
+			path.join(dirname, 'project-files'),
 			generateOptions
 		)
 	}

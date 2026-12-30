@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-
 import React from 'react'
 import { fn } from 'storybook/test'
+
+import preview from '#.storybook/preview'
 
 import { Button } from '../primitives/button'
 import {
@@ -20,7 +20,7 @@ import {
 	DropdownMenuTrigger
 } from './dropdown-menu'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Forms/DropdownMenu',
 	component: DropdownMenu,
 	subcomponents: {
@@ -66,19 +66,15 @@ const meta = {
 		modal: true,
 		defaultOpen: false
 	}
-} satisfies Meta<typeof DropdownMenu>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	render: args => (
 		<DropdownMenu {...args}>
 			<DropdownMenuTrigger render={<Button variant="outline" />}>
 				Open
 			</DropdownMenuTrigger>
-			<DropdownMenuContent align="start" className="is-56">
+			<DropdownMenuContent align="start" className="inline-56">
 				<DropdownMenuGroup>
 					<DropdownMenuLabel>My Account</DropdownMenuLabel>
 					<DropdownMenuItem>
@@ -129,9 +125,9 @@ export const Default: Story = {
 			</DropdownMenuContent>
 		</DropdownMenu>
 	)
-}
+})
 
-export const Checkboxes: Story = {
+export const Checkboxes = meta.story({
 	render: function CheckboxesRender(args) {
 		const [showStatusBar, setShowStatusBar] = React.useState<boolean>(true)
 		const [showActivityBar, setShowActivityBar] = React.useState<boolean>(false)
@@ -140,7 +136,7 @@ export const Checkboxes: Story = {
 		return (
 			<DropdownMenu {...args}>
 				<DropdownMenuTrigger render={<Button variant="outline">Open</Button>} />
-				<DropdownMenuContent className="is-56">
+				<DropdownMenuContent className="inline-56">
 					<DropdownMenuGroup>
 						<DropdownMenuLabel>Appearance</DropdownMenuLabel>
 						<DropdownMenuSeparator />
@@ -168,4 +164,4 @@ export const Checkboxes: Story = {
 			</DropdownMenu>
 		)
 	}
-}
+})

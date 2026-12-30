@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '#.storybook/preview'
 
 import { Item, ItemContent, ItemDescription, ItemTitle } from '../display/item'
 import {
@@ -12,7 +12,7 @@ import {
 	SelectValue
 } from './select'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Forms/Select',
 	component: Select,
 	subcomponents: {
@@ -70,11 +70,7 @@ const meta = {
 		}
 	},
 	args: {}
-} satisfies Meta<typeof Select>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 const fruits = [
 	{ value: null, label: 'Select a fruit' },
@@ -85,7 +81,7 @@ const fruits = [
 	{ value: 'pineapple', label: 'Pineapple' }
 ]
 
-export const Default: Story = {
+export const Default = meta.story({
 	render: args => (
 		<Select {...args} items={fruits}>
 			<SelectTrigger aria-label="Select a fruit">
@@ -100,7 +96,7 @@ export const Default: Story = {
 			</SelectContent>
 		</Select>
 	)
-}
+})
 
 const timezones = {
 	'North America': [
@@ -144,10 +140,13 @@ const timezones = {
 
 const items = Object.values(timezones).flat()
 
-export const Scrollable: Story = {
+export const Scrollable = meta.story({
 	render: args => (
 		<Select {...args} items={items}>
-			<SelectTrigger aria-label="timezone" className="is-full max-is-xs">
+			<SelectTrigger
+				aria-label="timezone"
+				className="inline-full max-inline-xs"
+			>
 				<SelectValue>Select a timezone</SelectValue>
 			</SelectTrigger>
 			<SelectContent>
@@ -164,25 +163,27 @@ export const Scrollable: Story = {
 			</SelectContent>
 		</Select>
 	)
-}
+})
 
 const newFruits = [
 	{ label: 'Apple', value: 'apple' },
 	{ label: 'Banana', value: 'banana' },
 	{ label: 'Blueberry', value: 'blueberry' }
 ]
+
 const vegetables = [
 	{ label: 'Carrot', value: 'carrot' },
 	{ label: 'Broccoli', value: 'broccoli' },
 	{ label: 'Spinach', value: 'spinach' }
 ]
+
 const allItems = [
 	{ label: 'Select a fruit', value: null },
 	...newFruits,
 	...vegetables
 ]
 
-export const Groups: Story = {
+export const Groups = meta.story({
 	render: args => (
 		<Select {...args} items={allItems}>
 			<SelectTrigger aria-label="Select a fruit">
@@ -209,9 +210,9 @@ export const Groups: Story = {
 			</SelectContent>
 		</Select>
 	)
-}
+})
 
-export const MultipleSelection: Story = {
+export const MultipleSelection = meta.story({
 	render: args => {
 		const items = [
 			{ label: 'Apple', value: 'apple' },
@@ -225,15 +226,17 @@ export const MultipleSelection: Story = {
 
 		return (
 			<Select defaultValue={[]} items={items} multiple {...args}>
-				<SelectTrigger aria-label="Select fruits" className="w-72">
+				<SelectTrigger aria-label="Select fruits" className="inline-72">
 					<SelectValue>
 						{(value: string[]) => {
 							if (value.length === 0) {
 								return 'Select fruits'
 							}
+
 							if (value.length === 1) {
 								return items.find(item => item.value === value[0])?.label
 							}
+
 							return `${value.length} fruits selected`
 						}}
 					</SelectValue>
@@ -250,9 +253,9 @@ export const MultipleSelection: Story = {
 			</Select>
 		)
 	}
-}
+})
 
-export const FancyOptions: Story = {
+export const FancyOptions = meta.story({
 	render: () => {
 		const plans = [
 			{
@@ -271,7 +274,7 @@ export const FancyOptions: Story = {
 
 		function SelectPlanItem({ plan }: { plan: (typeof plans)[number] }) {
 			return (
-				<Item className="w-full p-0" size="xs">
+				<Item className="p-0 inline-full" size="xs">
 					<ItemContent className="gap-0">
 						<ItemTitle>{plan.name}</ItemTitle>
 						<ItemDescription className="text-xs">
@@ -287,7 +290,10 @@ export const FancyOptions: Story = {
 				defaultValue={plans[0]}
 				itemToStringValue={(plan: (typeof plans)[number]) => plan.name}
 			>
-				<SelectTrigger aria-label="Select a plan" className="h-auto! w-72">
+				<SelectTrigger
+					aria-label="Select a plan"
+					className="block-auto! inline-72"
+				>
 					<SelectValue>
 						{(value: (typeof plans)[number]) => <SelectPlanItem plan={value} />}
 					</SelectValue>
@@ -304,4 +310,4 @@ export const FancyOptions: Story = {
 			</Select>
 		)
 	}
-}
+})

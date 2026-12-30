@@ -1,5 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-
 import {
 	ArrowUpRightIcon,
 	CircleDashedIcon,
@@ -7,8 +5,9 @@ import {
 	PlusIcon
 } from 'lucide-react'
 
-import { Button, InputGroup, InputGroupAddon, InputGroupInput, Kbd } from '#ui'
+import preview from '#.storybook/preview'
 
+import { Button, InputGroup, InputGroupAddon, InputGroupInput, Kbd } from '..'
 import {
 	Empty,
 	EmptyContent,
@@ -18,16 +17,12 @@ import {
 	EmptyTitle
 } from './empty'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Display/Empty',
 	component: Empty
-} satisfies Meta<typeof Empty>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	render: () => (
 		<Empty>
 			<EmptyHeader>
@@ -58,9 +53,9 @@ export const Default: Story = {
 			</EmptyContent>
 		</Empty>
 	)
-}
+})
 
-export const MutedBackground: Story = {
+export const MutedBackground = meta.story({
 	render: () => (
 		<Empty className="bg-muted">
 			<EmptyHeader>
@@ -84,9 +79,9 @@ export const MutedBackground: Story = {
 			</EmptyContent>
 		</Empty>
 	)
-}
+})
 
-export const Border: Story = {
+export const Border = meta.story({
 	render: () => (
 		<Empty className="border">
 			<EmptyHeader>
@@ -97,7 +92,7 @@ export const Border: Story = {
 				</EmptyDescription>
 			</EmptyHeader>
 			<EmptyContent>
-				<InputGroup className="w-3/4">
+				<InputGroup className="inline-3/4">
 					<InputGroupInput placeholder="Try searching for pages..." />
 					<InputGroupAddon>
 						<CircleDashedIcon />
@@ -112,9 +107,9 @@ export const Border: Story = {
 			</EmptyContent>
 		</Empty>
 	)
-}
+})
 
-export const Icon: Story = {
+export const Icon = meta.story({
 	render: () => (
 		<Empty className="border">
 			<EmptyHeader>
@@ -135,4 +130,4 @@ export const Icon: Story = {
 			</EmptyContent>
 		</Empty>
 	)
-}
+})

@@ -1,5 +1,11 @@
-import type { Column, ColumnSort } from '@tanstack/react-table'
+import type { Column, ColumnSort, RowData } from '@tanstack/react-table'
 
+import { useIconHover } from '@animateicons/react'
+import { ArrowDownAZIcon } from '@animateicons/react/lucide/arrow-down-a-z-icon'
+import { ArrowDownZAIcon } from '@animateicons/react/lucide/arrow-down-z-a-icon'
+import { ChevronsUpDownIcon } from '@animateicons/react/lucide/chevrons-up-down-icon'
+import { GripVerticalIcon } from '@animateicons/react/lucide/grip-vertical-icon'
+import { Trash2Icon } from '@animateicons/react/lucide/trash-2-icon'
 import {
 	Button,
 	Command,
@@ -12,7 +18,6 @@ import {
 	DropdownMenuCheckboxItem,
 	DropdownMenuContent,
 	DropdownMenuTrigger,
-	InputGroupAddon,
 	Popover,
 	PopoverContent,
 	PopoverTrigger
@@ -20,41 +25,35 @@ import {
 import { RestrictToVerticalAxis } from '@dnd-kit/abstract/modifiers'
 import { RestrictToElement } from '@dnd-kit/dom/modifiers'
 import { useSortable } from '@dnd-kit/react/sortable'
-import {
-	ArrowDownAZ,
-	ArrowDownZA,
-	ChevronsUpDown,
-	GripVertical,
-	SearchIcon,
-	Trash2
-} from 'lucide-react'
 import React from 'react'
 
-import { useDataGrid } from '#blocks'
+import { type DataGridFeatures,useDataGrid} from '#blocks';
 
-export default function SortableFilterRow<TData>({
+const SORTABLE_MODIFIERS = [
+	RestrictToVerticalAxis,
+	RestrictToElement.configure({
+		element: operation => operation.source?.element?.parentElement ?? null
+	})
+]
+
+export default function SortableFilterRow<TData extends RowData>({
 	index,
 	sort,
 	trigger,
 	columns,
-	parentRef,
 	...props
 }: React.ComponentProps<'li'> & {
 	index: number
 	sort: ColumnSort
 	trigger: string
-	parentRef: React.RefObject<HTMLUListElement | null>
-	columns: (Column<TData, unknown> & { label: string })[]
+	columns: (Column<DataGridFeatures, TData> & { label: string })[]
 }) {
-	const { table } = useDataGrid<TData>()
+	const table = useDataGrid()
 
 	const { ref, handleRef } = useSortable({
 		id: sort.id,
 		index,
-		modifiers: [
-			RestrictToVerticalAxis,
-			RestrictToElement.configure({ element: parentRef.current })
-		]
+		modifiers: SORTABLE_MODIFIERS
 	})
 
 	const updateSortingRow = React.useCallback(
@@ -81,24 +80,26 @@ export default function SortableFilterRow<TData>({
 		{ label: 'Desc', value: 'desc' }
 	]
 
+	const { ref: iconHoverRef, triggerProps } = useIconHover({ trigger: 'hover' })
+
 	return (
 		<li {...props} className="flex gap-4" ref={ref}>
 			<Popover>
 				<PopoverTrigger
 					render={
-						<Button className="min-w-40 justify-between" variant="outline">
+						<Button
+							className="justify-between min-inline-40"
+							variant="outline"
+							{...triggerProps}
+						>
 							<span className="truncate">{trigger}</span>
-							<ChevronsUpDown className="opacity-50" />
+							<ChevronsUpDownIcon className="opacity-50" ref={iconHoverRef} />
 						</Button>
 					}
 				/>
-				<PopoverContent className="min-w-40 p-0">
+				<PopoverContent className="p-0 min-inline-40">
 					<Command>
-						<CommandInput placeholder="Search columns...">
-							<InputGroupAddon>
-								<SearchIcon className="size-4 shrink-0 opacity-50" />
-							</InputGroupAddon>
-						</CommandInput>
+						<CommandInput placeholder="Search columns..." />
 						<CommandList>
 							<CommandEmpty>No columns found.</CommandEmpty>
 							<CommandGroup>
@@ -121,9 +122,9 @@ export default function SortableFilterRow<TData>({
 			<DropdownMenu>
 				<DropdownMenuTrigger
 					render={
-						<Button className="min-w-20" variant="outline">
+						<Button className="min-inline-20" variant="outline">
 							{sort.desc ? 'Desc' : 'Asc'}
-							{sort.desc ? <ArrowDownZA /> : <ArrowDownAZ />}
+							{sort.desc ? <ArrowDownZAIcon /> : <ArrowDownAZIcon />}
 						</Button>
 					}
 				/>
@@ -143,21 +144,21 @@ export default function SortableFilterRow<TData>({
 			</DropdownMenu>
 
 			<Button
-				className="size-8 shrink-0 rounded"
+				className="shrink-0 rounded-sm block-8 inline-8"
 				onClick={removeSortingRow}
 				size="icon-sm"
 				variant="outline"
 			>
-				<Trash2 />
+				<Trash2Icon />
 			</Button>
 
 			<Button
-				className="size-8 shrink-0 rounded"
+				className="shrink-0 rounded-sm block-8 inline-8"
 				ref={handleRef}
 				size="icon-sm"
 				variant="outline"
 			>
-				<GripVertical />
+				<GripVerticalIcon isAnimated={false} />
 			</Button>
 		</li>
 	)

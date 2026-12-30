@@ -1,0 +1,14 @@
+{
+	"version": "0.0.1",
+	"configurations": [
+		{
+			"name": "ui-blocks-storybook",
+			"runtimeExecutable": "sh",
+			"runtimeArgs": [
+				"-c",
+				"cd packages/ui-blocks && npx storybook dev -p 6006 --no-open --ci"
+			],
+			"port": 6006
+		}
+	]
+}

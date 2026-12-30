@@ -1,0 +1,17 @@
+{
+	"name": "@awesome-tools/vite-plugin",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Shared Vite build plugin for Awesome Tools libraries",
+	"type": "module",
+	"exports": {
+		".": "./index.ts"
+	},
+	"peerDependencies": {
+		"vite": "^8.4.6"
+	},
+	"nx": {
+		"name": "vite-plugin",
+		"tags": ["scope:shared", "type:tool"]
+	}
+}

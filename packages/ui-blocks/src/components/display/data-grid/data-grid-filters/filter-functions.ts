@@ -1,11 +1,14 @@
-import type { Row } from '@tanstack/react-table'
+import type { Row, RowData } from '@tanstack/react-table'
 
+import { rankItem } from '@tanstack/match-sorter-utils'
 import { isAfter, isBefore, isEqual } from 'date-fns'
 
+import type { DataGridFeatures } from '../data-grid'
+
 import {
+	type DataGridActionableCell,
+	type DataGridCell,
 	DATA_GRID_CELL,
-	DataGridActionableCell,
-	DataGridCell,
 	type FilterValue,
 	isDataGridActionableCell
 } from './filters'
@@ -15,6 +18,34 @@ export const isEmpty = (value: unknown) =>
 	value === undefined ||
 	value === '' ||
 	(Array.isArray(value) && value.filter(Boolean).length === 0)
+
+const stringifyFilterValue = (value: unknown): string => {
+	if (typeof value === 'string') {
+		return value
+	}
+
+	if (
+		typeof value === 'number' ||
+		typeof value === 'boolean' ||
+		typeof value === 'bigint'
+	) {
+		return String(value)
+	}
+
+	if (value instanceof Date) {
+		return value.toISOString()
+	}
+
+	if (Array.isArray(value)) {
+		return value.map(stringifyFilterValue).join(',')
+	}
+
+	if (value && typeof value === 'object') {
+		return JSON.stringify(value) ?? ''
+	}
+
+	return ''
+}
 
 const areEqual = (
 	cellValue: unknown,
@@ -55,9 +86,9 @@ const areDatesInRange = (cellDate: Date, range: { from: Date; to: Date }) => {
 	)
 }
 
-export function dataGridFilterFn<TData>(
+export function dataGridFilterFn<TData extends RowData>(
 	cellType: DataGridCell,
-	row: Row<TData>,
+	unknownRow: unknown,
 	columnId: string,
 	valueFromFilter: unknown
 ) {
@@ -65,6 +96,7 @@ export function dataGridFilterFn<TData>(
 		return true
 	}
 
+	const row = unknownRow as Row<DataGridFeatures, TData>
 	const cellValue = row.getValue(columnId)
 
 	const { operator, value: filterValue } = valueFromFilter as FilterValue
@@ -97,16 +129,13 @@ export function dataGridFilterFn<TData>(
 		return !areEqual(cellValue, filterValue, true)
 	}
 
-	if (operator === 'matchRegex') {
-		return new RegExp(filterValue as string).test(String(cellValue))
-	}
-
-	if (operator === 'notMatchRegex') {
-		return !new RegExp(filterValue as string).test(String(cellValue))
-	}
-
 	if (isDataGridActionableCell(cellType)) {
-		return filterFunctions[cellType]?.(cellValue, valueFromFilter)
+		return (
+			filterFunctions[cellType] as (
+				cellValue: unknown,
+				valueFromFilter: unknown
+			) => boolean
+		)?.(cellValue, valueFromFilter) as boolean
 	}
 
 	return false
@@ -116,13 +145,28 @@ function dataGridTextFilterFn(
 	cellValue: unknown,
 	valueFromFilter: FilterValue
 ) {
-	const { operator, value: filterValue } = valueFromFilter as FilterValue
+	const { operator, value: filterValue } = valueFromFilter
 
 	const cellValueStr =
 		typeof cellValue === 'string' ? cellValue : String(cellValue)
 
 	const filterValueStr =
-		typeof filterValue === 'string' ? filterValue : String(filterValue)
+		typeof filterValue === 'string'
+			? filterValue
+			: stringifyFilterValue(filterValue)
+
+	if (operator === 'matchRegex') {
+		return new RegExp(filterValue as string).test(String(cellValue))
+	}
+
+	if (operator === 'notMatchRegex') {
+		return !new RegExp(filterValue as string).test(String(cellValue))
+	}
+
+	if (operator === 'fuzzy') {
+		const itemRank = rankItem(cellValueStr, filterValueStr)
+		return itemRank.passed
+	}
 
 	if (operator === 'contains') {
 		return cellValueStr.toLowerCase().includes(filterValueStr.toLowerCase())
@@ -179,7 +223,7 @@ function dataGridNumberFilterFn(
 	cellValue: unknown,
 	valueFromFilter: FilterValue
 ) {
-	const { operator, value: filterValue } = valueFromFilter as FilterValue
+	const { operator, value: filterValue } = valueFromFilter
 	const cellValueNum = Number(cellValue)
 
 	if (operator === 'lt') {
@@ -223,7 +267,7 @@ function dataGridSelectFilterFn(
 	cellValue: unknown,
 	valueFromFilter: FilterValue
 ) {
-	const { operator, value } = valueFromFilter as FilterValue
+	const { operator, value } = valueFromFilter
 
 	const filterValue = value as unknown[]
 
@@ -236,6 +280,7 @@ function dataGridSelectFilterFn(
 	}
 
 	const cellValueArray = Array.isArray(cellValue) ? cellValue : [cellValue]
+
 	if (operator === 'hasAllOf') {
 		return filterValue.every(filterVal =>
 			cellValueArray.some(
@@ -252,7 +297,7 @@ function dataGridMultiSelectFilterFn(
 	cellValue: unknown,
 	valueFromFilter: FilterValue
 ) {
-	const { operator, value } = valueFromFilter as FilterValue
+	const { operator, value } = valueFromFilter
 
 	const filterValue = value as unknown[]
 	const cellValueArray = Array.isArray(cellValue) ? cellValue : [cellValue]
@@ -276,11 +321,13 @@ function dataGridDateFilterFn(
 	cellValue: unknown,
 	valueFromFilter: FilterValue
 ) {
-	const { operator, value } = valueFromFilter as FilterValue
+	const { operator, value } = valueFromFilter
 
 	const cellDate =
 		cellValue instanceof Date ? cellValue : new Date(String(cellValue))
-	const filterDate = value instanceof Date ? value : new Date(String(value))
+
+	const filterDate =
+		value instanceof Date ? value : new Date(stringifyFilterValue(value))
 
 	if (operator === 'isBefore') {
 		return isBefore(cellDate, filterDate)
@@ -313,7 +360,7 @@ function dataGridCheckboxFilterFn(
 	cellValue: unknown,
 	valueFromFilter: FilterValue
 ) {
-	const { operator } = valueFromFilter as FilterValue
+	const { operator } = valueFromFilter
 
 	if (operator === 'isChecked') {
 		return cellValue === true
@@ -326,7 +373,10 @@ function dataGridCheckboxFilterFn(
 	return false
 }
 
-const filterFunctions: Record<DataGridActionableCell, Function> = {
+const filterFunctions: Record<
+	DataGridActionableCell,
+	(cellValue: unknown, valueFromFilter: FilterValue) => boolean
+> = {
 	[DATA_GRID_CELL.String]: dataGridTextFilterFn,
 	[DATA_GRID_CELL.Number]: dataGridNumberFilterFn,
 	[DATA_GRID_CELL.Select]: dataGridSelectFilterFn,

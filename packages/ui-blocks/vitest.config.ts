@@ -2,16 +2,22 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import react from '@vitejs/plugin-react'
 import { playwright } from '@vitest/browser-playwright'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 
-const dirname =
-	typeof __dirname !== 'undefined'
-		? __dirname
-		: path.dirname(fileURLToPath(import.meta.url))
+const dirname = import.meta.dirname
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
+	resolve: {
+		alias: {
+			'@awesome-tools/ui/styles.css': path.resolve(
+				dirname,
+				'../ui/src/styles.css'
+			),
+			'@awesome-tools/ui': path.resolve(dirname, '../ui/src/index.ts'),
+			'@awesome-tools/utils': path.resolve(dirname, '../utils/src/index.ts')
+		}
+	},
 	plugins: [
 		react(),
 		// The plugin will run tests for the stories defined in your Storybook config

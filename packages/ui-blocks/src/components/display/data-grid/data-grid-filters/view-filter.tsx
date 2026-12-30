@@ -1,3 +1,4 @@
+import { ToggleRightIcon } from '@animateicons/react/lucide/toggle-right-icon'
 import {
 	Button,
 	Command,
@@ -6,17 +7,20 @@ import {
 	CommandInput,
 	CommandItem,
 	CommandList,
-	InputGroupAddon,
 	Popover,
 	PopoverContent,
 	PopoverTrigger
 } from '@awesome-tools/ui'
-import { SearchIcon, Settings2 } from 'lucide-react'
 
 import { useDataGrid } from '../data-grid'
+import useDataGridSubscription from '../use-data-grid-subscription'
 
-export function ViewFilter<TData>() {
-	const { table } = useDataGrid<TData>()
+export function ViewFilter() {
+	'use no memo'
+
+	const table = useDataGrid()
+
+	useDataGridSubscription('columnVisibility', 'columnOrder')
 	const columns = table.getAllLeafColumns()
 
 	return (
@@ -24,23 +28,23 @@ export function ViewFilter<TData>() {
 			<PopoverTrigger
 				render={
 					<Button
-						aria-label="Toggle columns"
+						aria-label="View columns"
 						className="justify-between font-normal"
 						variant="outline"
 					>
-						<Settings2 className="text-muted-foreground" />
+						<ToggleRightIcon className="text-muted-foreground" />
 						View
 					</Button>
 				}
 			/>
 
-			<PopoverContent align="start" className="w-45 p-0">
+			<PopoverContent
+				align="start"
+				aria-label="Column visibility"
+				className="p-0"
+			>
 				<Command>
-					<CommandInput placeholder="Search columns...">
-						<InputGroupAddon>
-							<SearchIcon className="size-4 shrink-0 opacity-50" />
-						</InputGroupAddon>
-					</CommandInput>
+					<CommandInput placeholder="Search columns..." />
 					<CommandList>
 						<CommandEmpty>No columns found.</CommandEmpty>
 						<CommandGroup>

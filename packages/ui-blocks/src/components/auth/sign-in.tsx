@@ -1,7 +1,14 @@
 import type React from 'react'
 
 import { Button, FieldGroup, FieldLabel } from '@awesome-tools/ui'
-import { type Dict, z } from '@awesome-tools/utils'
+import {
+	type Dict,
+	minLower,
+	minNumber,
+	minSymbol,
+	minUpper
+} from '@awesome-tools/utils'
+import * as z from 'zod/v4'
 
 import type { FormValue, UseFormProps } from '#blocks/hooks'
 
@@ -19,10 +26,12 @@ const signinDataSchema: z.ZodObject<Dict<string, z.ZodType<FormValue>>> =
 		password: z
 			.string()
 			.min(8, 'Password must be at least 8 characters long')
-			.minLower(1, 'Password must contain at least 1 lowercase letter')
-			.minNumber(1, 'Password must contain at least 1 number')
-			.minSymbol(1, 'Password must contain at least 1 special character')
-			.minUpper(1, 'Password must contain at least 1 uppercase letter')
+			.check(
+				minLower(1, 'Password must contain at least 1 lowercase letter'),
+				minNumber(1, 'Password must contain at least 1 number'),
+				minSymbol(1, 'Password must contain at least 1 special character'),
+				minUpper(1, 'Password must contain at least 1 uppercase letter')
+			)
 	})
 
 const defaultSigninValues: Dict<string, FormValue> = {
@@ -79,7 +88,7 @@ function SigninForm({
 					</PasswordField>
 				</div>
 				<FormBuilder.Submit>
-					<Button className="w-full">Login</Button>
+					<Button className="inline-full">Login</Button>
 				</FormBuilder.Submit>
 			</FieldGroup>
 		)

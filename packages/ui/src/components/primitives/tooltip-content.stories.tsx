@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '#.storybook/preview';
 
 import { Button } from './button'
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Primitives/Tooltip/TooltipContent',
 	component: TooltipContent,
 	argTypes: {
@@ -45,13 +45,9 @@ const meta = {
 			}
 		}
 	}
-} satisfies Meta<typeof TooltipContent>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	render: args => (
 		<Tooltip>
 			<TooltipTrigger render={<Button variant="outline">Hover</Button>} />
@@ -60,9 +56,9 @@ export const Default: Story = {
 			</TooltipContent>
 		</Tooltip>
 	)
-}
+})
 
-export const Sides: Story = {
+export const Sides = meta.story({
 	render: args => (
 		<div className="flex flex-col gap-15">
 			{['top', 'right', 'bottom', 'left'].map(side => (
@@ -84,9 +80,9 @@ export const Sides: Story = {
 			))}
 		</div>
 	)
-}
+})
 
-export const States: Story = {
+export const States = meta.story({
 	render: args => (
 		<div className="flex items-end gap-4">
 			<Tooltip defaultOpen={true}>
@@ -108,4 +104,4 @@ export const States: Story = {
 			</Tooltip>
 		</div>
 	)
-}
+})

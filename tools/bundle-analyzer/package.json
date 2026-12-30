@@ -1,0 +1,79 @@
+{
+	"name": "@awesome-tools/bundle-analyzer",
+	"version": "0.0.1",
+	"description": "NX bundle analyzer plugin for everyone 📸",
+	"homepage": "https://github.com/basantech89/awesome-tools#readme",
+	"bugs": {
+		"url": "https://github.com/basantech89/awesome-tools/issues"
+	},
+	"license": "ISC",
+	"author": "Basant Soni <basantech89@gmail.com> (https://basant.netlify.app/)",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/basantech89/awesome-tools.git"
+	},
+	"files": [
+		"dist",
+		"!**/*.tsbuildinfo"
+	],
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		"./package.json": "./package.json",
+		".": {
+			"@awesome-tools/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"default": "./dist/index.js"
+		}
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"dependencies": {
+		"rollup-plugin-bundle-stats": "^4.23.1",
+		"tslib": "^2.3.0"
+	},
+	"peerDependencies": {
+		"vite": "^8.3.5"
+	},
+	"nx": {
+		"name": "bundle-analyzer",
+		"targets": {
+			"build": {
+				"executor": "@nx/js:tsc",
+				"outputs": [
+					"{options.outputPath}"
+				],
+				"options": {
+					"outputPath": "tools/bundle-analyzer/dist",
+					"main": "tools/bundle-analyzer/src/index.ts",
+					"tsConfig": "tools/bundle-analyzer/tsconfig.lib.json",
+					"rootDir": "tools/bundle-analyzer/src",
+					"generatePackageJson": false,
+					"assets": [
+						{
+							"input": "./tools/bundle-analyzer/src",
+							"glob": "**/!(*.ts|*.mts)",
+							"output": "."
+						},
+						{
+							"input": "./tools/bundle-analyzer/src",
+							"glob": "**/*.d.ts",
+							"output": "."
+						}
+					]
+				}
+			}
+		},
+		"tags": [
+			"awesome-tools",
+			"bundle",
+			"analyze",
+			"bundle-analyzer",
+			"scope:shared",
+			"type:utils"
+		]
+	}
+}

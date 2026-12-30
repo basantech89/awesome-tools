@@ -11,7 +11,11 @@
 		"types": ["node"]
 	},
 	"include": ["src/**/*.ts"],
-	"references": [],
+	"references": [
+		{
+			"path": "../../tools/vite-plugin"
+		}
+	],
 	"exclude": [
 		"vite.config.ts",
 		"vite.config.mts",

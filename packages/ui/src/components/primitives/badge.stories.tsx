@@ -1,6 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import type { VariantProps } from 'tailwind-variants'
-
+import type { VariantProps } from 'class-variance-authority'
 import {
 	AtSign,
 	Bell,
@@ -11,6 +9,8 @@ import {
 	MessageCircle,
 	X
 } from 'lucide-react'
+
+import preview from '#.storybook/preview'
 
 import { Badge, type badgeVariants } from './badge'
 import { Button } from './button'
@@ -26,7 +26,7 @@ const variants: NonNullable<BadgeVariants['variant']>[] = [
 	'destructive'
 ]
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Primitives/Badge',
 	component: Badge,
 	argTypes: {
@@ -40,19 +40,15 @@ const meta = {
 			}
 		}
 	}
-} satisfies Meta<typeof Badge>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	args: {
 		children: 'Badge'
 	}
-}
+})
 
-export const Variants: Story = {
+export const Variants = meta.story({
 	render: args => (
 		<div className="flex flex-wrap gap-4">
 			{variants.map(variant => (
@@ -62,11 +58,11 @@ export const Variants: Story = {
 			))}
 		</div>
 	)
-}
+})
 
-export const Status: Story = {
+export const Status = meta.story({
 	render: () => (
-		<div className="flex w-full flex-wrap justify-center gap-2">
+		<div className="flex flex-wrap justify-center gap-2 inline-full">
 			<Badge className="gap-2" variant="secondary">
 				<CircleDashed /> Todo
 			</Badge>
@@ -81,16 +77,15 @@ export const Status: Story = {
 			</Badge>
 		</div>
 	)
-}
+})
 
-export const Image: Story = {
+export const Image = meta.story({
 	render: () => (
-		<div className="flex w-full flex-wrap justify-center gap-2">
+		<div className="flex flex-wrap justify-center gap-2 inline-full">
 			<Badge className="rounded-full ps-0.75" variant="outline">
-				{/** biome-ignore lint/performance/noImgElement: This is just for the example */}
 				<img
 					alt="shadcn"
-					className="h-5 w-5 rounded-full"
+					className="rounded-full block-5 inline-5"
 					height={20}
 					src="https://github.com/shadcn.png"
 					width={20}
@@ -102,7 +97,7 @@ export const Image: Story = {
 				{/** biome-ignore lint/performance/noImgElement: This is just for the example */}
 				<img
 					alt="shadcn"
-					className="h-5 w-5 rounded-full"
+					className="rounded-full block-5 inline-5"
 					height={20}
 					src="https://github.com/shadcn.png"
 					width={20}
@@ -110,53 +105,100 @@ export const Image: Story = {
 			</Badge>
 		</div>
 	)
-}
+})
 
-export const Indicator: Story = {
+export const Indicator = meta.story({
 	render: () => (
-		<div className="flex w-full flex-wrap justify-center gap-6">
-			<Button
-				aria-label="notification indicator"
-				className="relative"
-				size="icon"
-				variant="outline"
-			>
-				<Bell />
-				<Badge indicator="outset" variant="destructive" />
-			</Button>
-			<Button
-				aria-label="notification indicator"
-				className="relative"
-				size="icon"
-				variant="outline"
-			>
-				<Bell />
-				<Badge indicator="outset" variant="destructive">
-					5
-				</Badge>
-			</Button>
-			<Button
-				aria-label="notification indicator"
-				className="relative"
-				size="icon"
-				variant="outline"
-			>
-				<Mail />
-				<Badge indicator="outset" variant="destructive">
-					99+
-				</Badge>
-			</Button>
-			<Button
-				aria-label="notification indicator"
-				className="relative"
-				size="icon"
-				variant="outline"
-			>
-				<MessageCircle />
-				<Badge indicator="outset" variant="destructive">
-					<AtSign className="size-3" />
-				</Badge>
-			</Button>
+		<div className="flex flex-col gap-15">
+			<div className="flex flex-wrap justify-center gap-6 inline-full">
+				<Button
+					aria-label="notification indicator"
+					className="relative"
+					size="icon"
+					variant="outline"
+				>
+					<Bell />
+					<Badge indicator="outset" variant="destructive" />
+				</Button>
+				<Button
+					aria-label="notification indicator"
+					className="relative"
+					size="icon"
+					variant="outline"
+				>
+					<Bell />
+					<Badge indicator="outset" variant="destructive">
+						5
+					</Badge>
+				</Button>
+				<Button
+					aria-label="notification indicator"
+					className="relative"
+					size="icon"
+					variant="outline"
+				>
+					<Mail />
+					<Badge indicator="outset" variant="destructive">
+						99+
+					</Badge>
+				</Button>
+				<Button
+					aria-label="notification indicator"
+					className="relative"
+					size="icon"
+					variant="outline"
+				>
+					<MessageCircle />
+					<Badge indicator="outset" variant="destructive">
+						<AtSign className="block-3 inline-3" />
+					</Badge>
+				</Button>
+			</div>
+
+			<div className="flex flex-wrap justify-center gap-6 inline-full">
+				<Button
+					aria-label="notification indicator"
+					className="relative"
+					size="icon"
+					variant="outline"
+				>
+					<Bell />
+					<Badge indicator="inset" variant="destructive" />
+				</Button>
+				<Button
+					aria-label="notification indicator"
+					className="relative"
+					size="icon"
+					variant="outline"
+				>
+					<Bell />
+					<Badge indicator="inset" variant="destructive">
+						5
+					</Badge>
+				</Button>
+				<Button
+					aria-label="notification indicator"
+					className="relative"
+					size="icon"
+					variant="outline"
+				>
+					<Mail />
+					<Badge indicator="inset" variant="destructive">
+						99+
+					</Badge>
+				</Button>
+				<Button
+					aria-label="notification indicator"
+					className="relative"
+					size="icon"
+					variant="outline"
+				>
+					<MessageCircle />
+					<Badge indicator="inset" variant="destructive">
+						<AtSign className="block-3 inline-3" />
+					</Badge>
+				</Button>
+			</div>
 		</div>
 	)
-}
+})

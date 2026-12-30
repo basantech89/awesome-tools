@@ -1,3 +1,5 @@
+import React from 'react'
+
 import {
 	Badge,
 	Button,
@@ -7,21 +9,27 @@ import {
 	TypographyH5,
 	TypographyMuted
 } from '@awesome-tools/ui'
-import { ListFilter, Trash2 } from 'lucide-react'
-import React from 'react'
+
+import { ListFilterIcon } from '@animateicons/react/lucide/list-filter-icon'
+import { Trash2Icon } from '@animateicons/react/lucide/trash-2-icon'
+
+import type { FilterValue } from '../filters'
 
 import { useDataGrid } from '../../data-grid'
+import useDataGridSubscription from '../../use-data-grid-subscription'
 import {
 	BasicColumnFilterActions,
 	ColumnFilterSlot
 } from '../column-filter-actions'
-import { FilterValue } from '../filters'
-import ColumnFilterRow, { ColumnFilterRowFilter } from './column-filter-row'
+import {
+	ColumnFilterRow,
+	type ColumnFilterRowFilter
+} from './column-filter-row'
 
-export function ColumnsFilter<TData>() {
-	const { table } = useDataGrid<TData>()
+export function ColumnFilter() {
+	const table = useDataGrid()
 
-	const { columnFilters } = table.getState()
+	const { columnFilters } = useDataGridSubscription('columnFilters')
 	const columns = table.getAllLeafColumns()
 
 	const { availableColumns, columnsMap } = React.useMemo(() => {
@@ -46,7 +54,6 @@ export function ColumnsFilter<TData>() {
 	}, [columns, columnFilters])
 
 	const availableColumnsRef = React.useRef(availableColumns)
-	availableColumnsRef.current = availableColumns
 
 	const getAvailableColumns = React.useCallback(
 		() => availableColumnsRef.current,
@@ -57,7 +64,8 @@ export function ColumnsFilter<TData>() {
 		const firstAvailableColumn = availableColumns[0]
 		const filters = firstAvailableColumn.getFilters()
 
-		table.resetAdvancedColumnFilters()
+		table.resetColumnAdvancedFilters()
+
 		table.setColumnFilters(prev => [
 			...prev,
 			{
@@ -98,11 +106,11 @@ export function ColumnsFilter<TData>() {
 						className="justify-between font-normal"
 						variant="outline"
 					>
-						<ListFilter className="text-muted-foreground size-3" />
+						<ListFilterIcon className="text-muted-foreground [&_svg]:block-3! [&_svg]:inline-3!" />
 						Filter
 						{columnFilters.length > 0 && (
 							<Badge
-								className="h-[18.24px] rounded-[3.2px] px-[5.12px] font-mono text-[10.4px] font-normal"
+								className="rounded-[3.5px] px-[5.12px] font-mono text-[10.4px] font-normal block-[18.24px]"
 								variant="outline"
 							>
 								{columnFilters.length}
@@ -111,11 +119,7 @@ export function ColumnsFilter<TData>() {
 					</Button>
 				}
 			/>
-			<PopoverContent
-				align="start"
-				side="inline-end"
-				className="w-fit max-w-[70vw]"
-			>
+			<PopoverContent align="start" side="inline-end" className="inline-fit">
 				<div className="flex flex-col gap-1">
 					<TypographyH5>
 						{columnFilters.length > 0 ? 'Filters' : 'No filters applied'}
@@ -125,13 +129,13 @@ export function ColumnsFilter<TData>() {
 						rows
 					</TypographyMuted>
 					{columnFilters.length > 0 && (
-						<ul className="flex max-h-[30vh] flex-col gap-2 overflow-y-auto pt-2">
+						<ul className="flex flex-col gap-2 overflow-y-auto pbs-2 max-block-[30vh]">
 							{columnFilters.map(filter => (
 								<li key={filter.id} className="flex flex-col gap-4 md:flex-row">
 									<BasicColumnFilterActions
 										filter={filter as ColumnFilterRowFilter}
 									>
-										<ColumnFilterRow<TData>
+										<ColumnFilterRow
 											slot={ColumnFilterSlot.BASIC}
 											getAvailableColumns={getAvailableColumns}
 											column={columnsMap[filter.id]}
@@ -139,20 +143,20 @@ export function ColumnsFilter<TData>() {
 										/>
 									</BasicColumnFilterActions>
 									<Button
-										className="rounded"
+										className="rounded-sm"
 										data-filter-id={filter.id}
 										onClick={removeFilterRow}
 										size="icon-sm"
 										variant="outline"
 									>
-										<Trash2 />
+										<Trash2Icon />
 									</Button>
 								</li>
 							))}
 						</ul>
 					)}
 				</div>
-				<div className="mt-2 flex gap-4">
+				<div className="mbs-2 flex gap-4">
 					<Button
 						disabled={availableColumns.length === 0}
 						onClick={triggerFilter}

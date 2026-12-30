@@ -9,21 +9,22 @@ import { fileURLToPath } from 'node:url'
 function addSignedOffByTrailer(commitMessage: string) {
 	try {
 		const authorIdentity = execSync('git var GIT_AUTHOR_IDENT', {
-			encoding: 'utf-8'
+			encoding: 'utf8'
 		}).trim()
 
 		const sobLine = authorIdentity.replace(/^(.*>).*$/, 'Signed-off-by: $1')
+
 		const modifiedMessage = execSync(
 			`git interpret-trailers --if-missing add --trailer "${sobLine}"`,
-			{ input: commitMessage, encoding: 'utf-8' }
+			{ input: commitMessage, encoding: 'utf8' }
 		)
 
 		return modifiedMessage.trim()
-	} catch (error) {
-		if (error instanceof Error) {
-			console.error('Failed to add Signed-off-by trailer:', error.message)
+	} catch (err) {
+		if (err instanceof Error) {
+			console.error('Failed to add Signed-off-by trailer:', err.message)
 		} else {
-			console.error('Error', error)
+			console.error('Error', err)
 		}
 
 		return commitMessage
@@ -33,21 +34,28 @@ function addSignedOffByTrailer(commitMessage: string) {
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-async function readJsonFile(filePath: string) {
-	const data = await readFile(filePath, 'utf-8')
-	return JSON.parse(data)
+async function readJsonFile<
+	T extends { workspaces?: string[]; name?: string; nx?: { name?: string } }
+>(filePath: string) {
+	const data = await readFile(filePath, 'utf8')
+	return JSON.parse(data) as T
 }
 
 const rootPkgJson = await readJsonFile(path.join(dirname, './package.json'))
-const workspaces: string[] = rootPkgJson.workspaces || []
-const packages = []
 
-for await (const workspace of glob(workspaces)) {
-	const packageJsonPath = path.join(dirname, workspace, 'package.json')
-	const json = await readJsonFile(packageJsonPath)
+const workspaces: string[] = rootPkgJson?.workspaces || []
+const packages: string[] = []
+
+const manifests = workspaces.map(workspace =>
+	path.posix.join(workspace, 'package.json')
+)
+
+for await (const manifest of glob(manifests, { cwd: dirname })) {
+	const json = await readJsonFile(path.join(dirname, manifest))
 	let packageName = json?.nx?.name
+
 	if (!packageName) {
-		packageName = json?.name.split('/').pop()
+		packageName = json?.name?.split?.('/')?.pop()
 	}
 
 	if (packageName) {
@@ -61,6 +69,9 @@ export const scopes = [
 	},
 	{
 		name: 'ci'
+	},
+	{
+		name: 'root'
 	},
 	{
 		name: 'test'
@@ -90,7 +101,7 @@ export const types = [
 	},
 	{
 		value: 'hotfix',
-		name: '🚑️hotfix:\tCritical hotfix',
+		name: '🚑️ hotfix:\tCritical hotfix',
 		emoji: '🚑️'
 	},
 	{
@@ -110,7 +121,7 @@ export const types = [
 	},
 	{
 		value: 'perf',
-		name: '⚡️perf:\tCode change that improves performance',
+		name: '⚡️ perf:\tCode change that improves performance',
 		emoji: '⚡️'
 	},
 	{

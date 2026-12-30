@@ -1,5 +1,6 @@
 'use client'
 
+import { ArrowDownUpIcon } from '@animateicons/react/lucide/arrow-down-up-icon'
 import {
 	Badge,
 	Button,
@@ -11,21 +12,17 @@ import {
 } from '@awesome-tools/ui'
 import { move } from '@dnd-kit/helpers'
 import { DragDropProvider } from '@dnd-kit/react'
-import { ArrowDownUp } from 'lucide-react'
 import React from 'react'
 
 import { useDataGrid } from '../../data-grid'
+import useDataGridSubscription from '../../use-data-grid-subscription'
 import SortableFilterRow from './sortable-filter-row'
 
-export function SortFilter<TData>(
-	props: React.ComponentProps<typeof PopoverTrigger>
-) {
-	const { table } = useDataGrid<TData>()
+export function SortFilter(props: React.ComponentProps<typeof PopoverTrigger>) {
+	const table = useDataGrid()
 	const columns = table.getAllLeafColumns()
 
-	const listRef = React.useRef<HTMLUListElement>(null)
-
-	const sorting = table.getState().sorting
+	const { sorting } = useDataGridSubscription('sorting')
 	const sortingIds = new Set(sorting.map(s => s.id))
 
 	const sortingColumns = columns.filter(column => column.getCanSort())
@@ -43,6 +40,7 @@ export function SortFilter<TData>(
 
 	const addSortingRow = () => {
 		const firstAvailableColumn = availableColumns[0]
+
 		if (!firstAvailableColumn) {
 			return
 		}
@@ -68,11 +66,11 @@ export function SortFilter<TData>(
 						className="justify-between font-normal"
 						variant="outline"
 					>
-						<ArrowDownUp className="text-muted-foreground" />
+						<ArrowDownUpIcon className="text-muted-foreground" />
 						Sort
 						{sorting.length > 0 && (
 							<Badge
-								className="h-[18.24px] rounded-[3.2px] px-[5.12px] font-mono text-[10.4px] font-normal"
+								className="rounded-md px-[5.12px] font-mono text-[10.4px] font-normal block-[18.24px]"
 								variant="outline"
 							>
 								{sorting.length}
@@ -81,7 +79,7 @@ export function SortFilter<TData>(
 					</Button>
 				}
 			/>
-			<PopoverContent align="start" className="min-w-fit">
+			<PopoverContent align="start">
 				<div className="flex flex-col gap-1">
 					<TypographyH5>
 						{sorting.length > 0 ? 'Sort by' : 'No sorting applied'}
@@ -96,13 +94,12 @@ export function SortFilter<TData>(
 								table.setSorting(prev => move(prev, event))
 							}}
 						>
-							<ul className="flex flex-col gap-2 pt-2" ref={listRef}>
+							<ul className="flex flex-col gap-2 pbs-2">
 								{sorting.map((sort, index) => (
 									<SortableFilterRow
 										columns={availableColumns}
 										index={index}
 										key={sort.id}
-										parentRef={listRef}
 										sort={sort}
 										trigger={columnsMap.get(sort.id) as string}
 									/>
@@ -111,7 +108,7 @@ export function SortFilter<TData>(
 						</DragDropProvider>
 					)}
 				</div>
-				<div className="mt-2 flex gap-4">
+				<div className="mbs-2 flex gap-4">
 					<Button
 						disabled={availableColumns.length === 0}
 						onClick={addSortingRow}

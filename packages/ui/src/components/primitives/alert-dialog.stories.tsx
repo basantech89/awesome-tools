@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-
 import { CircleAlert } from 'lucide-react'
+
+import preview from '#.storybook/preview'
 
 import {
 	AlertDialog,
@@ -15,7 +15,7 @@ import {
 } from './alert-dialog'
 import { Button, buttonVariants } from './button'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Primitives/AlertDialog',
 	component: AlertDialog,
 	argTypes: {
@@ -37,13 +37,9 @@ const meta = {
 				'Event handler called when the open state of the dialog changes.'
 		}
 	}
-} satisfies Meta<typeof AlertDialog>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	render: args => (
 		<AlertDialog {...args}>
 			<AlertDialogTrigger render={<Button variant="outline" />}>
@@ -64,9 +60,9 @@ export const Default: Story = {
 			</AlertDialogContent>
 		</AlertDialog>
 	)
-}
+})
 
-export const Icon: Story = {
+export const Icon = meta.story({
 	render: args => (
 		<AlertDialog {...args}>
 			<AlertDialogTrigger render={<Button variant="outline" />}>
@@ -75,7 +71,7 @@ export const Icon: Story = {
 			<AlertDialogContent>
 				<AlertDialogHeader>
 					<div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
-						<CircleAlert className="mt-1 size-5 shrink-0" />
+						<CircleAlert className="mbs-1 shrink-0 block-5 inline-5" />
 						<div className="flex flex-col gap-2">
 							<AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
 							<AlertDialogDescription>
@@ -92,9 +88,9 @@ export const Icon: Story = {
 			</AlertDialogContent>
 		</AlertDialog>
 	)
-}
+})
 
-export const Destructive: Story = {
+export const Destructive = meta.story({
 	render: args => (
 		<AlertDialog {...args}>
 			<AlertDialogTrigger render={<Button variant="outline" />}>
@@ -103,7 +99,7 @@ export const Destructive: Story = {
 			<AlertDialogContent>
 				<AlertDialogHeader className="rounded-none">
 					<div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
-						<CircleAlert className="fill-destructive/10 text-destructive mt-1 size-5 shrink-0" />
+						<CircleAlert className="mbs-1 shrink-0 fill-destructive/10 text-destructive block-5 inline-5" />
 						<div className="flex flex-col gap-2">
 							<AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
 							<AlertDialogDescription>
@@ -124,4 +120,4 @@ export const Destructive: Story = {
 			</AlertDialogContent>
 		</AlertDialog>
 	)
-}
+})

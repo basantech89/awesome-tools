@@ -1,29 +1,29 @@
 'use client'
 
-import { Column } from '@tanstack/react-table'
+import type { Column, RowData } from '@tanstack/react-table'
 import React from 'react'
 
-import { useDataGrid } from '#blocks'
+import { type DataGridFeatures,useDataGrid} from '#blocks';
 
-import { BaseFilter } from '../data-grid-features'
-import { ColumnFilterRowFilter } from './column-filter'
-import { FilterValue } from './filters'
+import type { BaseFilter } from '../data-grid-features'
+import type { ColumnFilterRowFilter } from './column-filter'
+import type { FilterValue } from './filters'
 
 const BasicColumnFiltersContext = React.createContext<unknown>(null)
 const AdvancedColumnFiltersContext = React.createContext<unknown>(null)
 
-export function BasicColumnFilterActions<TData>({
+export function BasicColumnFilterActions({
 	filter,
 	...props
 }: {
 	filter: ColumnFilterRowFilter
 	children: React.ReactNode
 }) {
-	const { table } = useDataGrid<TData>()
+	const { setColumnFilters } = useDataGrid()
 
 	const updateColumn = React.useCallback(
-		(newColumn: Column<TData, unknown>) => {
-			table.setColumnFilters(prev => {
+		<TData extends RowData>(newColumn: Column<DataGridFeatures, TData>) => {
+			setColumnFilters(prev => {
 				const operator = newColumn.getFilters()[0].operator
 
 				return prev.map(prevFilter =>
@@ -41,12 +41,12 @@ export function BasicColumnFilterActions<TData>({
 				)
 			})
 		},
-		[table, filter.id]
+		[setColumnFilters, filter.id]
 	)
 
 	const updateFilter = React.useCallback(
 		(updates: Partial<FilterValue>) => {
-			table.setColumnFilters(prev =>
+			setColumnFilters(prev =>
 				prev.map(prevFilter =>
 					prevFilter.id === filter.id
 						? {
@@ -57,7 +57,7 @@ export function BasicColumnFilterActions<TData>({
 				)
 			)
 		},
-		[table, filter.id]
+		[setColumnFilters, filter.id]
 	)
 
 	const value = React.useMemo(
@@ -65,21 +65,21 @@ export function BasicColumnFilterActions<TData>({
 		[updateColumn, updateFilter]
 	)
 
-	return <BasicColumnFiltersContext.Provider value={value} {...props} />
+	return <BasicColumnFiltersContext value={value} {...props} />
 }
 
-export function AdvancedColumnFilterActions<TData>({
+export function AdvancedColumnFilterActions({
 	filter,
 	...props
 }: {
 	filter: BaseFilter
 	children: React.ReactNode
 }) {
-	const { table } = useDataGrid<TData>()
+	const { setColumnAdvancedFilters } = useDataGrid()
 
 	const updateFilter = React.useCallback(
 		(updates: Partial<FilterValue>) => {
-			table.setAdvancedColumnFilters(prev => ({
+			setColumnAdvancedFilters(prev => ({
 				...prev,
 				nodes: {
 					...prev.nodes,
@@ -93,14 +93,14 @@ export function AdvancedColumnFilterActions<TData>({
 				}
 			}))
 		},
-		[filter, table]
+		[filter, setColumnAdvancedFilters]
 	)
 
 	const updateColumn = React.useCallback(
-		(newColumn: Column<TData, unknown>) => {
+		<TData extends RowData>(newColumn: Column<DataGridFeatures, TData>) => {
 			const operator = newColumn.getFilters()[0].operator
 
-			table.setAdvancedColumnFilters(prev => ({
+			setColumnAdvancedFilters(prev => ({
 				...prev,
 				nodes: {
 					...prev.nodes,
@@ -116,7 +116,7 @@ export function AdvancedColumnFilterActions<TData>({
 				}
 			}))
 		},
-		[filter, table]
+		[filter, setColumnAdvancedFilters]
 	)
 
 	const value = React.useMemo(
@@ -132,7 +132,9 @@ export enum ColumnFilterSlot {
 	ADVANCED = 'advanced'
 }
 
-export function useColumnFilters<TData>(slot: ColumnFilterSlot) {
+export function useColumnFilters<TData extends RowData>(
+	slot: ColumnFilterSlot
+) {
 	const context = React.useContext(
 		slot === ColumnFilterSlot.BASIC
 			? BasicColumnFiltersContext
@@ -147,6 +149,6 @@ export function useColumnFilters<TData>(slot: ColumnFilterSlot) {
 
 	return context as {
 		updateFilter: (updates: Partial<FilterValue>) => void
-		updateColumn: (newColumn: Column<TData, unknown>) => void
+		updateColumn: (newColumn: Column<DataGridFeatures, TData>) => void
 	}
 }

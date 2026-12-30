@@ -1,0 +1,23 @@
+/// <reference types="node" />
+
+import { createJiti } from 'jiti'
+import { defineConfig, type OxlintConfig } from 'oxlint'
+
+const jiti = createJiti(import.meta.url)
+
+const rootConfig = await jiti.import<OxlintConfig>('<%= offset %>oxlint.config.ts', { 
+	default: true 
+})
+
+export default defineConfig({
+	extends: [rootConfig],
+	settings: {
+		'better-tailwindcss': {
+			cwd: import.meta.dirname,
+			entryPoint: '<%= entryPoint %>'
+		},
+		tailwindcss: {
+			entryPoint: '<%= entryPoint %>'
+		}
+	}
+})

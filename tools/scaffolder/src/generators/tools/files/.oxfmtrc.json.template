@@ -10,12 +10,37 @@
 	"arrowParens": "avoid",
 	"sortImports": {
 		"newlinesBetween": true,
+		"customGroups": [
+			{
+				"groupName": "awesome-tools",
+				"elementNamePattern": [
+					"@awesome-tools/**"
+				]
+			},
+			{
+				"groupName": "icons",
+				"elementNamePattern": [
+					"@animateicons/**",
+					"lucide-react"
+				]
+			},
+			{
+				"groupName": "react",
+				"elementNamePattern": [
+					"react",
+					"react-dom"
+				]
+			}
+		],
 		"groups": [
+			"react",
 			"type-import",
 			[
 				"value-builtin",
 				"value-external"
 			],
+			"awesome-tools",
+			"icons",
 			"type-internal",
 			"value-internal",
 			[
@@ -30,13 +55,19 @@
 			],
 			"unknown"
 		]
-	},
-	"sortTailwindcss": {
-		"functions": [
-			"clsx",
-			"cn",
-			"tv"
-		],
-		"preserveWhitespace": false
-	}
+	}<% if (tailwindProjects.length) { %>,
+	"overrides": [
+<% tailwindProjects.forEach(({ root, stylesheet }, index) => { -%>
+		{
+			"files": [<%- JSON.stringify(root + '/**') %>],
+			"options": {
+				"sortTailwindcss": {
+					"stylesheet": <%- JSON.stringify('./' + stylesheet) %>,
+					"functions": ["clsx", "cva", "cn", "tv"],
+					"preserveWhitespace": false
+				}
+			}
+		}<%= index + 1 < tailwindProjects.length ? ',' : '' %>
+<% }) -%>
+	]<% } %>
 }

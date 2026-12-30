@@ -19,6 +19,7 @@
 	"nxCloudId": "697dbe0150a93610cdea1716",
 	"plugins": [
 		"@awesome-tools/oxlint",
+		"@awesome-tools/bundle-analyzer",
 		{
 			"plugin": "@nx/js/typescript",
 			"options": {
@@ -82,12 +83,6 @@
 			"dependsOn": ["^build"],
 			"inputs": ["production", "^production"]
 		},
-		"test": {
-			"dependsOn": ["^build"]
-		},
-		"typecheck": {
-			"dependsOn": ["^build"]
-		},
 		"build": {
 			"cache": true
 		},
@@ -114,11 +109,6 @@
 			"preVersionCommand": "nx run-many -t build",
 			"conventionalCommits": true
 		},
-		"changelog": {
-			"projectChangelogs": {
-				"createRelease": "github"
-			}
-		},
 		"git": {
 			"commitMessage": "🚚 chore(release): publish version",
 			"commitArgs": [
@@ -126,7 +116,8 @@
 				"Signed-off-by: Basant Soni <basantech89@gmail.com>"
 			],
 			"tag": true
-		}
+		},
+		"projects": ["packages/*", "tools/*", "!test-app", "!vite-plugin"]
 	},
 	"generators": {
 		"@nx/react": {
@@ -152,5 +143,11 @@
 			}
 		}
 	},
-	"analytics": true
+	"analytics": true,
+	"affected": {
+		"legacy": true
+	},
+	"sync": {
+		"applyChanges": true
+	}
 }

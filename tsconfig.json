@@ -22,10 +22,19 @@
 			"path": "./tools/scaffolder"
 		},
 		{
+			"path": "./tools/oxlint"
+		},
+		{
 			"path": "./packages/test-app"
 		},
 		{
-			"path": "./tools/oxlint"
+			"path": "./tools/bundle-analyzer"
+		},
+		{
+			"path": "./tools/vite-plugin"
 		}
-	]
+	],
+	"compilerOptions": {
+		"ignoreDeprecations": "6.0"
+	}
 }

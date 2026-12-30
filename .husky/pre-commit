@@ -13,9 +13,11 @@ if ! [[ $BRANCH =~ $BRANCH_REGEX ]]; then
   exit 1
 fi
 
-STAGED_PROJECTS=$(nx show projects --files=$(git diff --name-only --staged | paste -sd ',' -) --affected | tr '\n' ',')
-STAGED_PROJECTS="${STAGED_PROJECTS%,}"
+STAGED_PROJECTS=$(nx show projects --files=$(git diff --name-only --staged | paste -sd ',' -) --affected --exclude=@awesome-tools/source) || exit 1
+STAGED_PROJECTS=$(printf '%s' "$STAGED_PROJECTS" | tr '\n' ',')
 
 echo "STAGED PROJECTS: $STAGED_PROJECTS"
 
-bun validate --projects=$STAGED_PROJECTS --tui false
+if [ -n "$STAGED_PROJECTS" ]; then
+  bun validate --projects="$STAGED_PROJECTS" --tui false
+fi

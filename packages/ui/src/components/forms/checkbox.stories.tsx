@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '#.storybook/preview'
 
 import { Checkbox } from './checkbox'
 import {
@@ -10,16 +10,12 @@ import {
 	FieldTitle
 } from './field'
 
-const meta = {
+const meta = preview.meta({
 	title: 'Components/Forms/Checkbox',
 	component: Checkbox
-} satisfies Meta<typeof Checkbox>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
 	render: () => (
 		<Field orientation="horizontal">
 			<Checkbox aria-label="terms and conditions" defaultChecked id="terms-2" />
@@ -31,20 +27,20 @@ export const Default: Story = {
 			</FieldContent>
 		</Field>
 	)
-}
+})
 
-export const Invalid: Story = {
+export const Invalid = meta.story({
 	render: () => (
 		<Field data-invalid orientation="horizontal">
 			<Checkbox aria-invalid aria-label="terms and conditions" id="terms-3" />
 			<FieldLabel htmlFor="terms-3">Accept terms and conditions</FieldLabel>
 		</Field>
 	)
-}
+})
 
-export const Title: Story = {
+export const Title = meta.story({
 	render: () => (
-		<div className="w-97.5">
+		<div className="inline-97.5">
 			<FieldGroup>
 				<FieldLabel htmlFor="toggle-2">
 					<Field orientation="horizontal">
@@ -79,4 +75,4 @@ export const Title: Story = {
 			</FieldGroup>
 		</div>
 	)
-}
+})

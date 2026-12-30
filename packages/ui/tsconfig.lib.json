@@ -15,10 +15,7 @@
 		"jsx": "react-jsx",
 		"module": "esnext",
 		"moduleResolution": "bundler",
-		"tsBuildInfoFile": "dist/tsconfig.lib.tsbuildinfo",
-		"paths": {
-			"#ui/*": ["./src/*"]
-		}
+		"tsBuildInfoFile": "dist/tsconfig.lib.tsbuildinfo"
 	},
 	"exclude": [
 		"out-tsc",
@@ -38,6 +35,9 @@
 	],
 	"include": ["src/**/*.js", "src/**/*.jsx", "src/**/*.ts", "src/**/*.tsx"],
 	"references": [
+		{
+			"path": "../../tools/vite-plugin"
+		},
 		{
 			"path": "../utils/tsconfig.lib.json"
 		}

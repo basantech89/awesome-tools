@@ -1,38 +1,37 @@
-import { SortDirection } from '@tanstack/react-table'
+import type { AnimationIconHandle } from '@awesome-tools/ui'
+import type { SortDirection } from '@tanstack/react-table'
 import {
+	type LucideProps,
 	ArrowDown01,
-	ArrowDownAz,
+	ArrowDownAZ,
 	ArrowUp10,
 	ArrowUpZA,
-	Baseline,
-	Calendar,
+	CalendarIcon,
 	CalendarArrowDown,
 	CalendarArrowUp,
-	File,
-	Hash,
+	FileIcon,
+	HashIcon,
 	List,
 	ListChecks,
-	type LucideProps,
-	Pickaxe,
-	SquareCheckBig
-} from 'lucide-react'
-import React from 'react'
+	SwordsIcon,
+	SquareCheckBig,
+	BaselineIcon} from 'lucide-react';
 
-import { DATA_GRID_CELL, DataGridCell } from '../data-grid-filters'
+import { type DataGridCell,DATA_GRID_CELL } from '../data-grid-filters';
 
 export default function DataGridHeaderIcon({
 	cellType,
 	...rest
 }: {
 	cellType: DataGridCell
-} & React.RefAttributes<SVGSVGElement> &
-	LucideProps) {
+	className?: string
+} & LucideProps) {
 	if (cellType === DATA_GRID_CELL.Number) {
-		return <Hash {...rest} />
+		return <HashIcon {...rest} />
 	}
 
 	if (cellType === DATA_GRID_CELL.Date) {
-		return <Calendar {...rest} />
+		return <CalendarIcon {...rest} />
 	}
 
 	if (cellType === DATA_GRID_CELL.Select) {
@@ -48,15 +47,15 @@ export default function DataGridHeaderIcon({
 	}
 
 	if (cellType === DATA_GRID_CELL.File) {
-		return <File {...rest} />
+		return <FileIcon {...rest} />
 	}
 
 	if (cellType === DATA_GRID_CELL.String) {
-		return <Baseline {...rest} />
+		return <BaselineIcon {...rest} />
 	}
 
 	if (cellType === DATA_GRID_CELL.Actions) {
-		return <Pickaxe {...rest} />
+		return <SwordsIcon {...rest} />
 	}
 
 	return null
@@ -74,6 +73,8 @@ export function getDataGridSortIcon({
 }: LucideProps & {
 	cellType: DataGridCell
 	sortDirection: false | SortDirection
+	className?: string
+	ref?: React.Ref<AnimationIconHandle>
 }) {
 	if (sortDirection === 'asc') {
 		if (cellType === DATA_GRID_CELL.Number) {
@@ -84,7 +85,7 @@ export function getDataGridSortIcon({
 			return <CalendarArrowDown {...props} />
 		}
 
-		return <ArrowDownAz {...props} />
+		return <ArrowDownAZ {...props} />
 	}
 
 	if (sortDirection === 'desc') {

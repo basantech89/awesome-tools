@@ -17,7 +17,7 @@ jobs:
       - name: 🌿 Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: '24'
+          node-version: '26'
 
       - uses: actions/checkout@v6
         with:
@@ -35,7 +35,7 @@ jobs:
       # Run this command as early as possible, before dependencies are installed
       # Learn more at https://nx.dev/ci/reference/nx-cloud-cli#npx-nxcloud-startcirun
       - name: Distribute tasks with Nx Cloud
-        run: bunx nx start-ci-run --distribute-on="3 linux-medium-js-bun" --stop-agents-after="lint,test,build,typecheck"
+        run: bunx nx start-ci-run --distribute-on="3 linux-medium-js-bun" --stop-agents-after="lint,test,build,typecheck,vitest:test"
 
       - name: Derive appropriate SHAs for base and head for `nx affected` commands
         uses: nrwl/nx-set-shas@v4
