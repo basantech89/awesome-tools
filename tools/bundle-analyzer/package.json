@@ -1,6 +1,6 @@
 {
 	"name": "@awesome-tools/bundle-analyzer",
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"description": "NX bundle analyzer plugin for everyone 📸",
 	"homepage": "https://github.com/basantech89/awesome-tools#readme",
 	"bugs": {

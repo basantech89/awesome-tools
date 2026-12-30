@@ -1,6 +1,6 @@
 {
   "name": "@awesome-tools/commitizen",
-  "version": "1.5.1",
+  "version": "2.0.0",
   "description": "Commitizen for multi or mono repo projects 🔥",
   "keywords": [
     "awesome-tools",
